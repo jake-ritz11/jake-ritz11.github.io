@@ -8,21 +8,28 @@ export function DerbyCreek() {
       <section className="in-short" aria-labelledby="in-short">
         <h2 id="in-short">In short</h2>
         <ul>
-          <li>A cozy pixel-art roguelike about fly fishing. I founded Ritz Studios to make it, and I design and program it.</li>
-          <li>18,000 people have wishlisted it on Steam.</li>
           <li>
-            We&apos;re talking with publishers. If none of those work out, we&apos;ll keep going ourselves. The release is planned
-            for late 2027.
+            A cozy pixel-art roguelike about fly fishing. I started it alone in 2024, and it&apos;s now Ritz Studios, a fully
+            remote team of twelve. I design and program it.
+          </li>
+          <li>Made without AI, by choice, from the first day.</li>
+          <li>
+            18,000 Steam wishlists. We&apos;re talking with publishers, and if none of those work out we&apos;ll keep going
+            ourselves. Release is planned for late 2027.
           </li>
         </ul>
       </section>
 
       <h2>Why this game</h2>
       <p>
-        Derby Creek is named after a creek in the Flat Tops of Colorado that has been in my family for three generations.
-        It&apos;s where I learned to fish, and later to fly fish. The game tries to give some of that place to people who will
-        never stand in it: calm morning casts, the tug of a catch you can&apos;t see yet, and fish that only surface once in a
-        while.
+        During COVID I got hooked on game jams, Brackeys on itch.io most of all. The constraint and the scrappiness reminded me
+        why I got into programming. In 2024 I started building a game I had been thinking about for a while, in Godot, from
+        scratch.
+      </p>
+      <p>
+        It&apos;s named after a creek in the Flat Tops of Colorado that has been in my family for three generations, where I
+        learned to fish and later to fly fish. The game tries to give some of that place to people who will never stand in it:
+        calm morning casts, the tug of a catch you can&apos;t see yet, and fish that only surface once in a while.
       </p>
       <Figure wide caption="Casting into the river. Every run is a different stretch of water.">
         <PixelImage
@@ -36,8 +43,8 @@ export function DerbyCreek() {
       <h2>What I do</h2>
       <p>
         I&apos;m the game&apos;s designer and one of its programmers. I decide what a run is, what the player builds, and how it
-        should feel to catch something, and then I write a lot of the code that makes it so. I also run the studio, which means
-        the team, the Steam page, the Kickstarter, and now the conversations with publishers.
+        should feel to catch something, then write a lot of the code that makes it so. I also run the studio: the team, the
+        Steam page, the Kickstarter, and now the conversations with publishers.
       </p>
       <p>
         The design in one breath: you pick a rig, fish your way through each day, and spend what you earn on tackle between days.
@@ -53,10 +60,18 @@ export function DerbyCreek() {
         />
       </Figure>
 
-      <h2>How we make it</h2>
+      <h2>No AI, on purpose</h2>
       <p>
-        Ritz Studios is a small team of programmers and artists, and the game&apos;s art is drawn by people. I wrote about why
-        in <a href={ESSAY}>Why I banned AI from my game studio</a>.
+        I use Claude every day as a frontend engineer at my day job, so this wasn&apos;t a choice made out of not knowing what it
+        can do. When I tried it for game work early on, it could help with math and some logic, but not with what makes a game
+        good: how it feels when you&apos;re deep in it, its rhythm, the moment something clicks. You get there by playing it,
+        adjusting it, breaking it and trying again.
+      </p>
+      <p>
+        So from day one the rule for everyone on the team has been no AI on this project. Building that way meant reading
+        documentation and rewatching tutorials until things clicked, and it&apos;s been one of the most enjoyable things
+        I&apos;ve done professionally in years. I want every decision in Derby Creek to have come from a person. The longer
+        version, with both sides of the argument, is in <a href={ESSAY}>Why I banned AI from my game studio</a>.
       </p>
 
       <h2>Where it stands</h2>

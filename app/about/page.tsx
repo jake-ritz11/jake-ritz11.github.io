@@ -14,10 +14,11 @@ export default function About() {
         game reads at a glance.
       </p>
       <p>
-        I work in React, TypeScript and Next.js on the web, and in Godot for games. I founded Ritz Studios to make{" "}
-        <Link href="/work/derby-creek/">Derby Creek</Link>, and I built <Link href="/work/keystone/">Keystone</Link>, the design
-        system this site is made from. I use Claude Code daily, and I write down what I expect before I test it, so I can tell
-        when I was wrong.
+        By day I&apos;m a frontend software engineer, where UX is the part I take the most pride in and Claude is part of how I
+        work every day. I work in React, TypeScript and Next.js on the web, and in Godot for games. I built{" "}
+        <Link href="/work/keystone/">Keystone</Link>, the design system this site is made from, and I founded Ritz Studios to
+        make <Link href="/work/derby-creek/">Derby Creek</Link>, a game we build without AI. I write down what I expect before I
+        test something, so I can tell when I was wrong.
       </p>
       <h2>What I&apos;m looking for</h2>
       <p>Design engineer and frontend roles on teams that build interfaces for AI products.</p>

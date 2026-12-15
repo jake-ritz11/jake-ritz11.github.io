@@ -85,9 +85,9 @@ export const PROJECTS: Project[] = [
     slug: "derby-creek",
     title: "Derby Creek",
     kind: "Game",
-    when: "2025 to now",
+    when: "2024 to now",
     summary:
-      "A cozy pixel-art roguelike about fly fishing, from Ritz Studios, the studio I founded to make it.",
+      "A cozy pixel-art roguelike about fly fishing, made without AI by Ritz Studios, the remote team of twelve I founded to make it.",
     role: "Founder; game designer and programmer",
     stack: "Godot, GDScript",
     result: "18,000 Steam wishlists ahead of a planned late-2027 release.",
@@ -131,7 +131,7 @@ export interface WritingLink {
 export const WRITING: WritingLink[] = [
   {
     title: "Why I banned AI from my game studio",
-    summary: "An essay on Medium about how Ritz Studios makes Derby Creek.",
+    summary: "Why I use Claude every day as a frontend engineer, and why it's banned on Derby Creek.",
     href: "https://medium.com/@jake.ritz11/why-i-banned-ai-from-my-game-studio-962daddecd8d",
   },
   {
