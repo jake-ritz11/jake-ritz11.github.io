@@ -11,7 +11,7 @@ export default function Home() {
           Design and frontend engineer, with full-stack experience. Part-time game developer at Ritz Studios, making Derby
           Creek.
         </p>
-        <p className="intro__status">I&apos;m open to design engineer and frontend roles.</p>
+        <p className="intro__status">Open to design engineer and frontend roles.</p>
       </section>
 
       <section id="work" className="section" aria-labelledby="work-title">
