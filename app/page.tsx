@@ -32,16 +32,6 @@ export default function Home() {
                   </Link>
                 </h3>
                 <p>{p.summary}</p>
-                <dl className="card__meta">
-                  <div>
-                    <dt>Role</dt>
-                    <dd>{p.role}</dd>
-                  </div>
-                  <div>
-                    <dt>Result</dt>
-                    <dd>{p.result}</dd>
-                  </div>
-                </dl>
               </div>
             </li>
           ))}

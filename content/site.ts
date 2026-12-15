@@ -41,8 +41,7 @@ export const PROJECTS: Project[] = [
     title: "Keystone",
     kind: "Design system",
     when: "2026",
-    summary:
-      "A React design system built on what the browser already does, with an MCP server so Claude can read the system and check its own work against it.",
+    summary: "React design system on native dialog, popover and anchor positioning.",
     role: "Solo: design, engineering, tests, writing",
     stack: "React 19, TypeScript, CSS modules, Playwright, NVDA in CI, MCP",
     result: "24 components, 425 browser tests in two engines, and a real screen reader running on every push.",
@@ -57,8 +56,7 @@ export const PROJECTS: Project[] = [
     title: "Agent interface",
     kind: "Research app",
     when: "2026",
-    summary:
-      "A web app for working with a coding agent. The three questions nobody has settled yet (planning, visibility, approval) are settings you can flip.",
+    summary: "Coding-agent app where planning, visibility and approval are settings.",
     role: "Solo: design, engineering, study plan",
     stack: "Next.js 16, Keystone, Claude API, a pure-TypeScript agent core",
     result: "Live and replay modes run on one state model, and the study's consent and logging are built.",
@@ -73,8 +71,7 @@ export const PROJECTS: Project[] = [
     title: "Card collection app",
     kind: "iPhone app",
     when: "2026",
-    summary:
-      "A collection tracker for trading-card collectors, built around what collectors complain about in the apps they already use.",
+    summary: "iPhone card collection tracker with the whole catalogue on device.",
     role: "Solo: research, product, design; built with Claude Code",
     stack: "Expo, React Native, SQLite, Cloudflare Workers",
     result: "A 37,769-card catalogue on the phone, prices checked across four vendors, and 719 tests.",
@@ -86,8 +83,7 @@ export const PROJECTS: Project[] = [
     title: "Derby Creek",
     kind: "Game",
     when: "2024 to now",
-    summary:
-      "A cozy pixel-art roguelike about fly fishing. Ritz Studios, the remote team of twelve I founded, is making it with no AI.",
+    summary: "Cozy pixel-art fly-fishing roguelike, made without AI.",
     role: "Founder; game designer and programmer",
     stack: "Godot, GDScript",
     result: "18,000 Steam wishlists ahead of a planned late-2027 release.",
@@ -109,13 +105,13 @@ export interface OtherWork {
 export const OTHER_WORK: OtherWork[] = [
   {
     title: "RetroScape",
-    description: "A game jam entry two of us made in seven days. It got over 2,000 playtests on itch.io.",
+    description: "Seven-day game jam entry with 2,000+ plays on itch.io.",
     when: "2022",
     href: "https://jelli-studios.itch.io/retroscape",
   },
   {
     title: "Crypto Slots",
-    description: "A slot machine that runs on-chain, with its own ERC-20 token to play with and a React front end.",
+    description: "On-chain slot machine with an ERC-20 token and a React front end.",
     when: "2022",
     href: "https://github.com/jake-ritz11/Crypto-slots",
   },
@@ -131,32 +127,32 @@ export interface WritingLink {
 export const WRITING: WritingLink[] = [
   {
     title: "Why I banned AI from my game studio",
-    summary: "I use Claude every day at my day job. On Derby Creek it's banned. Why both of those make sense to me.",
+    summary: "Claude at my day job, no AI at my studio.",
     href: "https://medium.com/@jake.ritz11/why-i-banned-ai-from-my-game-studio-962daddecd8d",
   },
   {
     title: "Streaming and screen readers",
-    summary: "What a screen reader should say while a reply streams in, and what NVDA said when I measured it.",
+    summary: "What NVDA says while a reply streams in.",
     href: `${DOCS}/writing/streaming`,
   },
   {
     title: "Does the MCP server help?",
-    summary: "The same UI tasks with and without the MCP tools, with what I expected written down before the first run.",
+    summary: "Same UI tasks, with and without the MCP tools.",
     href: `${DOCS}/writing/evals`,
   },
   {
     title: "Decisions",
-    summary: "Why I built Keystone on the platform, what broke along the way, and what the tests do and don't prove.",
+    summary: "Why Keystone is built on the platform, and what broke.",
     href: `${DOCS}/writing/decisions`,
   },
   {
     title: "Interaction variants",
-    summary: "The three open questions the agent study compares, and what I expect before anyone has tried them.",
+    summary: "Three open questions the agent study tests.",
     href: `${DOCS}/writing/variants`,
   },
   {
     title: "How Keystone compares",
-    summary: "How Keystone stacks up against five component libraries, six design systems and three agent UI kits.",
+    summary: "Keystone next to five libraries, six design systems and three agent kits.",
     href: `${DOCS}/writing/comparison`,
   },
 ];
