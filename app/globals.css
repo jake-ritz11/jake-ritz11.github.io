@@ -489,6 +489,78 @@ main {
   width: 38%;
 }
 
+/* Trailer: a poster and a play button until someone asks for the player */
+
+.trailer {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: var(--ks-color-surface-raised);
+}
+
+.trailer iframe,
+.trailer__play {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.trailer__play {
+  display: block;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.trailer__play img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.trailer__label {
+  position: absolute;
+  right: var(--ks-space-4);
+  bottom: var(--ks-space-4);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ks-space-2);
+  min-height: var(--ks-target-touch);
+  padding: var(--ks-space-2) var(--ks-space-4) var(--ks-space-2) var(--ks-space-3);
+  border-radius: var(--ks-radius-full);
+  background: var(--ks-color-surface);
+  color: var(--ks-color-text);
+  font-family: var(--ks-font-family-sans);
+  font-size: var(--ks-font-size-sm);
+  font-weight: var(--ks-font-weight-medium);
+  box-shadow: 0 var(--ks-space-1) var(--ks-space-4) var(--ks-color-shadow);
+  transition: background-color var(--ks-motion-duration-fast) var(--ks-motion-easing-standard);
+}
+
+.trailer__icon {
+  width: 0;
+  height: 0;
+  border-block: var(--ks-space-2) solid transparent;
+  border-left: var(--ks-space-3) solid var(--ks-color-accent);
+}
+
+.trailer__play:hover .trailer__label {
+  background: var(--ks-color-surface-raised);
+}
+
+.trailer__play:focus-visible {
+  outline: 2px solid var(--ks-color-focus);
+  outline-offset: -4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trailer__label {
+    transition: none;
+  }
+}
+
 /* Images */
 
 .themed {

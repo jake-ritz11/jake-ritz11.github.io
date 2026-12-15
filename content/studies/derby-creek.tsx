@@ -1,10 +1,15 @@
 import { Figure, PixelImage } from "@/components/media";
+import { Trailer } from "@/components/Trailer";
 
 const ESSAY = "https://medium.com/@jake.ritz11/why-i-banned-ai-from-my-game-studio-962daddecd8d";
 
 export function DerbyCreek() {
   return (
     <>
+      <Figure wide caption="The official trailer. The player loads from YouTube only when you press play.">
+        <Trailer id="ntZrKBc3RKQ" title="the Derby Creek trailer" poster="/media/dc-trailer.webp" />
+      </Figure>
+
       <section className="in-short" aria-labelledby="in-short">
         <h2 id="in-short">In short</h2>
         <ul>
