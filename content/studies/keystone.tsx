@@ -45,7 +45,7 @@ export function Keystone() {
         The component reference reads the same data the docs pages render, and the props tables come from each
         component&apos;s JSDoc. That way the docs and the agent read the same sentence I see in my editor.
       </p>
-      <Figure caption="The command menu, one of the overlays built on the platform. It follows the ARIA combobox pattern because NVDA showed me the first version hid the search field.">
+      <Figure>
         <ThemedImage
           light="/media/keystone-cmd-light.webp"
           dark="/media/keystone-cmd-dark.webp"

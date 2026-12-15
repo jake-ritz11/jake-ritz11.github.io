@@ -18,10 +18,7 @@ export function CardCollectionApp() {
         </ul>
       </section>
 
-      <Figure
-        wide
-        caption="Home and Collection. Home leads with what your collection is worth over time and the cards that moved. Collection is everything you own, sorted by value."
-      >
+      <Figure wide>
         <div className="phones">
           <img
             src="/media/card-home.webp"
@@ -58,7 +55,7 @@ export function CardCollectionApp() {
         Hacker News, vendor docs, trade press and about 350 posts on X. A second, independent round then checked the first one,
         including which data sources it had verified. Together they ranked 20 fixes.
       </p>
-      <Figure caption="The top of the ranking. Twenty fixes, each with its impact, how much work it is for one developer, and a call.">
+      <Figure>
         <RankedFixes />
       </Figure>
       <div className="callout">

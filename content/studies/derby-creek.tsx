@@ -6,7 +6,7 @@ const ESSAY = "https://medium.com/@jake.ritz11/why-i-banned-ai-from-my-game-stud
 export function DerbyCreek() {
   return (
     <>
-      <Figure wide caption="The official trailer. The player loads from YouTube only when you press play.">
+      <Figure wide>
         <Trailer id="ntZrKBc3RKQ" title="the Derby Creek trailer" poster="/media/dc-trailer.webp" />
       </Figure>
 
@@ -35,7 +35,7 @@ export function DerbyCreek() {
         where I learned to fish, and later to fly fish. I want the game to give some of that place to people who will never
         stand in it, like a calm morning cast or the tug of a catch you can&apos;t see yet.
       </p>
-      <Figure wide caption="Casting into the river. Every run is a different stretch of water.">
+      <Figure wide>
         <PixelImage
           src="/media/dc-cast.webp"
           alt="The angler casts into a river that winds through a pixel-art pine forest, with light falling through the trees."
@@ -56,7 +56,7 @@ export function DerbyCreek() {
         The tackle you pack decides the fly you throw. Every catch sets off a chain of your items, one after another, so a
         quiet bite can turn into the catch that saves a run.
       </p>
-      <Figure wide caption="A catch. Each piece of tackle that fired is listed with what it added.">
+      <Figure wide>
         <PixelImage
           src="/media/dc-catch.webp"
           alt="A catch card for a Cutthroat Trout over the river: its length, then a column of bonuses from the player's tackle, adding up to a catch score of 929."

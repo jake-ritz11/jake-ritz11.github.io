@@ -35,10 +35,7 @@ export function AgentInterface() {
         down what I expect from each one before anyone used it. That way I can&apos;t move the goalposts once the results come
         in.
       </p>
-      <Figure
-        wide
-        caption="A session waiting for approval: the plan, the agent's reasoning, the proposed diff, and a live preview of the site it's editing."
-      >
+      <Figure wide>
         <ThemedImage
           light="/media/agent-light.webp"
           dark="/media/agent-dark.webp"
@@ -81,7 +78,7 @@ export function AgentInterface() {
         is still running, or finished. Loops take two seconds a cycle. Nothing moves under the pointer. And with reduced motion
         on, the movement stops but the information stays, as words, color or a still mark.
       </p>
-      <Figure caption="The same session at phone width. I check every page at 320 and 375 px for sideways scrolling and tap-target size.">
+      <Figure>
         <div className="phone">
           <ThemedImage
             light="/media/agent-phone-light.webp"
