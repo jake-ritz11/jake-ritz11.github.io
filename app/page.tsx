@@ -33,9 +33,6 @@ export default function Home() {
             </li>
           ))}
         </ul>
-        <p className="cards__more">
-          <Link href="/craft/">Craft</Link>: interface pieces from these projects, running live.
-        </p>
       </section>
 
       <section id="writing" className="section" aria-labelledby="writing-title">

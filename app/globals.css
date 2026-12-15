@@ -170,7 +170,6 @@ kbd {
   display: flex;
   flex-wrap: wrap;
   gap: var(--ks-space-1);
-  margin: 0 0 var(--ks-space-2) calc(var(--ks-space-2) * -1);
 }
 
 .site-footer {
@@ -180,8 +179,51 @@ kbd {
   font-size: var(--ks-font-size-sm);
 }
 
-.site-footer p {
-  margin: 0 0 var(--ks-space-2);
+.site-footer__title {
+  margin: 0 0 var(--ks-space-3);
+  font-size: var(--ks-font-size-sm);
+  font-weight: var(--ks-font-weight-medium);
+  color: var(--ks-color-text-muted);
+}
+
+.site-footer__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ks-space-3);
+}
+
+.connect {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ks-space-2);
+}
+
+.connect a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ks-space-2);
+  padding: var(--ks-space-2) var(--ks-space-3);
+  border: 1px solid var(--ks-color-border);
+  border-radius: var(--ks-radius-md);
+  color: var(--ks-color-text);
+  text-decoration: none;
+  transition: border-color var(--ks-motion-duration-fast) var(--ks-motion-easing-standard),
+    background-color var(--ks-motion-duration-fast) var(--ks-motion-easing-standard);
+}
+
+.connect a:hover {
+  border-color: var(--ks-color-border-strong);
+  background: var(--ks-color-surface);
+}
+
+.connect svg {
+  flex: none;
+  color: var(--ks-color-text-muted);
 }
 
 main {
@@ -333,12 +375,6 @@ main {
 .card__meta dd,
 .case__meta dd {
   margin: 0;
-}
-
-.cards__more {
-  margin: var(--ks-space-4) 0 0;
-  font-size: var(--ks-font-size-sm);
-  color: var(--ks-color-text-muted);
 }
 
 /* Writing on the home page: title and date on one line. */

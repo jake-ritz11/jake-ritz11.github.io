@@ -6,7 +6,6 @@ export const SITE = {
   email: "jake.ritz11@gmail.com",
   github: "https://github.com/jake-ritz11",
   linkedin: "https://www.linkedin.com/in/jakeritz/",
-  source: "https://github.com/jake-ritz11/jake-ritz11.github.io",
   /** Jake's own Now paragraphs, as he wrote them; a paragraph may end in a link. */
   now: [
     { text: "Getting better at doing. I’ve had plenty of ideas I’ve never acted on, and Derby Creek was my first giant leap. It’s a risk, but I’d rather see it through than spend the rest of my life wondering what if." },
