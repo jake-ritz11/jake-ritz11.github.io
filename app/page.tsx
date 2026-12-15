@@ -8,8 +8,8 @@ export default function Home() {
       <section className="intro" aria-labelledby="intro-title">
         <h1 id="intro-title">{SITE.name}</h1>
         <p className="intro__lede">
-          I&apos;m a design engineer. I build interfaces, and the tests and systems that keep them working. By day I&apos;m a
-          frontend software engineer, and on the side I run Ritz Studios, where we&apos;re making Derby Creek.
+          Design and frontend engineer, with full-stack experience. Part-time game developer at Ritz Studios, making Derby
+          Creek.
         </p>
         <p className="intro__status">I&apos;m open to design engineer and frontend roles.</p>
       </section>
