@@ -39,6 +39,7 @@ export function SiteHeader() {
 
   const items: CommandItem[] = [
     { id: "home", group: "Go to", label: "Go to the home page", onSelect: () => router.push("/") },
+    { id: "craft", group: "Go to", label: "Go to Craft", keywords: ["demos"], onSelect: () => router.push("/craft/") },
     ...PROJECTS.map((p) => ({
       id: `work-${p.slug}`,
       group: "Case studies",
@@ -79,10 +80,6 @@ export function SiteHeader() {
         <Link href="/" className="site-header__name">
           {SITE.name}
         </Link>
-        <nav aria-label="Main" className="site-header__nav">
-          <Link href="/#work">Work</Link>
-          <Link href="/#writing">Writing</Link>
-        </nav>
         <div className="site-header__tools">
           <Button variant="ghost" size="sm" onClick={() => setOpen(true)} aria-keyshortcuts="Control+K Meta+K">
             Search <kbd>{mod} K</kbd>

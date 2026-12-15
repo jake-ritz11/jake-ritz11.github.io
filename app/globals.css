@@ -164,28 +164,9 @@ kbd {
   text-decoration: none;
 }
 
-.site-header__nav {
-  display: flex;
-  gap: var(--ks-space-1);
-  margin-right: auto;
-}
-
-.site-header__nav a {
-  display: inline-flex;
-  align-items: center;
-  min-height: var(--ks-target-touch);
-  padding-inline: var(--ks-space-2);
-  color: var(--ks-color-text-muted);
-  text-decoration: none;
-  border-radius: var(--ks-radius-md);
-}
-
-.site-header__nav a:hover {
-  color: var(--ks-color-text);
-}
-
 .site-header__tools {
   display: flex;
+  margin-left: auto;
   align-items: center;
   gap: var(--ks-space-1);
 }
@@ -561,6 +542,61 @@ main {
   }
 }
 
+/* Now and the closing line */
+
+.now {
+  display: grid;
+  gap: var(--ks-space-2);
+  max-width: 40rem;
+  color: var(--ks-color-text-muted);
+}
+
+.now p {
+  margin: 0;
+}
+
+.signoff {
+  margin-top: var(--ks-space-10);
+  font-family: var(--ks-font-family-sans);
+  font-weight: var(--ks-font-weight-medium);
+}
+
+/* Craft: grouped live pieces, a name and one line each */
+
+.craft__group {
+  margin-top: var(--ks-space-10);
+}
+
+.craft__group > h2 {
+  margin: 0 0 var(--ks-space-4);
+  color: var(--ks-color-text-muted);
+  font-size: var(--ks-font-size-sm);
+  font-weight: var(--ks-font-weight-medium);
+}
+
+.craft__piece + .craft__piece {
+  margin-top: var(--ks-space-8);
+}
+
+.craft__piece h3 {
+  margin: 0;
+  font-size: var(--ks-font-size-md);
+}
+
+.craft__line {
+  margin: var(--ks-space-1) 0 0;
+}
+
+.craft__line a {
+  margin-left: var(--ks-space-2);
+  font-size: var(--ks-font-size-sm);
+}
+
+.craft__sample {
+  max-width: 28rem;
+  margin-top: var(--ks-space-4);
+}
+
 /* Images */
 
 .themed {
@@ -729,6 +765,10 @@ main {
 .callout__text {
   font-size: var(--ks-font-size-lg);
   margin: 0;
+}
+
+.case__length {
+  margin-bottom: var(--ks-space-6);
 }
 
 .case__next {

@@ -38,6 +38,18 @@ export default function Home() {
         </ul>
       </section>
 
+      <section className="section" aria-labelledby="building-title">
+        <h2 id="building-title">Building</h2>
+        <ul className="list">
+          <li className="list__item list__item--writing">
+            <span className="list__title">
+              <Link href="/craft/">Craft</Link>
+            </span>
+            <span className="list__text">Interface pieces from my projects, running live.</span>
+          </li>
+        </ul>
+      </section>
+
       <section className="section" aria-labelledby="other-title">
         <h2 id="other-title">Other work</h2>
         <ul className="list">
@@ -64,6 +76,19 @@ export default function Home() {
           ))}
         </ul>
       </section>
+
+      <section className="section" aria-labelledby="now-title">
+        <h2 id="now-title">Now</h2>
+        <div className="now">
+          {SITE.now.map((line) => (
+            <p key={line}>{line}</p>
+          ))}
+        </div>
+      </section>
+
+      <p className="signoff">
+        {SITE.signoff} <span className="muted">{SITE.signoffYear}</span>
+      </p>
     </div>
   );
 }

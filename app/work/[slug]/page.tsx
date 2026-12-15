@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PROJECTS, projectBySlug } from "@/content/site";
-import { STUDIES } from "@/content/studies";
+import { CaseLength } from "@/components/CaseLength";
+import { STUDIES, STUDIES_LONG } from "@/content/studies";
 
 export const dynamicParams = false;
 
@@ -20,7 +21,8 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
   const { slug } = await params;
   const project = projectBySlug(slug);
   const Body = STUDIES[slug];
-  if (!project || !Body) notFound();
+  const Long = STUDIES_LONG[slug];
+  if (!project || !Body || !Long) notFound();
 
   const index = PROJECTS.indexOf(project);
   const next = PROJECTS[(index + 1) % PROJECTS.length]!;
@@ -63,9 +65,7 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
         ) : null}
       </header>
 
-      <div className="prose">
-        <Body />
-      </div>
+      <CaseLength short={<Body />} long={<Long />} />
 
       <nav className="case__next" aria-label="Next case study">
         <span className="muted">Next case study</span>

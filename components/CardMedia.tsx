@@ -55,7 +55,7 @@ export function CardMedia({ slug }: { slug: string }) {
 
 const SWATCHES = ["bg", "surface", "surface-raised", "border", "text-muted", "text", "accent", "success", "danger"];
 
-function KeystoneSample() {
+export function KeystoneSample() {
   return (
     <div className="sample" aria-label="Keystone's color tokens and type, drawn live in the current theme" role="img">
       <div className="sample__swatches" aria-hidden="true">

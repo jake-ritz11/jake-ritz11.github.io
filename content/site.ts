@@ -7,6 +7,15 @@ export const SITE = {
   github: "https://github.com/jake-ritz11",
   linkedin: "https://www.linkedin.com/in/jakeritz/",
   source: "https://github.com/jake-ritz11/jake-ritz11.github.io",
+  /** What I'm working on now, a line each. Drafted from the Medium essay; Jake's to reword. */
+  now: [
+    "Designing and programming Derby Creek, with late 2027 on the calendar.",
+    "Building frontends by day. UX is still the part I take the most pride in.",
+    "Getting the agent interface study to its first participants.",
+  ],
+  /** The closing line, from the end of the Medium essay. */
+  signoff: "Everything else I'm still figuring out.",
+  signoffYear: "2026",
 };
 
 const DOCS = "https://keystone-docs-green.vercel.app";
