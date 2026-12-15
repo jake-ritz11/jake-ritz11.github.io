@@ -645,6 +645,15 @@ main {
   margin: var(--ks-space-1) 0 0;
 }
 
+.craft__meta {
+  margin: var(--ks-space-1) 0 0;
+  font-size: var(--ks-font-size-sm);
+}
+
+.craft__meta a {
+  color: inherit;
+}
+
 .craft__line a {
   margin-left: var(--ks-space-2);
   font-size: var(--ks-font-size-sm);

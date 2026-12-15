@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { CardMedia } from "@/components/CardMedia";
-import { OTHER_WORK, PROJECTS, SITE, WRITING } from "@/content/site";
+import { PROJECTS, SITE, WRITING } from "@/content/site";
 
 export default function Home() {
   return (
@@ -47,19 +47,6 @@ export default function Home() {
             </span>
             <span className="list__text">Interface pieces from my projects, running live.</span>
           </li>
-        </ul>
-      </section>
-
-      <section className="section" aria-labelledby="other-title">
-        <h2 id="other-title">Other work</h2>
-        <ul className="list">
-          {OTHER_WORK.map((w) => (
-            <li key={w.title} className="list__item">
-              <span className="list__title">{w.href ? <a href={w.href}>{w.title}</a> : w.title}</span>
-              <span className="list__text">{w.description}</span>
-              <span className="list__when">{w.when}</span>
-            </li>
-          ))}
         </ul>
       </section>
 

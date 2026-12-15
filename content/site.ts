@@ -104,28 +104,6 @@ export const PROJECTS: Project[] = [
   },
 ];
 
-export interface OtherWork {
-  title: string;
-  description: string;
-  when: string;
-  href?: string;
-}
-
-export const OTHER_WORK: OtherWork[] = [
-  {
-    title: "RetroScape",
-    description: "Seven-day game jam entry with 2,000+ plays on itch.io.",
-    when: "2022",
-    href: "https://jelli-studios.itch.io/retroscape",
-  },
-  {
-    title: "Crypto Slots",
-    description: "On-chain slot machine with an ERC-20 token and a React front end.",
-    when: "2022",
-    href: "https://github.com/jake-ritz11/Crypto-slots",
-  },
-];
-
 export interface WritingLink {
   title: string;
   summary: string;
