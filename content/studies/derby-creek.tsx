@@ -1,106 +1,73 @@
 import { Figure, PixelImage } from "@/components/media";
 
+const ESSAY = "https://medium.com/@jake.ritz11/why-i-banned-ai-from-my-game-studio-962daddecd8d";
+
 export function DerbyCreek() {
   return (
     <>
       <section className="in-short" aria-labelledby="in-short">
         <h2 id="in-short">In short</h2>
         <ul>
+          <li>A cozy pixel-art roguelike about fly fishing. I founded Ritz Studios to make it, and I design and program it.</li>
+          <li>18,000 people have wishlisted it on Steam.</li>
           <li>
-            A roguelike fishing game in Godot: a run is four trips of three days, and each day you have to beat a score wall
-            with the tackle you have built.
-          </li>
-          <li>I founded Ritz Studios to make it, and I have made the most commits on the team.</li>
-          <li>
-            Ten rigs, each changing one rule of the fishing loop, all through one base class whose defaults are the plain
-            game.
+            We&apos;re talking with publishers. If none of those work out, we&apos;ll keep going ourselves. The release is planned
+            for late 2027.
           </li>
         </ul>
       </section>
 
-      <h2>The game</h2>
+      <h2>Why this game</h2>
       <p>
-        Derby Creek is named after a creek in the Flat Tops of Colorado that has been in my family for three generations. In
-        the game you pick a rig, which is the run&apos;s class, fish through the day, and spend what you earn on tackle between
-        days. The equipped tackle&apos;s tags decide the fly you fish, and every catch sets off a cascade, with items firing one
-        by one to turn a small catch into a large score.
+        Derby Creek is named after a creek in the Flat Tops of Colorado that has been in my family for three generations.
+        It&apos;s where I learned to fish, and later to fly fish. The game tries to give some of that place to people who will
+        never stand in it: calm morning casts, the tug of a catch you can&apos;t see yet, and fish that only surface once in a
+        while.
       </p>
-      <Figure
-        wide
-        caption="A catch. The card lists each piece of tackle that fired and what it added; the tackle box sits on the left."
-      >
+      <Figure wide caption="Casting into the river. Every run is a different stretch of water.">
+        <PixelImage
+          src="/media/dc-cast.webp"
+          alt="The angler casts into a river that winds through a pixel-art pine forest, with light falling through the trees."
+          width={640}
+          height={360}
+        />
+      </Figure>
+
+      <h2>What I do</h2>
+      <p>
+        I&apos;m the game&apos;s designer and one of its programmers. I decide what a run is, what the player builds, and how it
+        should feel to catch something, and then I write a lot of the code that makes it so. I also run the studio, which means
+        the team, the Steam page, the Kickstarter, and now the conversations with publishers.
+      </p>
+      <p>
+        The design in one breath: you pick a rig, fish your way through each day, and spend what you earn on tackle between days.
+        The tackle you pack decides the fly you throw, and every catch sets off a chain of your items, one after another, so a
+        quiet bite can turn into the catch that saves a run.
+      </p>
+      <Figure wide caption="A catch. Each piece of tackle that fired is listed with what it added.">
         <PixelImage
           src="/media/dc-catch.webp"
-          alt="A catch card for a Cutthroat Trout over the river: its length, then a column of bonuses from the size, sunscreen, studded boots and life jacket, adding up to a catch score of 929."
+          alt="A catch card for a Cutthroat Trout over the river: its length, then a column of bonuses from the player's tackle, adding up to a catch score of 929."
           width={640}
           height={360}
         />
       </Figure>
 
-      <h2>My role</h2>
+      <h2>How we make it</h2>
       <p>
-        I&apos;m the founder of Ritz Studios LLC and work on the game with a small team of programmers and artists. I write
-        gameplay and UI code, design systems like the rigs and the shop, and build the tooling the team works in. I work with
-        Claude Code every day, and much of that tooling exists so its changes, and mine, are checked before they reach anyone
-        else.
+        Ritz Studios is a small team of programmers and artists, and the game&apos;s art is drawn by people. I wrote about why
+        in <a href={ESSAY}>Why I banned AI from my game studio</a>.
       </p>
 
-      <h2>Decisions</h2>
-      <h3>One base class where every default is the plain game</h3>
-      <p>
-        Each rig has a signature mechanic, written as a
-        subclass of a single <code>RigBehavior</code> class. Every method on it is a hook whose default is the game&apos;s normal
-        behavior, so a rig with no mechanic plays exactly like the plain game, and each of the ten rigs overrides only the rule
-        it changes. Which behavior a rig gets is a column in the game&apos;s data sheet, so a rig can be re-pointed without
-        touching code.
-      </p>
-      <h3>Data the designers can edit</h3>
-      <p>
-        Fish, tackle, rigs and prices live in a Google Sheet that syncs to JSON and loads into typed resources at startup, so
-        balance passes don&apos;t need a programmer. The cost showed up as a bug that took a question to find: every fish
-        fought with the same movement pattern. The loader had never copied each fish&apos;s key from the sheet, so all 40
-        species hashed the same empty string into the same seed. The fix stamps the key, and each hooked fish now also rolls
-        its own fight seed, so a seeded run still replays its fights in order.
-      </p>
-      <Figure caption="The tackle box. Each item's text comes from the data sheet, parsed into the effects the score cascade runs.">
-        <PixelImage
-          src="/media/dc-tackle.webp"
-          alt="The tackle grid open beside the river, with a tooltip for an item called Snake Bill describing its fly type and effects."
-          width={640}
-          height={360}
-        />
-      </Figure>
-      <h3>A gate between the tooling and the team</h3>
-      <p>
-        The team&apos;s branch holds game code only; my working branch also holds the tooling. A script moves finished game
-        commits across and refuses to finish unless the result compiles headless. I built it after a demo branch reached
-        playtesters missing one commit: a change that used a new enum value went across, the one that added it did not, and
-        the build could not start a run.
-      </p>
-
-      <h2>Results</h2>
+      <h2>Where it stands</h2>
       <ul>
-        <li>
-          The <a href="https://store.steampowered.com/app/4007000/Derby_Creek/">Steam page</a> and{" "}
-          <a href="https://www.kickstarter.com/projects/ritzstudios/derby-creek">Kickstarter</a> are live.
-        </li>
-        <li>
-          51 headless diagnostic scenes check gameplay systems, alongside lint, format and a script-validation pass that loads
-          every script in the project.
-        </li>
-        <li>Playtest builds go out to testers from the team branch.</li>
+        <li>18,000 Steam wishlists so far.</li>
+        <li>In talks with publishers; if those don&apos;t work out, we continue on our own.</li>
+        <li>Release planned for late 2027.</li>
       </ul>
-
-      <h2>What isn&apos;t done</h2>
       <p>
-        There is no release date. The rigs are being reworked one at a time from playtest feedback, and their balance numbers
-        are still waiting on more playtests.
-      </p>
-      <p>
-        <a href="https://www.derbycreekgame.com">derbycreekgame.com</a> ·{" "}
-        <a href="https://www.derbycreekgame.com/news/how-were-designing-the-ui-of-derby-creek.html">
-          Devlog: designing the UI
-        </a>
+        <a href="https://store.steampowered.com/app/4007000/Derby_Creek/">Wishlist on Steam</a> ·{" "}
+        <a href="https://www.derbycreekgame.com">derbycreekgame.com</a>
       </p>
     </>
   );

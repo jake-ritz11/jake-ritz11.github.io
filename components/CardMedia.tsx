@@ -1,7 +1,7 @@
 import { Badge } from "@keystone-ui/ui";
 import { PixelImage, ThemedImage } from "./media";
 
-/** The picture at the top of each project card. Keystone's and the card app's are live markup. */
+/** The picture at the top of each project card. Keystone's is live markup. */
 export function CardMedia({ slug }: { slug: string }) {
   switch (slug) {
     case "keystone":
@@ -28,7 +28,26 @@ export function CardMedia({ slug }: { slug: string }) {
         />
       );
     case "card-collection-app":
-      return <RankedFixes />;
+      return (
+        <div className="phones phones--card">
+          <img
+            src="/media/card-home.webp"
+            alt="The app's Home screen: the collection's value with a 30-day chart, and the cards that moved most."
+            width={920}
+            height={2000}
+            loading="eager"
+            decoding="async"
+          />
+          <img
+            src="/media/card-collection.webp"
+            alt="The Collection screen: counts of raw, graded and sealed items, then a grid of cards and slabs with their prices."
+            width={920}
+            height={2000}
+            loading="eager"
+            decoding="async"
+          />
+        </div>
+      );
     default:
       return null;
   }
@@ -68,7 +87,7 @@ const FIXES = [
   ["4", "On-device collection, account optional", "Do first"],
 ];
 
-function RankedFixes() {
+export function RankedFixes() {
   return (
     <div className="fixes" role="img" aria-label="The top four of twenty ranked fixes from the research, each marked Do first.">
       <div className="fixes__head" aria-hidden="true">

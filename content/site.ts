@@ -69,33 +69,33 @@ export const PROJECTS: Project[] = [
     ],
   },
   {
+    slug: "card-collection-app",
+    title: "Card collection app",
+    kind: "iPhone app",
+    when: "2026",
+    summary:
+      "A collection tracker for trading-card collectors, designed from what collectors complain about in the apps they use now.",
+    role: "Solo: research, product, design; built with Claude Code",
+    stack: "Expo, React Native, SQLite, Cloudflare Workers",
+    result: "A 37,769-card catalogue on the phone, prices checked across four vendors, and 719 tests.",
+    status: "In development; private repo",
+    links: [],
+  },
+  {
     slug: "derby-creek",
     title: "Derby Creek",
     kind: "Game",
     when: "2025 to now",
     summary:
-      "A 2D pixel-art roguelike fishing game about building a tackle box over a twelve-day run, made with a small team at my studio.",
-    role: "Founder of Ritz Studios; most commits on the team",
-    stack: "Godot 4.7, GDScript, Aseprite, Google Sheets data pipeline",
-    result: "Steam page and Kickstarter live; gameplay, UI and the team's build tooling.",
-    status: "In development",
+      "A cozy pixel-art roguelike about fly fishing, from Ritz Studios, the studio I founded to make it.",
+    role: "Founder; game designer and programmer",
+    stack: "Godot, GDScript",
+    result: "18,000 Steam wishlists ahead of a planned late-2027 release.",
+    status: "In development; release planned for late 2027",
     links: [
       { label: "Steam", href: "https://store.steampowered.com/app/4007000/Derby_Creek/" },
       { label: "Website", href: "https://www.derbycreekgame.com" },
     ],
-  },
-  {
-    slug: "card-collection-app",
-    title: "Card collection app",
-    kind: "Mobile app",
-    when: "2026",
-    summary:
-      "A collection tracker for trading-card collectors, designed from what collectors complain about in the apps they use now.",
-    role: "Solo: research, product, engineering",
-    stack: "Expo, React Native, SQLite, Cloudflare Workers",
-    result: "Research ranked 20 fixes into an MVP; six build stages written in code, not yet run on a device.",
-    status: "In development; private repo",
-    links: [],
   },
 ];
 
@@ -107,17 +107,6 @@ export interface OtherWork {
 }
 
 export const OTHER_WORK: OtherWork[] = [
-  {
-    title: "Blend or Bold",
-    description: "A daily web game prototype: six prompts a day, blend in with the crowd or bet on a rare answer.",
-    when: "2026",
-  },
-  {
-    title: "claude-blueprint",
-    description: "A research, plan, execute workflow for Claude Code, as one command.",
-    when: "2026",
-    href: "https://github.com/jake-ritz11/claude-blueprint",
-  },
   {
     title: "RetroScape",
     description: "A seven-day game jam entry made by a two-person team, with over 2,000 playtests on itch.io.",
@@ -138,8 +127,13 @@ export interface WritingLink {
   href: string;
 }
 
-/** Write-ups that live on the Keystone docs site. */
+/** Write-ups: one essay on Medium, the rest on the Keystone docs site. */
 export const WRITING: WritingLink[] = [
+  {
+    title: "Why I banned AI from my game studio",
+    summary: "An essay on Medium about how Ritz Studios makes Derby Creek.",
+    href: "https://medium.com/@jake.ritz11/why-i-banned-ai-from-my-game-studio-962daddecd8d",
+  },
   {
     title: "Streaming and screen readers",
     summary: "What a screen reader should say while a response streams in, and what NVDA was measured saying.",
