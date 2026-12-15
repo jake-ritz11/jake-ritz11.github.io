@@ -445,25 +445,6 @@ main {
   gap: var(--ks-space-2);
 }
 
-.playground {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  align-content: center;
-  justify-items: start;
-  gap: var(--ks-space-4);
-  height: 100%;
-  padding: var(--ks-space-6);
-  cursor: default;
-}
-
-.playground__row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--ks-space-2);
-}
-
 .fixes {
   display: grid;
   align-content: center;
@@ -654,46 +635,6 @@ main {
   margin-top: var(--ks-space-10);
   font-family: var(--ks-font-family-sans);
   font-weight: var(--ks-font-weight-medium);
-}
-
-/* Craft: grouped live pieces, a name and one line each */
-
-.craft__group {
-  margin-top: var(--ks-space-10);
-}
-
-.craft__group > h2 {
-  margin: 0 0 var(--ks-space-4);
-  color: var(--ks-color-text-muted);
-  font-size: var(--ks-font-size-sm);
-  font-weight: var(--ks-font-weight-medium);
-}
-
-.craft__piece + .craft__piece {
-  margin-top: var(--ks-space-8);
-}
-
-.craft__piece h3 {
-  margin: 0;
-  font-size: var(--ks-font-size-md);
-}
-
-.craft__line {
-  margin: var(--ks-space-1) 0 0;
-}
-
-.craft__meta {
-  margin: var(--ks-space-1) 0 0;
-  font-size: var(--ks-font-size-sm);
-}
-
-.craft__meta a {
-  color: inherit;
-}
-
-.craft__line a {
-  margin-left: var(--ks-space-2);
-  font-size: var(--ks-font-size-sm);
 }
 
 /* Images */

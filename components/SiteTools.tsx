@@ -39,7 +39,6 @@ export function SiteTools() {
 
   const items: CommandItem[] = [
     { id: "home", group: "Go to", label: "Go to the home page", onSelect: () => router.push("/") },
-    { id: "craft", group: "Go to", label: "Go to Craft", keywords: ["demos"], onSelect: () => router.push("/craft/") },
     ...PROJECTS.map((p) => ({
       id: `work-${p.slug}`,
       group: "Projects",
