@@ -707,7 +707,9 @@ main {
 }
 
 .figure__frame > img {
+  display: block;
   width: 100%;
+  height: auto;
 }
 
 .figure figcaption {

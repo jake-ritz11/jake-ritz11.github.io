@@ -1,5 +1,5 @@
 import { Badge } from "@keystone-ui/ui";
-import { PixelImage, ThemedImage } from "./media";
+import { ThemedImage } from "./media";
 
 /** The picture at the top of each project card. Keystone's is live markup. */
 export function CardMedia({ slug }: { slug: string }) {
@@ -19,12 +19,12 @@ export function CardMedia({ slug }: { slug: string }) {
       );
     case "derby-creek":
       return (
-        <PixelImage
-          src="/media/dc-cast.webp"
-          alt="Derby Creek: the angler casts into a river that winds through a pixel-art pine forest."
-          width={640}
-          height={360}
-          priority
+        <img
+          src="/media/dc-fight.webp"
+          alt="Derby Creek: the angler fights a hooked fish from the bank of a creek in a pine forest, with the catch bar along the bottom of the screen."
+          width={2000}
+          height={1125}
+          decoding="async"
         />
       );
     case "card-collection-app":

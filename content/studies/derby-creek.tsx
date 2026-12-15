@@ -1,4 +1,4 @@
-import { Figure, PixelImage } from "@/components/media";
+import { Figure } from "@/components/media";
 import { Trailer } from "@/components/Trailer";
 
 const ESSAY = "https://medium.com/@jake.ritz11/why-i-banned-ai-from-my-game-studio-962daddecd8d";
@@ -23,12 +23,13 @@ export function DerbyCreek() {
         don&apos;t work out. Release is planned for late 2027.
       </p>
       <Figure wide>
-        <PixelImage
-          src="/media/dc-cast.webp"
-          alt="The angler casts into a river that winds through a pixel-art pine forest, with light falling through the trees."
-          width={640}
-          height={360}
-        />
+        <img src="/media/dc-fight.webp" alt="The angler fights a hooked fish from the bank of a creek in a pine forest, with the catch bar along the bottom of the screen." width={2000} height={1125} loading="lazy" decoding="async" />
+      </Figure>
+      <Figure wide>
+        <img src="/media/dc-catch.webp" alt="A Northern Pike caught in the rain. Its card lists the length, 37.61 in, and the tackle that scored it, Solid Take, Floatant Bottle and Lucky Coin, for a catch score of 493. The open tackle box sits to the left." width={2000} height={1125} loading="lazy" decoding="async" />
+      </Figure>
+      <Figure wide>
+        <img src="/media/dc-night.webp" alt="At night the angler stands by a campfire on a point of land between two dark rivers, the only light on the screen." width={2000} height={1125} loading="lazy" decoding="async" />
       </Figure>
       <p>
         <a href="https://store.steampowered.com/app/4007000/Derby_Creek/">Wishlist on Steam</a> ·{" "}
