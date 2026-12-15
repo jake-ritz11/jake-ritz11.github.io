@@ -335,36 +335,36 @@ main {
   margin: 0;
 }
 
-.list {
+.cards__more {
+  margin: var(--ks-space-4) 0 0;
+  font-size: var(--ks-font-size-sm);
+  color: var(--ks-color-text-muted);
+}
+
+/* Writing on the home page: title and date on one line. */
+.posts {
   list-style: none;
   margin: 0;
   padding: 0;
-  border-top: 1px solid var(--ks-color-border);
-}
-
-.list__item {
   display: grid;
-  grid-template-columns: 12rem 1fr auto;
-  gap: var(--ks-space-2) var(--ks-space-6);
-  padding-block: var(--ks-space-3);
-  border-bottom: 1px solid var(--ks-color-border);
+  gap: var(--ks-space-3);
 }
 
-.list__item--writing {
-  grid-template-columns: 16rem 1fr;
+.posts li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--ks-space-4);
 }
 
-.list__title {
-  font-weight: var(--ks-font-weight-medium);
+.posts a {
+  color: var(--ks-color-text);
 }
 
-.list__text {
-  color: var(--ks-color-text-muted);
-}
-
-.list__when {
-  color: var(--ks-color-text-muted);
+.posts__date {
+  flex: none;
   font-size: var(--ks-font-size-sm);
+  color: var(--ks-color-text-muted);
   font-variant-numeric: tabular-nums;
 }
 
@@ -950,11 +950,6 @@ main {
     padding-top: var(--ks-space-8);
   }
 
-  .list__item,
-  .list__item--writing {
-    grid-template-columns: 1fr;
-    gap: var(--ks-space-1);
-  }
 
   .card__body {
     padding: var(--ks-space-4);

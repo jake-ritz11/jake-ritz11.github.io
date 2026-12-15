@@ -33,29 +33,18 @@ export default function Home() {
             </li>
           ))}
         </ul>
-      </section>
-
-      <section className="section" aria-labelledby="building-title">
-        <h2 id="building-title">Building</h2>
-        <ul className="list">
-          <li className="list__item list__item--writing">
-            <span className="list__title">
-              <Link href="/craft/">Craft</Link>
-            </span>
-            <span className="list__text">Interface pieces from my projects, running live.</span>
-          </li>
-        </ul>
+        <p className="cards__more">
+          <Link href="/craft/">Craft</Link>: interface pieces from these projects, running live.
+        </p>
       </section>
 
       <section id="writing" className="section" aria-labelledby="writing-title">
         <h2 id="writing-title">Writing</h2>
-        <ul className="list">
+        <ul className="posts">
           {WRITING.map((w) => (
-            <li key={w.href} className="list__item list__item--writing">
-              <span className="list__title">
-                <a href={w.href}>{w.title}</a>
-              </span>
-              <span className="list__text">{w.summary}</span>
+            <li key={w.href}>
+              <a href={w.href}>{w.title}</a>
+              <span className="posts__date">{w.date}</span>
             </li>
           ))}
         </ul>

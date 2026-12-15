@@ -111,6 +111,8 @@ export interface WritingLink {
   title: string;
   summary: string;
   href: string;
+  /** Month and year it went up: Medium's date for the essay, the first commit for the docs pages. */
+  date: string;
 }
 
 /** Write-ups: one essay on Medium, the rest on the Keystone docs site. */
@@ -119,31 +121,37 @@ export const WRITING: WritingLink[] = [
     title: "Why I banned AI from my game studio",
     summary: "Claude at my day job, no AI at my studio.",
     href: "https://medium.com/@jake.ritz11/why-i-banned-ai-from-my-game-studio-962daddecd8d",
+    date: "Mar 2026",
   },
   {
     title: "Streaming and screen readers",
     summary: "What NVDA says while a reply streams in.",
     href: `${DOCS}/writing/streaming`,
+    date: "Oct 2026",
   },
   {
     title: "Does the MCP server help?",
     summary: "Same UI tasks, with and without the MCP tools.",
     href: `${DOCS}/writing/evals`,
+    date: "Oct 2026",
   },
   {
     title: "Decisions",
     summary: "Why Keystone is built on the platform, and what broke.",
     href: `${DOCS}/writing/decisions`,
+    date: "Oct 2026",
   },
   {
     title: "Interaction variants",
     summary: "Three open questions the agent study tests.",
     href: `${DOCS}/writing/variants`,
+    date: "Oct 2026",
   },
   {
     title: "How Keystone compares",
     summary: "Keystone next to five libraries, six design systems and three agent kits.",
     href: `${DOCS}/writing/comparison`,
+    date: "Oct 2026",
   },
 ];
 
