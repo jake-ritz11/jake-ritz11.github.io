@@ -13,7 +13,7 @@ import { SITE } from "@/content/site";
 export const metadata: Metadata = {
   title: { default: `${SITE.name}, design engineer`, template: `%s · ${SITE.name}` },
   description:
-    "Jake Ritz is a design engineer. Case studies: the Keystone design system, an interface for working with a coding agent, a card collection app, and the game Derby Creek.",
+    "Jake Ritz is a design engineer. Projects: the Keystone design system, an interface for working with a coding agent, a card collection app, and the game Derby Creek.",
   metadataBase: new URL("https://jake-ritz11.github.io"),
 };
 

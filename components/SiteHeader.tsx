@@ -42,7 +42,7 @@ export function SiteHeader() {
     { id: "craft", group: "Go to", label: "Go to Craft", keywords: ["demos"], onSelect: () => router.push("/craft/") },
     ...PROJECTS.map((p) => ({
       id: `work-${p.slug}`,
-      group: "Case studies",
+      group: "Projects",
       label: `Read ${p.title}`,
       keywords: [p.kind, "case study", "project"],
       onSelect: () => router.push(`/work/${p.slug}/`),

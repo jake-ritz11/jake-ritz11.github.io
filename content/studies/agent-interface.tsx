@@ -6,11 +6,16 @@ import { KEYSTONE_AGENT, KEYSTONE_DOCS } from "@/content/site";
 export function AgentInterface() {
   return (
     <>
-      <h2>Three open questions</h2>
       <p>
-        Plan first, or start at once. How much of the agent&apos;s work to show. When to approve its edits. Each answer is a
-        setting, and I wrote my expectations down before anyone used it.
+        I built an app for working with a coding agent in 2026, to study three open questions. Should it plan before it
+        starts? How much of its work should you see? When should you approve its edits? Each answer is a setting, and I wrote
+        down what I expect from each before anyone used it.
       </p>
+      <p>
+        Everything in it comes from Keystone. The agent loop runs in the browser, so approving an edit means the browser holds
+        the next request until you decide. The API key stays on the server.
+      </p>
+      <p>It&apos;s deployed and the study is recruiting. Nobody has taken part yet.</p>
       <Figure wide>
         <ThemedImage
           light="/media/agent-light.webp"
@@ -20,36 +25,12 @@ export function AgentInterface() {
           height={800}
         />
       </Figure>
-
-      <h2>Visibility</h2>
-      <p>The same run at three levels of detail.</p>
       <VisibilityDemo />
-
-      <h2>Approval</h2>
-      <p>The agent loop runs in the browser, so the next request waits until you decide.</p>
       <ApprovalDemo />
-
-      <h2>Under the hood</h2>
-      <p>
-        Agent logic in a pure reducer with no React, tested in Node. Tools run against an in-memory site, previewed in a
-        sandboxed iframe. The API key stays on the server, with rate and token caps.
-      </p>
-
-      <h2>Motion</h2>
-      <p>
-        Animation only says something arrived, is running or finished. Two-second loops. Words and color in place of movement
-        under reduced motion.
-      </p>
       <MotionDemo />
-
-      <h2>Status</h2>
-      <p>
-        Deployed, with live mode and replays that need no key. 31 Playwright tests. The study&apos;s consent and logging are
-        built, and nobody has used it in the study yet (<a href={`${KEYSTONE_DOCS}/writing/variants`}>my expectations</a>).
-      </p>
       <p>
         <a href={KEYSTONE_AGENT}>Try the app</a> · <a href={`${KEYSTONE_DOCS}/writing/study-plan`}>Study plan</a> ·{" "}
-        <a href={`${KEYSTONE_DOCS}/writing/case-study`}>The long version</a>
+        <a href={`${KEYSTONE_DOCS}/writing/variants`}>What I expect</a>
       </p>
     </>
   );

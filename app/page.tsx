@@ -15,7 +15,7 @@ export default function Home() {
       </section>
 
       <section id="work" className="section" aria-labelledby="work-title">
-        <h2 id="work-title">Case studies</h2>
+        <h2 id="work-title">Projects</h2>
         <ul className="cards">
           {PROJECTS.map((p) => (
             <li key={p.slug} className="card">

@@ -4,7 +4,7 @@ import { CardCollectionApp } from "./card-collection-app";
 import { DerbyCreek } from "./derby-creek";
 import { Keystone } from "./keystone";
 
-/** Each case study's body, by project slug. */
+/** Each project page's body, by project slug. */
 export const STUDIES: Record<string, ComponentType> = {
   keystone: Keystone,
   "agent-interface": AgentInterface,

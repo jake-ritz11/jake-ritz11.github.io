@@ -728,7 +728,7 @@ main {
   border-radius: var(--ks-radius-lg);
 }
 
-/* Case studies */
+/* Project pages */
 
 .case__header {
   max-width: 44rem;
@@ -834,7 +834,7 @@ main {
   font-size: var(--ks-font-size-sm);
 }
 
-/* Live demos inside case studies */
+/* Live demos inside project pages */
 
 .demo {
   display: grid;
