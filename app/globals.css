@@ -735,6 +735,7 @@ main {
 .case__header {
   max-width: 44rem;
   padding-bottom: var(--ks-space-6);
+  margin-bottom: var(--ks-space-8);
   border-bottom: 1px solid var(--ks-color-border);
 }
 
