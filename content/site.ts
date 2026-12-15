@@ -7,14 +7,17 @@ export const SITE = {
   github: "https://github.com/jake-ritz11",
   linkedin: "https://www.linkedin.com/in/jakeritz/",
   source: "https://github.com/jake-ritz11/jake-ritz11.github.io",
-  /** A few personal lines in Jake's own words, in the shape of Paco Coursey's Now section. */
+  /** Jake's own Now paragraphs, as he wrote them; a paragraph may end in a link. */
   now: [
-    "Getting better at doing. I’ve had plenty of ideas I never acted on, and Derby Creek was my first giant leap. It’s a risk, but I’d rather see it through than wonder what if for the rest of my life.",
-    "There’s a feeling you can’t get anywhere else from watching someone use something I built, whether it’s a game or a product. I’ll keep making games in my free time however Derby Creek does, and I want to build applications people use every day. Everything that goes into them: UX, typography, design, motion, performance.",
-    "Enjoying fly fishing, collecting Pokémon cards and picking up new hobbies, most recently Riftbound. Synthwave on repeat.",
-  ],
+    { text: "Getting better at doing. I’ve had plenty of ideas I’ve never acted on, and Derby Creek was my first giant leap. It’s a risk, but I’d rather see it through than spend the rest of my life wondering what if." },
+    { text: "There’s a feeling you can’t get anywhere else from watching someone use something you built. Whether it’s a game, a website, or an application, I love the idea of making things that become part of someone’s everyday life. I want to keep making games, regardless of how Derby Creek does, and spend more time building things for the web. UX, typography, motion, design, performance. There’s an endless amount to learn, and I’ve barely scratched the surface." },
+    {
+      text: "Enjoying nostalgic, atmospheric synthwave. A collection of carefully selected tracks inspired by the everlasting thought of drifting through space.",
+      link: { label: "Listen here", href: "https://open.spotify.com/playlist/4S0YjjBnLJ1WVSP5WvWoZT" },
+    },
+  ] as { text: string; link?: { label: string; href: string } }[],
   /** The closing line, from the end of the Medium essay. */
-  signoff: "Everything else I'm still figuring out.",
+  signoff: "Everything else, I’m still figuring out.",
   signoffYear: "2026",
 };
 

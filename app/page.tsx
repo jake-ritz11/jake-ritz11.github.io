@@ -68,7 +68,15 @@ export default function Home() {
         <h2 id="now-title">Now</h2>
         <div className="now">
           {SITE.now.map((line) => (
-            <p key={line}>{line}</p>
+            <p key={line.text}>
+              {line.text}
+              {line.link ? (
+                <>
+                  {" "}
+                  <a href={line.link.href}>{line.link.label}</a>.
+                </>
+              ) : null}
+            </p>
           ))}
         </div>
       </section>
