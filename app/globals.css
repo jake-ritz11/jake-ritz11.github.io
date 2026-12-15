@@ -979,3 +979,25 @@ main {
     animation: none;
   }
 }
+
+/* Project pages: a heading names one topic; its demo follows the paragraph. */
+.prose h2 {
+  margin: var(--ks-space-12) 0 var(--ks-space-3);
+  font-size: var(--ks-font-size-lg);
+  font-weight: var(--ks-font-weight-semibold);
+}
+
+.prose > .demo,
+.prose > .figure {
+  margin-block: var(--ks-space-6);
+}
+
+.prose > :first-child {
+  margin-top: 0;
+}
+
+.case__links {
+  margin-top: var(--ks-space-12);
+  padding-top: var(--ks-space-6);
+  border-top: 1px solid var(--ks-color-border);
+}
