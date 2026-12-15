@@ -46,7 +46,6 @@ export function SiteHeader() {
       keywords: [p.kind, "case study", "project"],
       onSelect: () => router.push(`/work/${p.slug}/`),
     })),
-    { id: "about", group: "Go to", label: "Go to About", keywords: ["bio", "contact"], onSelect: () => router.push("/about/") },
     ...WRITING.map((w, i) => ({
       id: `writing-${i}`,
       group: "Writing",
@@ -83,7 +82,6 @@ export function SiteHeader() {
         <nav aria-label="Main" className="site-header__nav">
           <Link href="/#work">Work</Link>
           <Link href="/#writing">Writing</Link>
-          <Link href="/about/">About</Link>
         </nav>
         <div className="site-header__tools">
           <Button variant="ghost" size="sm" onClick={() => setOpen(true)} aria-keyshortcuts="Control+K Meta+K">
