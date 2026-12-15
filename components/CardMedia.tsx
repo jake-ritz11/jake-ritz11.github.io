@@ -1,11 +1,11 @@
-import { KeystonePlayground } from "./KeystonePlayground";
+import { Badge } from "@keystone-ui/ui";
 import { PixelImage, ThemedImage } from "./media";
 
-/** The picture at the top of each project card. Keystone's is a set of working components. */
+/** The picture at the top of each project card. Keystone's is live markup. */
 export function CardMedia({ slug }: { slug: string }) {
   switch (slug) {
     case "keystone":
-      return <KeystonePlayground />;
+      return <KeystoneSample />;
     case "agent-interface":
       return (
         <ThemedImage
@@ -51,6 +51,33 @@ export function CardMedia({ slug }: { slug: string }) {
     default:
       return null;
   }
+}
+
+const SWATCHES = ["bg", "surface", "surface-raised", "border", "text-muted", "text", "accent", "success", "danger"];
+
+export function KeystoneSample() {
+  return (
+    <div className="sample" aria-label="Keystone's color tokens and type, drawn live in the current theme" role="img">
+      <div className="sample__swatches" aria-hidden="true">
+        {SWATCHES.map((s) => (
+          <span key={s} className="sample__swatch" style={{ background: `var(--ks-color-${s})` }} />
+        ))}
+      </div>
+      <div className="sample__type" aria-hidden="true">
+        <span className="sample__aa">Aa</span>
+        <span className="sample__mono">--ks-color-accent</span>
+      </div>
+      <div className="sample__badges" aria-hidden="true">
+        <Badge tone="success" dot>
+          Passing
+        </Badge>
+        <Badge tone="accent" dot pulse>
+          Writing
+        </Badge>
+        <Badge>24 components</Badge>
+      </div>
+    </div>
+  );
 }
 
 const FIXES = [

@@ -369,6 +369,45 @@ main {
 
 /* Card art drawn live: Keystone's tokens and the card app's ranked fixes */
 
+.sample {
+  display: grid;
+  align-content: center;
+  gap: var(--ks-space-5);
+  padding: var(--ks-space-6);
+}
+
+.sample__swatches {
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  border: 1px solid var(--ks-color-border);
+  border-radius: var(--ks-radius-md);
+  overflow: hidden;
+  height: var(--ks-space-12);
+}
+
+.sample__type {
+  display: flex;
+  align-items: baseline;
+  gap: var(--ks-space-4);
+}
+
+.sample__aa {
+  font-size: var(--ks-font-size-2xl);
+  font-weight: var(--ks-font-weight-semibold);
+}
+
+.sample__mono {
+  font-family: var(--ks-font-family-mono);
+  font-size: var(--ks-font-size-sm);
+  color: var(--ks-color-text-muted);
+}
+
+.sample__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ks-space-2);
+}
+
 .playground {
   position: relative;
   z-index: 1;
@@ -913,6 +952,10 @@ main {
 
   .figure--wide {
     width: 100%;
+  }
+
+  .sample__swatches {
+    grid-template-columns: repeat(9, 1fr);
   }
 
 }
