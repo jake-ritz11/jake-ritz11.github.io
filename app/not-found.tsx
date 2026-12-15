@@ -5,7 +5,7 @@ export default function NotFound() {
     <div className="page prose">
       <h1>Page not found</h1>
       <p>
-        That address doesn&apos;t match a page here. The <Link href="/">home page</Link> lists every case study.
+        There&apos;s no page at that address. The <Link href="/">home page</Link> has every case study.
       </p>
     </div>
   );

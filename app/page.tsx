@@ -8,11 +8,12 @@ export default function Home() {
       <section className="intro" aria-labelledby="intro-title">
         <h1 id="intro-title">{SITE.name}</h1>
         <p className="intro__lede">
-          Design engineer. I build interfaces, and the systems and tests under them: a design system with a screen reader in
-          its CI, an app for studying how people work with a coding agent, an iPhone app for card collectors, and a game I
-          design and program at my own studio.
+          I&apos;m a design engineer. I like building the interface and everything under it that makes it hold up: the system,
+          the tests, the accessibility. Right now that&apos;s a design system with a screen reader in its CI, an app for studying
+          how people work with a coding agent, an iPhone app for card collectors, and a game I design and program at my own
+          studio.
         </p>
-        <p className="intro__status">Open to design engineer and frontend roles.</p>
+        <p className="intro__status">I&apos;m open to design engineer and frontend roles.</p>
       </section>
 
       <section id="work" className="section" aria-labelledby="work-title">

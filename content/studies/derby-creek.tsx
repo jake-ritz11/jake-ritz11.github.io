@@ -14,10 +14,10 @@ export function DerbyCreek() {
         <h2 id="in-short">In short</h2>
         <ul>
           <li>
-            A cozy pixel-art roguelike about fly fishing. I started it alone in 2024, and it&apos;s now Ritz Studios, a fully
+            A cozy pixel-art roguelike about fly fishing. I started it on my own in 2024, and now it&apos;s Ritz Studios, a fully
             remote team of twelve. I design and program it.
           </li>
-          <li>Made without AI, by choice, from the first day.</li>
+          <li>No AI on this project. That was a choice I made on day one.</li>
           <li>
             18,000 Steam wishlists. We&apos;re talking with publishers, and if none of those work out we&apos;ll keep going
             ourselves. Release is planned for late 2027.
@@ -27,13 +27,14 @@ export function DerbyCreek() {
 
       <h2>Why this game</h2>
       <p>
-        During COVID I got hooked on game jams, Brackeys on itch.io most of all. The constraint and the scrappiness reminded me
-        why I got into programming. In 2024 I started building a game I had been thinking about for a while, in Godot, from
-        scratch.
+        During COVID I got really into game jams, Brackeys on itch.io most of all. Something about the constraint and the
+        scrappiness of it reminded me why I got into programming in the first place, and that never went away. So in 2024 I
+        started building a game I&apos;d been thinking about for a while, in Godot, from scratch.
       </p>
       <p>
-        It&apos;s named after a creek in the Flat Tops of Colorado that has been in my family for three generations, where I
-        learned to fish and later to fly fish. The game tries to give some of that place to people who will never stand in it:
+        It&apos;s named after a creek in the Flat Tops of Colorado that&apos;s been in my family for three generations. It&apos;s
+        where I learned to fish, and later to fly fish. I want the game to give some of that place to people who will never
+        stand in it:
         calm morning casts, the tug of a catch you can&apos;t see yet, and fish that only surface once in a while.
       </p>
       <Figure wide caption="Casting into the river. Every run is a different stretch of water.">
@@ -48,11 +49,12 @@ export function DerbyCreek() {
       <h2>What I do</h2>
       <p>
         I&apos;m the game&apos;s designer and one of its programmers. I decide what a run is, what the player builds, and how it
-        should feel to catch something, then write a lot of the code that makes it so. I also run the studio: the team, the
-        Steam page, the Kickstarter, and now the conversations with publishers.
+        should feel to catch something, and then I write a lot of the code that makes it happen. I also run the studio: the
+        team, the Steam page, the Kickstarter, and now the conversations with publishers.
       </p>
       <p>
-        The design in one breath: you pick a rig, fish your way through each day, and spend what you earn on tackle between days.
+        The short version of the design is this. You pick a rig, fish your way through each day, and spend what you earn on
+        tackle between days.
         The tackle you pack decides the fly you throw, and every catch sets off a chain of your items, one after another, so a
         quiet bite can turn into the catch that saves a run.
       </p>
@@ -67,22 +69,22 @@ export function DerbyCreek() {
 
       <h2>No AI, on purpose</h2>
       <p>
-        I use Claude every day as a frontend engineer at my day job, so this wasn&apos;t a choice made out of not knowing what it
-        can do. When I tried it for game work early on, it could help with math and some logic, but not with what makes a game
-        good: how it feels when you&apos;re deep in it, its rhythm, the moment something clicks. You get there by playing it,
-        adjusting it, breaking it and trying again.
+        I use Claude every day as a frontend engineer at my day job, so I knew exactly what it could do. When I tried it for game
+        work early on, it helped with math and some logic. But so much of what makes a game good is the feel of it: the rhythm,
+        the moment something finally clicks. You can&apos;t prompt your way into that. You have to play it, adjust it, break it
+        and try again until it feels right.
       </p>
       <p>
-        So from day one the rule for everyone on the team has been no AI on this project. Building that way meant reading
-        documentation and rewatching tutorials until things clicked, and it&apos;s been one of the most enjoyable things
-        I&apos;ve done professionally in years. I want every decision in Derby Creek to have come from a person. The longer
-        version, with both sides of the argument, is in <a href={ESSAY}>Why I banned AI from my game studio</a>.
+        So from day one I told everyone on the team: no AI on this project. Building that way meant opening documentation and
+        watching tutorials three times until things clicked. It&apos;s been one of the most enjoyable things I&apos;ve done
+        professionally in years, and it reconnected me with why I got into this. I want every decision in Derby Creek to have
+        come from a person. I wrote the longer version, with both sides of the argument, in <a href={ESSAY}>Why I banned AI from my game studio</a>.
       </p>
 
       <h2>Where it stands</h2>
       <ul>
         <li>18,000 Steam wishlists so far.</li>
-        <li>In talks with publishers; if those don&apos;t work out, we continue on our own.</li>
+        <li>We&apos;re talking with publishers. If those don&apos;t work out, we&apos;ll keep going on our own.</li>
         <li>Release planned for late 2027.</li>
       </ul>
       <p>
