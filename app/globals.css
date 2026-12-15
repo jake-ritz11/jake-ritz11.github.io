@@ -369,42 +369,22 @@ main {
 
 /* Card art drawn live: Keystone's tokens and the card app's ranked fixes */
 
-.sample {
+.playground {
+  position: relative;
+  z-index: 1;
   display: grid;
   align-content: center;
-  gap: var(--ks-space-5);
-  padding: var(--ks-space-6);
-}
-
-.sample__swatches {
-  display: grid;
-  grid-template-columns: repeat(9, 1fr);
-  border: 1px solid var(--ks-color-border);
-  border-radius: var(--ks-radius-md);
-  overflow: hidden;
-  height: var(--ks-space-12);
-}
-
-.sample__type {
-  display: flex;
-  align-items: baseline;
+  justify-items: start;
   gap: var(--ks-space-4);
+  height: 100%;
+  padding: var(--ks-space-6);
+  cursor: default;
 }
 
-.sample__aa {
-  font-size: var(--ks-font-size-2xl);
-  font-weight: var(--ks-font-weight-semibold);
-}
-
-.sample__mono {
-  font-family: var(--ks-font-family-mono);
-  font-size: var(--ks-font-size-sm);
-  color: var(--ks-color-text-muted);
-}
-
-.sample__badges {
+.playground__row {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: var(--ks-space-2);
 }
 
@@ -542,6 +522,45 @@ main {
   }
 }
 
+/* Motion demo: rows slide in on arrival; under reduced motion they appear in place */
+
+.motion .motion__rows {
+  display: grid;
+  gap: var(--ks-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  min-height: calc(var(--ks-target-touch) * 3);
+}
+
+.motion__row {
+  display: flex;
+  align-items: center;
+  gap: var(--ks-space-2);
+  padding: var(--ks-space-2) var(--ks-space-3);
+  border: 1px solid var(--ks-color-border);
+  border-radius: var(--ks-radius-md);
+  font-size: var(--ks-font-size-sm);
+  animation: motion-arrive var(--ks-motion-duration-slow) var(--ks-motion-easing-standard);
+}
+
+.motion--reduced .motion__row {
+  animation: none;
+}
+
+@keyframes motion-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(var(--ks-space-2));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion__row {
+    animation: none;
+  }
+}
+
 /* Now and the closing line */
 
 .now {
@@ -590,11 +609,6 @@ main {
 .craft__line a {
   margin-left: var(--ks-space-2);
   font-size: var(--ks-font-size-sm);
-}
-
-.craft__sample {
-  max-width: 28rem;
-  margin-top: var(--ks-space-4);
 }
 
 /* Images */
@@ -901,9 +915,6 @@ main {
     width: 100%;
   }
 
-  .sample__swatches {
-    grid-template-columns: repeat(9, 1fr);
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

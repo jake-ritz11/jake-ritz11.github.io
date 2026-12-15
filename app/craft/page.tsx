@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { KeystoneSample } from "@/components/CardMedia";
 import { ApprovalDemo, VisibilityDemo } from "@/components/demos/AgentDemos";
 import { CommandDemo } from "@/components/demos/CommandDemo";
+import { MotionDemo } from "@/components/demos/MotionDemo";
 import { StreamingDemo } from "@/components/demos/StreamingDemo";
+import { KeystonePlayground } from "@/components/KeystonePlayground";
 import { SITE } from "@/content/site";
 
 export const metadata: Metadata = {
@@ -28,6 +29,7 @@ const GROUPS: { title: string; pieces: Piece[] }[] = [
     pieces: [
       { name: "Approval", line: "A diff the agent waits on until you decide.", from: AGENT, demo: <ApprovalDemo /> },
       { name: "Visibility", line: "One agent run at three levels of detail.", from: AGENT, demo: <VisibilityDemo /> },
+      { name: "Motion", line: "Status that moves only to say something arrived, runs or finished.", from: AGENT, demo: <MotionDemo /> },
     ],
   },
   {
@@ -46,12 +48,12 @@ const GROUPS: { title: string; pieces: Piece[] }[] = [
     pieces: [
       { name: "Command menu", line: "Grouped commands in a combobox NVDA can read.", from: KEYSTONE, demo: <CommandDemo /> },
       {
-        name: "Tokens",
-        line: "Palette and semantic colors, live in the current theme.",
+        name: "Components",
+        line: "A segmented control, buttons and a menu, each with keyboard support.",
         from: KEYSTONE,
         demo: (
-          <div className="craft__sample">
-            <KeystoneSample />
+          <div className="demo">
+            <KeystonePlayground />
           </div>
         ),
       },

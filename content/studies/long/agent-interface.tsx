@@ -1,4 +1,5 @@
 import { ApprovalDemo, VisibilityDemo } from "@/components/demos/AgentDemos";
+import { MotionDemo } from "@/components/demos/MotionDemo";
 import { Figure, ThemedImage } from "@/components/media";
 import { KEYSTONE_AGENT, KEYSTONE_DOCS } from "@/content/site";
 
@@ -78,17 +79,7 @@ export function AgentInterfaceLong() {
         is still running, or finished. Loops take two seconds a cycle. Nothing moves under the pointer. And with reduced motion
         on, the movement stops but the information stays, as words, color or a still mark.
       </p>
-      <Figure>
-        <div className="phone">
-          <ThemedImage
-            light="/media/agent-phone-light.webp"
-            dark="/media/agent-phone-dark.webp"
-            alt="The agent app on a phone: the plan, the diff with Approve and Reject, and the note field, stacked in one column."
-            width={390}
-            height={844}
-          />
-        </div>
-      </Figure>
+      <MotionDemo />
 
       <h2>Results so far</h2>
       <ul>

@@ -1,4 +1,5 @@
 import { ApprovalDemo, VisibilityDemo } from "@/components/demos/AgentDemos";
+import { MotionDemo } from "@/components/demos/MotionDemo";
 import { Figure, ThemedImage } from "@/components/media";
 import { KEYSTONE_AGENT, KEYSTONE_DOCS } from "@/content/site";
 
@@ -39,17 +40,7 @@ export function AgentInterface() {
         Animation only says something arrived, is running or finished. Two-second loops. Words and color in place of movement
         under reduced motion.
       </p>
-      <Figure>
-        <div className="phone">
-          <ThemedImage
-            light="/media/agent-phone-light.webp"
-            dark="/media/agent-phone-dark.webp"
-            alt="The agent app on a phone: the plan, the diff with Approve and Reject, and the note field, stacked in one column."
-            width={390}
-            height={844}
-          />
-        </div>
-      </Figure>
+      <MotionDemo />
 
       <h2>Status</h2>
       <p>
