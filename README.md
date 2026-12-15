@@ -1,6 +1,6 @@
 # jake-ritz11.github.io
 
-My portfolio: four case studies, built with [Keystone](https://github.com/jake-ritz11/keystone),
+My portfolio: four projects, built with [Keystone](https://github.com/jake-ritz11/keystone),
 my design system. Next.js, exported as a static site.
 
 ```bash
