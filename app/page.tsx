@@ -23,9 +23,6 @@ export default function Home() {
                 <CardMedia slug={p.slug} />
               </div>
               <div className="card__body">
-                <p className="card__kind">
-                  {p.kind} · {p.when}
-                </p>
                 <h3 className="card__title">
                   <Link href={`/work/${p.slug}/`} className="card__link">
                     {p.title}
