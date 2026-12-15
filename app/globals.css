@@ -820,10 +820,6 @@ main {
   margin: 0;
 }
 
-.case__length {
-  margin-bottom: var(--ks-space-6);
-}
-
 .case__next {
   display: flex;
   flex-direction: column;
