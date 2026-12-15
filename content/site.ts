@@ -7,11 +7,11 @@ export const SITE = {
   github: "https://github.com/jake-ritz11",
   linkedin: "https://www.linkedin.com/in/jakeritz/",
   source: "https://github.com/jake-ritz11/jake-ritz11.github.io",
-  /** A few personal lines, a line each, in the shape of Paco Coursey's Now section. */
+  /** A few personal lines in Jake's own words, in the shape of Paco Coursey's Now section. */
   now: [
-    "“Good design is as little design as possible.” That’s Dieter Rams, and it’s the bar I hold my interfaces to.",
-    "Fly fishing in the Flat Tops, where I learned.",
-    "Mudkip is my favorite Pokémon.",
+    "Getting better at doing. I’ve had plenty of ideas I never acted on, and Derby Creek was my first giant leap. It’s a risk, but I’d rather see it through than wonder what if for the rest of my life.",
+    "There’s a feeling you can’t get anywhere else from watching someone use something I built, whether it’s a game or a product. I’ll keep making games in my free time however Derby Creek does, and I want to build applications people use every day. Everything that goes into them: UX, typography, design, motion, performance.",
+    "Enjoying fly fishing, collecting Pokémon cards and picking up new hobbies, most recently Riftbound. Synthwave on repeat.",
   ],
   /** The closing line, from the end of the Medium essay. */
   signoff: "Everything else I'm still figuring out.",
