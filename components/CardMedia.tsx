@@ -1,0 +1,91 @@
+import { Badge } from "@keystone-ui/ui";
+import { PixelImage, ThemedImage } from "./media";
+
+/** The picture at the top of each project card. Keystone's and the card app's are live markup. */
+export function CardMedia({ slug }: { slug: string }) {
+  switch (slug) {
+    case "keystone":
+      return <KeystoneSample />;
+    case "agent-interface":
+      return (
+        <ThemedImage
+          light="/media/agent-light.webp"
+          dark="/media/agent-dark.webp"
+          alt="The agent app: a plan with one step done, a proposed edit shown as a diff with Approve and Reject, and a preview of the website being edited."
+          width={1280}
+          height={800}
+          priority
+        />
+      );
+    case "derby-creek":
+      return (
+        <PixelImage
+          src="/media/dc-cast.webp"
+          alt="Derby Creek: the angler casts into a river that winds through a pixel-art pine forest."
+          width={640}
+          height={360}
+          priority
+        />
+      );
+    case "card-collection-app":
+      return <RankedFixes />;
+    default:
+      return null;
+  }
+}
+
+const SWATCHES = ["bg", "surface", "surface-raised", "border", "text-muted", "text", "accent", "success", "danger"];
+
+function KeystoneSample() {
+  return (
+    <div className="sample" aria-label="Keystone's color tokens and type, drawn live in the current theme" role="img">
+      <div className="sample__swatches" aria-hidden="true">
+        {SWATCHES.map((s) => (
+          <span key={s} className="sample__swatch" style={{ background: `var(--ks-color-${s})` }} />
+        ))}
+      </div>
+      <div className="sample__type" aria-hidden="true">
+        <span className="sample__aa">Aa</span>
+        <span className="sample__mono">--ks-color-accent</span>
+      </div>
+      <div className="sample__badges" aria-hidden="true">
+        <Badge tone="success" dot>
+          Passing
+        </Badge>
+        <Badge tone="accent" dot pulse>
+          Writing
+        </Badge>
+        <Badge>24 components</Badge>
+      </div>
+    </div>
+  );
+}
+
+const FIXES = [
+  ["1", "Price provenance on every value", "Do first"],
+  ["2", "Confirm-first adding, printing picker", "Do first"],
+  ["3", "Free, lossless export and import", "Do first"],
+  ["4", "On-device collection, account optional", "Do first"],
+];
+
+function RankedFixes() {
+  return (
+    <div className="fixes" role="img" aria-label="The top four of twenty ranked fixes from the research, each marked Do first.">
+      <div className="fixes__head" aria-hidden="true">
+        <span>#</span>
+        <span>Fix</span>
+        <span>Call</span>
+      </div>
+      {FIXES.map(([n, fix, call]) => (
+        <div key={n} className="fixes__row" aria-hidden="true">
+          <span>{n}</span>
+          <span>{fix}</span>
+          <span>{call}</span>
+        </div>
+      ))}
+      <div className="fixes__more" aria-hidden="true">
+        and 16 more, ranked by impact and effort
+      </div>
+    </div>
+  );
+}
