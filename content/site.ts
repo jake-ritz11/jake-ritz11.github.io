@@ -83,7 +83,7 @@ export const PROJECTS: Project[] = [
     title: "Derby Creek",
     kind: "Game",
     when: "2024 to now",
-    summary: "Cozy pixel-art fly-fishing roguelike, made without AI.",
+    summary: "Cozy pixel-art fly-fishing roguelike.",
     role: "Founder; game designer and programmer",
     stack: "Godot, GDScript",
     result: "18,000 Steam wishlists ahead of a planned late-2027 release.",

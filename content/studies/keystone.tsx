@@ -5,45 +5,16 @@ import { KEYSTONE_DOCS, KEYSTONE_REPO } from "@/content/site";
 export function Keystone() {
   return (
     <>
-      <section className="in-short" aria-labelledby="in-short">
-        <h2 id="in-short">In short</h2>
-        <ul>
-          <li>
-            A React design system with 24 components, built on what the browser already gives you (
-            <code>&lt;dialog&gt;</code>, <code>popover</code> and anchor positioning). An MCP server hands Claude the tokens and
-            the component reference, then audits what it writes.
-          </li>
-          <li>
-            425 Playwright tests in Chromium and WebKit, plus NVDA running in CI. NVDA found a bug none of the other tests
-            could.
-          </li>
-        </ul>
-      </section>
-
       <h2>Built for agents to read</h2>
       <p>
-        I wanted a component kit that an AI agent could build with correctly. Agents guess. They make up
-        props, hard-code colors and drop the focus ring. So the system had to be something a model could read, and it had to
-        be able to check the model&apos;s work.
-      </p>
-      <p>
-        That gave me three goals. Every value comes from a token. Every component brings its keyboard model and reduced-motion
-        fallback with it. And the rules run as code that checks the work.
+        Agents guess. They make up props, hard-code colors and drop the focus ring. An MCP server gives Claude the tokens and
+        the component reference, then audits what it writes.
       </p>
 
-      <h2>What I built</h2>
+      <h2>Tokens</h2>
       <p>
-        The tokens come in two tiers. The palette holds every raw color, and the semantic tier says what each one is for (
-        <code>accent</code>, <code>textMuted</code>) across light, dark and two high-contrast themes. Components only ever read
-        the semantic tier, through CSS variables. This site is built from the same packages, so if you switch the theme or turn
-        on high contrast from the header, every color here follows.
-      </p>
-      <p>
-        The MCP server has four tools: <code>get_tokens</code>, <code>get_component</code>, <code>audit_component</code> and{" "}
-        <code>generate_component</code>. The audit fails a file for a hard-coded color, off-scale spacing, a pointer target
-        with no <code>:focus-visible</code> style, motion with no reduced-motion fallback, or a clickable <code>div</code>.
-        The component reference reads the same data the docs pages render, and the props tables come from each
-        component&apos;s JSDoc. That way the docs and the agent read the same sentence I see in my editor.
+        A palette tier and a semantic tier, in light, dark and two high-contrast themes. This site runs on them. Switch the
+        theme from the header.
       </p>
       <Figure>
         <ThemedImage
@@ -55,62 +26,36 @@ export function Keystone() {
         />
       </Figure>
 
-      <h2>Decisions</h2>
-      <h3>The platform over a headless library</h3>
+      <h2>On the platform</h2>
       <p>
-        Dialog uses <code>showModal()</code>. Menu, Tooltip and Popover use the <code>popover</code> attribute and CSS anchor
-        positioning. That cut a dependency, and a layer of focus management I&apos;d otherwise have to trust. The tradeoff is
-        the browser floor (Chrome and Edge 120, Firefox 129, Safari 17.5), and jsdom doesn&apos;t implement any of it, so every
-        behavior test runs in real browser engines.
+        Dialog on <code>showModal()</code>. Menu, Tooltip and Popover on the <code>popover</code> attribute and CSS anchor
+        positioning. React is the only runtime dependency.
       </p>
-      <h3>A screen reader in CI</h3>
+
+      <h2>A screen reader in CI</h2>
       <p>
-        Role and name checks don&apos;t tell you what a screen-reader user hears. NVDA runs in CI on Windows on every push,
-        and the tests check the words it speaks. To be fair, most of what the first runs caught were mistakes in my own tests.
-        Then they caught a real one. When the command menu opened, NVDA read the first command and never mentioned the search
-        field, so nobody using it was told they could type.
+        NVDA runs on every push and checks the words it speaks. It caught a command menu that never announced its search
+        field, and tabs read twice because of <code>aria-controls</code>.
       </p>
+
+      <h2>Streaming replies</h2>
       <p>
-        NVDA also read each newly selected tab twice. I couldn&apos;t find the cause in the markup, so I built a test page. It
-        added the tab pattern&apos;s attributes one at a time, and CI recorded what NVDA said after each. The repeat only showed up
-        once <code>aria-controls</code> was added, so Tabs doesn&apos;t set it.
-      </p>
-      <h3>What a streaming reply should say</h3>
-      <p>
-        A reply from an agent shows up a few characters at a time. Make the text a live region and the screen reader gets every
-        change. Keep it silent and people wait for the end. <code>StreamingText</code> sits in between. A hidden region gets
-        whole sentences, and an unfinished one is only read once the stream pauses. Try both below.
+        Whole sentences go to a hidden live region instead of every change. NVDA spoke 6 utterances instead of 25.{" "}
+        <a href={`${KEYSTONE_DOCS}/writing/streaming`}>How it was measured</a>.
       </p>
       <StreamingDemo />
-      <p>
-        In CI, NVDA spoke the example&apos;s 6 sentences as 6 utterances. With the text itself as the live region, it started 25
-        utterances, each one going back to the first word. The sources and the limits are in{" "}
-        <a href={`${KEYSTONE_DOCS}/writing/streaming`}>Streaming and screen readers</a>.
-      </p>
 
-      <h2>What&apos;s tested</h2>
+      <h2>Tested</h2>
       <ul>
-        <li>24 components, each with a keyboard model, focus return, a reduced-motion fallback, and both themes.</li>
+        <li>24 components, each with a keyboard model, focus return and a reduced-motion fallback.</li>
         <li>425 Playwright tests in Chromium and WebKit, plus Firefox in CI.</li>
-        <li>36 NVDA checks.</li>
-        <li>axe on every docs page in four themes, and screenshot comparisons of every example in light and dark.</li>
-        <li>
-          For the trickier tests, I broke the code each one guards and made sure it failed. No test gets to pass without
-          checking something.
-        </li>
+        <li>36 NVDA checks, and axe on every docs page in four themes.</li>
       </ul>
 
-      <h2>What isn&apos;t proven</h2>
+      <h2>Not proven yet</h2>
       <p>
-        The MCP server exists to change what Claude builds, and that&apos;s still an expectation. The eval harness gives Claude 8
-        UI tasks with and without the tools and scores the files. It&apos;s tested against a scripted model, and I wrote my
-        expectations down before the first real run (<a href={`${KEYSTONE_DOCS}/writing/evals`}>the method</a>). Only NVDA with
-        Chrome is automated. VoiceOver and JAWS are manual checks I haven&apos;t done yet.
-      </p>
-      <h2>What I&apos;d do differently</h2>
-      <p>
-        I&apos;d put the screen reader in CI with the first component. I added it with the fifteenth, and the command menu bug
-        would have been caught the day I wrote it.
+        Whether the MCP server changes what Claude builds. The eval harness is built and tested against a scripted model (
+        <a href={`${KEYSTONE_DOCS}/writing/evals`}>the method</a>). VoiceOver and JAWS are still manual.
       </p>
       <p>
         <a href={KEYSTONE_DOCS}>Docs site</a> · <a href={KEYSTONE_REPO}>Source</a> ·{" "}
