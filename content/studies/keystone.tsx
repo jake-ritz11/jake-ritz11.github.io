@@ -1,5 +1,5 @@
+import { CommandDemo } from "@/components/demos/CommandDemo";
 import { StreamingDemo } from "@/components/demos/StreamingDemo";
-import { Figure, ThemedImage } from "@/components/media";
 import { KEYSTONE_DOCS, KEYSTONE_REPO } from "@/content/site";
 
 export function Keystone() {
@@ -18,15 +18,7 @@ export function Keystone() {
         field, which none of the other tests found. Replies that stream in reach the screen reader in whole sentences, which
         you can try below.
       </p>
-      <Figure>
-        <ThemedImage
-          light="/media/keystone-cmd-light.webp"
-          dark="/media/keystone-cmd-dark.webp"
-          alt="Keystone's command menu: a search field, then commands grouped under Tasks, View and Help, with keyboard shortcuts on the right."
-          width={561}
-          height={400}
-        />
-      </Figure>
+      <CommandDemo />
       <StreamingDemo />
       <p>
         <a href={KEYSTONE_DOCS}>Docs site</a> · <a href={KEYSTONE_REPO}>Source</a> ·{" "}
