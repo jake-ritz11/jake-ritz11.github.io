@@ -15,9 +15,8 @@ export function DerbyCreek() {
         <ul>
           <li>
             A cozy pixel-art roguelike about fly fishing. I started it on my own in 2024, and now it&apos;s Ritz Studios, a fully
-            remote team of twelve. I design and program it.
+            remote team of twelve. I design and program it, and we make it without AI.
           </li>
-          <li>No AI on this project. That was a choice I made on day one.</li>
           <li>
             18,000 Steam wishlists. We&apos;re talking with publishers, and if none of those work out we&apos;ll keep going
             ourselves. Release is planned for late 2027.
@@ -34,8 +33,7 @@ export function DerbyCreek() {
       <p>
         It&apos;s named after a creek in the Flat Tops of Colorado that&apos;s been in my family for three generations. It&apos;s
         where I learned to fish, and later to fly fish. I want the game to give some of that place to people who will never
-        stand in it:
-        calm morning casts, the tug of a catch you can&apos;t see yet, and fish that only surface once in a while.
+        stand in it, like a calm morning cast or the tug of a catch you can&apos;t see yet.
       </p>
       <Figure wide caption="Casting into the river. Every run is a different stretch of water.">
         <PixelImage
@@ -48,14 +46,14 @@ export function DerbyCreek() {
 
       <h2>What I do</h2>
       <p>
-        I&apos;m the game&apos;s designer and one of its programmers. I decide what a run is, what the player builds, and how it
-        should feel to catch something, and then I write a lot of the code that makes it happen. I also run the studio: the
-        team, the Steam page, the Kickstarter, and now the conversations with publishers.
+        I&apos;m the game&apos;s designer and one of its programmers. I decide what a run is and how it should feel to catch
+        something. Then I write a lot of the code that makes it happen. I also run the studio, from the Steam page and the
+        Kickstarter to the publisher calls.
       </p>
       <p>
-        The short version of the design is this. You pick a rig, fish your way through each day, and spend what you earn on
+        You pick a rig, fish your way through each day, and spend what you earn on
         tackle between days.
-        The tackle you pack decides the fly you throw, and every catch sets off a chain of your items, one after another, so a
+        The tackle you pack decides the fly you throw. Every catch sets off a chain of your items, one after another, so a
         quiet bite can turn into the catch that saves a run.
       </p>
       <Figure wide caption="A catch. Each piece of tackle that fired is listed with what it added.">
@@ -70,12 +68,12 @@ export function DerbyCreek() {
       <h2>No AI, on purpose</h2>
       <p>
         I use Claude every day as a frontend engineer at my day job, so I knew exactly what it could do. When I tried it for game
-        work early on, it helped with math and some logic. But so much of what makes a game good is the feel of it: the rhythm,
+        work early on, it helped with math and some logic. But so much of what makes a game good is the feel of it, and
         the moment something finally clicks. You can&apos;t prompt your way into that. You have to play it, adjust it, break it
         and try again until it feels right.
       </p>
       <p>
-        So from day one I told everyone on the team: no AI on this project. Building that way meant opening documentation and
+        From day one I told everyone on the team: no AI on this project. Building that way meant opening documentation and
         watching tutorials three times until things clicked. It&apos;s been one of the most enjoyable things I&apos;ve done
         professionally in years, and it reconnected me with why I got into this. I want every decision in Derby Creek to have
         come from a person. I wrote the longer version, with both sides of the argument, in <a href={ESSAY}>Why I banned AI from my game studio</a>.

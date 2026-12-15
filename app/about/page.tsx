@@ -9,9 +9,9 @@ export default function About() {
     <div className="page prose about">
       <h1>About</h1>
       <p className="intro__lede">
-        I&apos;m Jake Ritz, a design engineer. The part of this work I care about most is where the design call and the code are
-        the same call: what a screen reader hears while a reply streams in, when an agent should stop and ask, how a rule in a
-        game reads at a glance.
+        I&apos;m Jake Ritz, a design engineer. The work I like most is where the design call and the code are the same call.
+        Deciding what a screen reader hears while a reply streams in is one. Deciding when an agent should stop and ask is
+        another.
       </p>
       <p>
         By day I&apos;m a frontend software engineer. I&apos;ve always liked seeing my results, and UX is where I take the most

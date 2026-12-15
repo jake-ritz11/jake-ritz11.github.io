@@ -23,7 +23,7 @@ export function AgentInterface() {
         </ul>
       </section>
 
-      <h2>The question</h2>
+      <h2>Three open questions</h2>
       <p>
         Coding agents can read a codebase, make a plan and edit files. The interfaces around them are newer than the agents,
         and three questions about them are still open. Should the agent start right away, or show a plan and wait? How much of
@@ -32,8 +32,8 @@ export function AgentInterface() {
       </p>
       <p>
         I didn&apos;t want to just argue for one answer to each. So I built an app where each answer is a setting, and I wrote
-        down what I expect from each one before anyone used it. That way I can&apos;t quietly adjust my expectations to fit the
-        results.
+        down what I expect from each one before anyone used it. That way I can&apos;t move the goalposts once the results come
+        in.
       </p>
       <Figure
         wide
@@ -59,7 +59,7 @@ export function AgentInterface() {
       <h2>How it&apos;s built</h2>
       <p>
         The agent&apos;s logic has no React in it. <code>agent-core</code> turns events (a streamed piece of text, a tool
-        call, an approval) into session state through a pure reducer, and its tests run in Node. The tools run in the browser
+        call, an approval) into session state through a pure reducer. Its tests run in Node. The tools run in the browser
         against an in-memory copy of a small website, so nothing the model writes can touch a real file system. The preview
         shows that site in a sandboxed iframe with scripts off.
       </p>
