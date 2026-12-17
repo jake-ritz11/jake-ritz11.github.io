@@ -193,7 +193,7 @@ export interface WritingLink {
   date: string;
 }
 
-/** Write-ups: one essay on Medium, the rest on the Keystone docs site. */
+/** Write-ups: one essay on Medium, the question card study on this site, the rest on the Keystone docs site. */
 export const WRITING: WritingLink[] = [
   {
     title: "Why I banned AI from my game studio",
@@ -231,6 +231,12 @@ export const WRITING: WritingLink[] = [
       "Keystone next to five libraries, six design systems and three agent kits.",
     href: `${DOCS}/writing/comparison`,
     date: "Oct 2026",
+  },
+  {
+    title: "Preview enhancement for AskUserQuestion",
+    summary: "Why a text preview can't show a color, a chart or an animation.",
+    href: "/work/question-card/",
+    date: "Dec 2026",
   },
 ];
 
