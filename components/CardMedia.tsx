@@ -13,7 +13,7 @@ export function CardMedia({ slug }: { slug: string }) {
         <div
           className="preview"
           role="img"
-          aria-label="Keystone's color tokens and type in its light theme; hovering shows the dark theme."
+          aria-label="Keystone's color tokens and type in the page's theme; hovering shows its other theme."
         >
           <div className="ks-flip">
             <div
