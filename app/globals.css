@@ -2491,3 +2491,55 @@ main {
   padding-top: var(--ks-space-6);
   border-top: 1px solid var(--ks-color-border);
 }
+
+/* Question card study: today's card beside a slot for the redesign */
+.qcompare {
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+}
+
+.qcompare--desktop {
+  grid-template-columns: 1fr;
+}
+
+.qcompare__side .demo__label {
+  margin: 0 0 var(--ks-space-2);
+}
+
+.qcompare__frame {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 0;
+  border-radius: var(--ks-radius-md);
+  background: transparent;
+}
+
+.qcompare__frame--phone {
+  max-width: 340px;
+  margin-inline: auto;
+}
+
+.qcompare__slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ks-space-1);
+  padding: var(--ks-space-4);
+  border: 1px dashed var(--ks-color-border-strong);
+  border-radius: var(--ks-radius-md);
+  text-align: center;
+  font-size: var(--ks-font-size-sm);
+}
+
+.qcompare--phone .qcompare__slot {
+  max-width: 340px;
+  margin-inline: auto;
+}
+
+@media (max-width: 560px) {
+  .qcompare {
+    grid-template-columns: 1fr;
+  }
+}
