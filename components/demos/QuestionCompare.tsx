@@ -6,6 +6,9 @@ import { QUESTION_SITE } from "@/content/site";
 
 type View = "card" | "phone";
 
+/** Question sets on the demos page that the study frames. */
+type QuestionSet = "design" | "build" | "ship" | "charts" | "type" | "layout" | "copy";
+
 /** The demos' page; a local copy can stand in while developing. */
 const DEMOS = process.env.NEXT_PUBLIC_QUESTION_DEMOS ?? `${QUESTION_SITE}study/demos/`;
 
@@ -19,7 +22,7 @@ function pageTheme(): "light" | "dark" {
 }
 
 /** Today's card, framed from the demos so the study and the demos are one build. It follows the page's theme. */
-function TodayFrame({ view, set, q, title }: { view: View; set: "design" | "build"; q: number; title: string }) {
+function TodayFrame({ view, set, q, title }: { view: View; set: QuestionSet; q: number; title: string }) {
   const ref = useRef<HTMLIFrameElement>(null);
   const [height, setHeight] = useState<number | null>(null);
 
@@ -74,7 +77,7 @@ export function QuestionCompare({
   redesign,
 }: {
   view: View;
-  set: "design" | "build";
+  set: QuestionSet;
   q: number;
   hint: string;
   question: string;
