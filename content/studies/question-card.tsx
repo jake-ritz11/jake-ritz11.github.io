@@ -46,8 +46,11 @@ export function QuestionCard() {
         redesign="the box draws each layout as a wireframe, next to today's."
       />
 
-      <h2>An animation, in words</h2>
-      <p>An animation gets a sentence. I have to picture it myself, or ask Claude to build it so I can watch.</p>
+      <h2>Show me the animation</h2>
+      <p>
+        Today an animation is one line of text. I can&apos;t watch a sentence, so I either picture it in my head or ask
+        Claude to build it so I can see it play.
+      </p>
       <QuestionCompare
         view="card"
         set="design"
@@ -58,19 +61,19 @@ export function QuestionCard() {
         redesign="the box plays each option's animation."
       />
 
-      <h2>A graph, as a formula</h2>
+      <h2>A chart, as a word</h2>
       <p>
-        When the choice is a curve, today&apos;s box holds the formula. I want both curves on one chart, so I can see
-        what changes.
+        When the choice is a chart type, today&apos;s box says <code>type: &quot;bar&quot;</code>. I want to see the
+        chart.
       </p>
       <QuestionCompare
         view="card"
         set="charts"
-        q={0}
+        q={1}
         hint="Hover each option to change the preview."
-        question="Which one shows how each curve changes the game?"
-        title="the XP curve question"
-        redesign="the box draws today's curve dashed and this option's curve solid."
+        question="Which one shows you the chart you're picking?"
+        title="the signups chart question"
+        redesign="the box draws the same twelve months as each chart."
       />
 
       <h2>All of the text looks the same</h2>
@@ -88,16 +91,19 @@ export function QuestionCard() {
         redesign="the box shows each fix as a diff."
       />
 
-      <h2>A word change</h2>
-      <p>For wording, I want to see the message where it shows up, and which words changed.</p>
+      <h2>Before it posts</h2>
+      <p>
+        When Claude asks whether to post a reply for me, today&apos;s box holds the reply as plain text. I want to see it
+        the way it&apos;ll look once it&apos;s posted.
+      </p>
       <QuestionCompare
         view="card"
-        set="design"
+        set="ship"
         q={3}
         hint="Hover each option to change the preview."
-        question="Which one shows what each message changes?"
-        title="the error message question"
-        redesign="the box shows the message in place, with the changed words marked."
+        question="Which one shows you what will be posted?"
+        title="the review reply question"
+        redesign="the box shows the reply as it will look on the pull request."
       />
 
       <h2>On the phone</h2>
