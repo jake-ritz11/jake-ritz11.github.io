@@ -1562,7 +1562,7 @@ main {
   }
 }
 
-/* Question card preview: claude.ai's colour tokens (surface-popover, text, accent, clay); card shades are tints over the surface. */
+/* Question card preview: claude.ai's color tokens (surface-popover, text, accent, clay); card shades are tints over the surface. */
 .qcard-art {
   --q-bg: #ffffff;
   --q-card: #f2f2f2;

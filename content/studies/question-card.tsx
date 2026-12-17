@@ -6,7 +6,7 @@ export function QuestionCard() {
     <>
       <p>I hate not seeing mocks in Claude&apos;s questions.</p>
       <p>
-        When Claude Code asks me a multiple-choice question, every option is a line of text. A layout, a colour, an
+        When Claude Code asks me a multiple-choice question, every option is a line of text. A layout, a color, an
         animation, a chart: it all gets described in words. Previews can&apos;t show it. And all of the text looks the
         same. There&apos;s no code styling, no other styling, nothing to help show what Claude is trying to get across.
       </p>
@@ -46,9 +46,9 @@ export function QuestionCard() {
         redesign="the box draws each layout as a wireframe, next to today's."
       />
 
-      <h2>Show me the colour</h2>
+      <h2>Show me the color</h2>
       <p>
-        For a colour, today&apos;s box gives me a hex code, like <code>--accent: #2f5bea;</code>. I can&apos;t picture
+        For a color, today&apos;s box gives me a hex code, like <code>--accent: #2f5bea;</code>. I can&apos;t picture
         that on my site. I want to see it on the buttons and links.
       </p>
       <QuestionCompare
@@ -56,9 +56,9 @@ export function QuestionCard() {
         set="design"
         q={1}
         hint="Hover each option to change the preview."
-        question="Which one shows you what each colour looks like?"
-        title="the accent colour question"
-        redesign="the box puts each colour on the page, next to today's."
+        question="Which one shows you what each color looks like?"
+        title="the accent color question"
+        redesign="the box puts each color on the page, next to today's."
       />
 
       <h2>Show me the animation</h2>

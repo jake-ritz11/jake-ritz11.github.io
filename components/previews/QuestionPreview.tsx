@@ -1,5 +1,5 @@
 /**
- * The redesigned question card from the multiple-choice study, in Claude's own colour tokens: options on the left,
+ * The redesigned question card from the multiple-choice study, in Claude's own color tokens: options on the left,
  * a preview box on the right that plays the focused option's logo reveal. Hovering the card moves focus from
  * Fade up to Letter stagger, and the box plays that one instead.
  */
