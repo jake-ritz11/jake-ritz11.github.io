@@ -54,7 +54,7 @@ export const PROJECTS: Project[] = [
     title: "Interface studies",
     kind: "Interactive studies",
     when: "2026",
-    summary: "Twelve interactive studies of layout, motion, loading states and data, built around one fictional project tracker.",
+    summary: "Interactive studies of layout, motion, interactions and data, built around a fictional project tracker.",
     role: "Solo: design, engineering, writing",
     stack: "HTML, CSS, JavaScript modules, no build step",
     result: "Twelve studies and a working demo workspace, live on GitHub Pages.",

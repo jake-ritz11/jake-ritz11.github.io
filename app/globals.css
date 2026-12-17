@@ -257,7 +257,7 @@ kbd {
   display: flex;
   gap: 30px;
   margin-left: auto;
-  font-size: 15px;
+  font-size: 17px;
   font-weight: var(--ks-font-weight-medium);
 }
 
@@ -413,11 +413,23 @@ main {
 }
 
 .card__media {
+  position: relative;
   aspect-ratio: 1.77;
   display: grid;
   overflow: hidden;
   border-radius: var(--radius-stage);
   background: var(--stage);
+}
+
+/* A hairline over the edge, so a light screenshot still reads against the light stage and page. */
+.card__media::after,
+.figure__frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px var(--ks-color-border);
+  pointer-events: none;
 }
 
 .card__media > img {
@@ -822,6 +834,7 @@ main {
 }
 
 .figure__frame {
+  position: relative;
   border-radius: var(--radius-stage);
   overflow: hidden;
   background: var(--stage);
