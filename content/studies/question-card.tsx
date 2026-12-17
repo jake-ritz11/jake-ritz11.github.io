@@ -128,8 +128,8 @@ export function QuestionCard() {
         worth the extra usage to generate the mocks and previews.
       </p>
       <p>
-        But I&apos;m visually oriented, and I need to see changes before I commit to a direction. For me, it&apos;s worth
-        it.
+        But for someone who&apos;s visually oriented and needs to see changes before committing to a direction,
+        it&apos;s worth it to me.
       </p>
     </>
   );
