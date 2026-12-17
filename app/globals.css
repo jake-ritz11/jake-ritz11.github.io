@@ -372,8 +372,8 @@ main {
   padding: 58px 0 52px;
 }
 
-/* The Ritz Studios R mark in motion, where the studies site has its asterisk. Over 14s the dots
-   and the bar run together into one shape, turn the R a quarter turn, and come back to rest. */
+/* The Ritz Studios R mark in motion, where the studies site has its asterisk. It rests, plays one
+   short move, rests again, and plays the next; the moves are web animations in RitzMotion.tsx. */
 .kinetic {
   position: relative;
   flex-shrink: 0;
@@ -393,157 +393,32 @@ main {
   fill: currentColor;
 }
 
-.ritz-motion__goo .ritz-motion__dot--1 {
-  animation: ritz-dot-1 14s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+/* Moves that fly in or out stay inside the mark's own box. */
+.ritz-motion
+  > svg:is([data-move="launch"], [data-move="dart"], [data-move="drop"]) {
+  overflow: hidden;
 }
 
-.ritz-motion__goo .ritz-motion__dot--2 {
-  animation: ritz-dot-2 14s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+.ritz-motion__mark,
+.ritz-motion__dot,
+.ritz-motion__slab {
+  transform-box: fill-box;
+  transform-origin: center;
 }
 
-.ritz-motion__goo .ritz-motion__dot--3 {
-  animation: ritz-dot-3 14s cubic-bezier(0.65, 0, 0.35, 1) infinite;
-}
-
-.ritz-motion__goo .ritz-motion__dot--4 {
-  animation: ritz-dot-4 14s cubic-bezier(0.65, 0, 0.35, 1) infinite;
-}
-
-.ritz-motion__goo .ritz-motion__dot--5 {
-  animation: ritz-dot-5 14s cubic-bezier(0.65, 0, 0.35, 1) infinite;
-}
-
-.ritz-motion__goo .ritz-motion__slab {
+.ritz-motion__mark {
   transform-box: view-box;
-  transform-origin: 22.2px 22.2px;
-  animation: ritz-slab 14s cubic-bezier(0.65, 0, 0.35, 1) infinite;
 }
 
-/* The crisp copy shows only at rest, so the R's corners stay sharp there. */
-.ritz-motion__crisp {
-  animation: ritz-crisp 14s linear infinite;
+.ritz-motion__in,
+.ritz-motion__ring {
+  opacity: 0;
 }
 
-@keyframes ritz-crisp {
-  0%,
-  9%,
-  95%,
-  100% {
-    opacity: 1;
-  }
-
-  11%,
-  93% {
-    opacity: 0;
-  }
-}
-
-/* Rest, then all five dots meet the bar in the middle, then the R a quarter turn round, then rest. */
-@keyframes ritz-dot-1 {
-  0%,
-  10%,
-  92%,
-  100% {
-    transform: translate(0, 0);
-  }
-  30%,
-  40% {
-    transform: translate(10.3px, 10.3px);
-  }
-  60%,
-  72% {
-    transform: translate(30.9px, 0);
-  }
-}
-
-@keyframes ritz-dot-2 {
-  0%,
-  10%,
-  92%,
-  100% {
-    transform: translate(0, 0);
-  }
-  30%,
-  40% {
-    transform: translate(3.8px, 8.3px);
-  }
-  60%,
-  72% {
-    transform: translate(15.5px, 15.5px);
-  }
-}
-
-@keyframes ritz-dot-3 {
-  0%,
-  10%,
-  92%,
-  100% {
-    transform: translate(0, 0);
-  }
-  30%,
-  40% {
-    transform: translate(-7.7px, 17.3px);
-  }
-  60%,
-  72% {
-    transform: translate(0, 30.9px);
-  }
-}
-
-@keyframes ritz-dot-4 {
-  0%,
-  10%,
-  92%,
-  100% {
-    transform: translate(0, 0);
-  }
-  30%,
-  40% {
-    transform: translate(8.3px, 4.9px);
-  }
-  60%,
-  72% {
-    transform: translate(15.5px, -15.3px);
-  }
-}
-
-@keyframes ritz-dot-5 {
-  0%,
-  10%,
-  92%,
-  100% {
-    transform: translate(0, 0);
-  }
-  30%,
-  40% {
-    transform: translate(16.3px, -6px);
-  }
-  60%,
-  72% {
-    transform: translate(0.7px, -30.3px);
-  }
-}
-
-@keyframes ritz-slab {
-  0%,
-  10%,
-  92%,
-  100% {
-    transform: none;
-  }
-  30%,
-  40% {
-    transform: translate(-3px, -5px);
-  }
-  60%,
-  72% {
-    transform: rotate(90deg);
-  }
-}
-
-.ritz-motion[data-paused="true"]
-  :is(.ritz-motion__dot, .ritz-motion__slab, .ritz-motion__crisp) {
-  animation-play-state: paused;
+.ritz-motion__ring {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.1;
 }
 
 /* The "?" and the pause button sit under the mark and show on hover, focus or when paused. */
@@ -607,14 +482,6 @@ main {
 
 /* Reduced motion holds the R at rest and drops the pause button; the "?" stays. */
 @media (prefers-reduced-motion: reduce) {
-  .ritz-motion :is(.ritz-motion__dot, .ritz-motion__slab, .ritz-motion__crisp) {
-    animation: none;
-  }
-
-  .ritz-motion__crisp {
-    opacity: 1;
-  }
-
   .ritz-motion .kinetic__toggle {
     display: none;
   }
