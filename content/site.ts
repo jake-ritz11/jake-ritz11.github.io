@@ -193,13 +193,19 @@ export interface WritingLink {
   date: string;
 }
 
-/** Write-ups: one essay on Medium and the question card study on this site. */
+/** Write-ups: one essay on Medium, the Keystone case study on its docs site, the question card study on this site. */
 export const WRITING: WritingLink[] = [
   {
     title: "Why I banned AI from my game studio",
     summary: "Claude at my day job, no AI at my studio.",
     href: "https://medium.com/@jake.ritz11/why-i-banned-ai-from-my-game-studio-962daddecd8d",
     date: "Mar 2026",
+  },
+  {
+    title: "Case study: an interface for working with a coding agent",
+    summary: "How Keystone went from a design system to an agent interface.",
+    href: `${DOCS}/writing/case-study`,
+    date: "Oct 2026",
   },
   {
     title: "Preview enhancement for AskUserQuestion",
