@@ -752,21 +752,13 @@ main {
   font-size: var(--ks-font-size-xs);
 }
 
-/* Interface studies: Summit's project card between resize handles, from the studies' card cover.
-   Hovering the project card widens it to the handles. */
-
-@property --preview-edge {
-  syntax: "<length>";
-  inherits: false;
-  initial-value: 0px;
-}
+/* Interface studies: Summit's project card between the card study's resize handles. */
 
 .studies-art {
   --paper: #ffffff;
   --sub: #676763;
   --line: #e5e5e1;
   --muted: #f3f3f0;
-  --resize: 390ms cubic-bezier(0.23, 0.76, 0.25, 1);
   --shadow: 0 12px 24px -12px #2223, 0 2px 6px #2221, 0 0 0 1px #1212120b;
   color: #1c1c1b;
   font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
@@ -795,51 +787,34 @@ main {
 
 .studies-art__card {
   position: relative;
-  width: 390px;
+  width: 270px;
   height: 208px;
-}
-
-.studies-art__card::before {
-  content: "";
-  position: absolute;
-  inset: 0 60px;
-  border-radius: 14px;
-  box-shadow: var(--shadow);
-  transition: inset var(--resize);
 }
 
 .studies-art__project {
-  --preview-edge: 60px;
-  position: relative;
   height: 208px;
   overflow: hidden;
+  border-radius: 14px;
   background: var(--paper);
-  clip-path: inset(0 var(--preview-edge) round 14px);
-  transition: --preview-edge var(--resize);
+  box-shadow: var(--shadow);
 }
 
 .studies-art__landscape {
-  --preview-edge: 40px;
   height: 130px;
-  background: url("/media/summit-range.webp") center 48% / 100% 100%;
-  clip-path: inset(0 0 var(--preview-edge));
-  transition: --preview-edge var(--resize);
+  background: url("/media/summit-range.webp") center 48% / cover;
 }
 
 .studies-art__info {
   position: relative;
-  display: block;
   height: 78px;
   padding: 16px;
 }
 
 .studies-art__info strong {
   display: block;
-  width: fit-content;
   font-size: 18px;
   line-height: 1.23;
   letter-spacing: -0.04em;
-  transform: translate(60px, -40px);
 }
 
 .studies-art__faces {
@@ -861,54 +836,53 @@ main {
   font-size: 10px;
   font-weight: 600;
   letter-spacing: -0.025em;
-  transform: translate(-44px, -5px);
 }
 
 .studies-art__avatar + .studies-art__avatar {
-  margin-inline-start: 3px;
+  margin-inline-start: -5px;
 }
 
 .studies-art__avatar--1 {
   background: #ffceab;
   color: #753f1c;
-  transform: translate(-52px, -5px);
 }
 
 .studies-art__avatar--2 {
   background: #b2e3d6;
   color: #225342;
-  transform: translate(-60px, -5px);
 }
 
 .studies-art__count {
-  position: absolute;
-  top: 47px;
-  left: 16px;
+  display: grid;
+  margin-top: 6px;
   color: var(--sub);
   font-size: 13px;
   line-height: 20px;
-  transform: translate(60px, -35px);
 }
 
-.studies-art__progress,
-.studies-art__progress i {
-  display: block;
-  height: 5px;
-  border-radius: 9px;
-  background: var(--muted);
+.studies-art__count > span {
+  grid-area: 1 / 1;
 }
 
 .studies-art__progress {
   position: absolute;
   right: 16px;
-  bottom: 16px;
-  width: 238px;
-  transform: translateX(-60px);
+  bottom: 22px;
+  width: 96px;
+  height: 5px;
+  overflow: hidden;
+  border-radius: 9px;
+  background: var(--muted);
 }
 
+/* The fill is full width and slides into place, so only transform changes: 8 of 12 sits 32px
+   short of the end, 9 of 12 sits 24px short. Whole pixels keep the edge crisp while it moves. */
 .studies-art__progress i {
-  width: 66.67%;
+  display: block;
+  height: 100%;
+  border-radius: inherit;
   background: #f25424;
+  transform: translateX(-32px);
 }
 
 .studies-art__handle {
@@ -918,13 +892,11 @@ main {
   width: 1px;
   height: 118%;
   border-left: 1px dashed #9a999885;
-  transform: translateX(60px);
 }
 
 .studies-art__handle--end {
   left: auto;
   right: -22px;
-  transform: translateX(-60px);
 }
 
 .studies-art__handle::before {
@@ -949,30 +921,88 @@ main {
   box-shadow: 0 0 0 1px var(--line), 0 2px 3px #1111;
 }
 
-.studies-art :is(strong, .studies-art__avatar, .studies-art__count, .studies-art__progress),
-.studies-art__handle {
-  transition: transform var(--resize);
+/* Keystone: the same sample in Keystone's light and dark tokens, one laid over the other. */
+
+.ks-flip {
+  display: grid;
 }
 
-@media (hover: hover) {
-  .card:hover .studies-art__card::before {
-    inset: 0;
-  }
-
-  .card:hover :is(.studies-art__project, .studies-art__landscape) {
-    --preview-edge: 0px;
-  }
-
-  .card:hover .studies-art :is(strong, .studies-art__avatar, .studies-art__count, .studies-art__progress),
-  .card:hover .studies-art__handle {
-    transform: translate(0, 0);
-  }
+.ks-flip__face {
+  grid-area: 1 / 1;
+  width: 100%;
+  height: 100%;
+  background: var(--ks-color-bg);
+  color: var(--ks-color-text);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .studies-art *,
-  .studies-art *::before {
-    transition: none !important;
+.ks-flip__face > .sample {
+  width: 100%;
+  height: 100%;
+}
+
+.ks-flip__face--light {
+  --ks-color-bg: var(--ks-palette-neutral-25);
+  --ks-color-surface: var(--ks-palette-neutral-0);
+  --ks-color-surface-raised: var(--ks-palette-neutral-50);
+  --ks-color-border: var(--ks-palette-neutral-150);
+  --ks-color-border-strong: var(--ks-palette-neutral-250);
+  --ks-color-border-control: var(--ks-palette-neutral-500);
+  --ks-color-border-control-hover: var(--ks-palette-neutral-700);
+  --ks-color-text: var(--ks-palette-neutral-900);
+  --ks-color-text-muted: var(--ks-palette-neutral-600);
+  --ks-color-accent: var(--ks-palette-blue-600);
+  --ks-color-accent-hover: var(--ks-palette-blue-700);
+  --ks-color-accent-text: var(--ks-palette-neutral-0);
+  --ks-color-danger: var(--ks-palette-red-600);
+  --ks-color-danger-hover: var(--ks-palette-red-700);
+  --ks-color-success: var(--ks-palette-green-600);
+  --ks-color-focus: var(--ks-palette-blue-600);
+  --ks-color-scrim: #1c1b1966;
+  --ks-color-shadow: #1c1b1924;
+}
+
+.ks-flip__face--dark {
+  --ks-color-bg: var(--ks-palette-neutral-950);
+  --ks-color-surface: var(--ks-palette-neutral-900);
+  --ks-color-surface-raised: var(--ks-palette-neutral-850);
+  --ks-color-border: var(--ks-palette-neutral-800);
+  --ks-color-border-strong: var(--ks-palette-neutral-700);
+  --ks-color-border-control: var(--ks-palette-neutral-550);
+  --ks-color-border-control-hover: var(--ks-palette-neutral-400);
+  --ks-color-text: var(--ks-palette-neutral-75);
+  --ks-color-text-muted: var(--ks-palette-neutral-400);
+  --ks-color-accent: var(--ks-palette-blue-400);
+  --ks-color-accent-hover: var(--ks-palette-blue-300);
+  --ks-color-accent-text: var(--ks-palette-blue-950);
+  --ks-color-danger: var(--ks-palette-red-400);
+  --ks-color-danger-hover: var(--ks-palette-red-300);
+  --ks-color-success: var(--ks-palette-green-300);
+  --ks-color-focus: var(--ks-palette-blue-300);
+  --ks-color-scrim: #000000a6;
+  --ks-color-shadow: #00000080;
+}
+
+/* The face for the page's theme shows; the other waits on top, hidden from assistive tech. */
+.ks-flip__face--dark {
+  opacity: 0;
+}
+
+:root[data-theme="dark"] .ks-flip__face--dark {
+  order: -1;
+  opacity: 1;
+}
+
+:root[data-theme="dark"] .ks-flip__face--light {
+  opacity: 0;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .ks-flip__face--dark {
+    opacity: 1;
+  }
+
+  :root:not([data-theme="light"]) .ks-flip__face--light {
+    opacity: 0;
   }
 }
 
@@ -1084,10 +1114,56 @@ main {
   font-size: 11px;
 }
 
-.cardapp-art__chart {
+.cardapp-art__plot {
+  position: relative;
   grid-column: 1;
+  padding: 18px 0;
+}
+
+.cardapp-art__chart {
+  display: block;
   width: 100%;
-  height: 90px;
+  height: 72px;
+}
+
+/* The app labels the range's high above the line and its low beneath it. */
+.cardapp-art__mark {
+  position: absolute;
+  color: var(--c-muted);
+  font-size: 9px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.cardapp-art__mark--high {
+  top: 2px;
+  left: 0;
+}
+
+.cardapp-art__mark--low {
+  bottom: 0;
+  left: calc(77% / 2 - 24px);
+}
+
+.cardapp-art__dot {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 100%;
+  background: var(--c-accent);
+  box-shadow: 0 0 0 2px var(--c-bg);
+}
+
+/* Placed on the line's own points: the high at x 0, y 4 and the low at x 77, y 61 of the
+   200 by 64 chart, which is drawn 72px tall below 18px of padding. */
+.cardapp-art__dot--high {
+  top: calc(18px + 72px * 4 / 64 - 3px);
+  left: -3px;
+}
+
+.cardapp-art__dot--low {
+  top: calc(18px + 72px * 61 / 64 - 3px);
+  left: calc(77% / 2 - 3px);
 }
 
 .cardapp-art__line {
@@ -1158,29 +1234,28 @@ main {
   color: var(--c-up);
 }
 
-/* Hover motion on every card, each drawn from its own project: Keystone's swatches ripple,
-   the agent approves its edit, the card app redraws its chart, Derby Creek lands the fish. */
+/* Hover motion. Every card changes one thing its project does, using transform and opacity only,
+   as CSS transitions so leaving the card mid-way reverses from where it is. Durations stay under
+   300ms on a decelerating curve (Keystone's standard easing, Material's standard). */
 
-@keyframes sample-wave {
-  50% {
-    transform: scaleY(0.55);
-  }
+.studies-art__next,
+.agent-art__decided,
+.cardapp-art__mark,
+.cardapp-art__dot {
+  opacity: 0;
 }
 
-@keyframes cardapp-draw {
-  from {
-    stroke-dashoffset: 1;
-  }
-}
-
-@keyframes cardapp-fill {
-  from {
-    opacity: 0;
-  }
-}
-
-.sample__swatch {
-  transform-origin: bottom;
+.studies-art__now,
+.studies-art__next,
+.studies-art__progress i,
+.ks-flip__face,
+.agent-art__choice,
+.agent-art__decided,
+.cardapp-art__mark,
+.cardapp-art__dot {
+  transition:
+    opacity 200ms cubic-bezier(0.2, 0, 0, 1),
+    transform 250ms cubic-bezier(0.2, 0, 0, 1);
 }
 
 .agent-art__actions {
@@ -1194,18 +1269,6 @@ main {
   display: inline-flex;
   align-items: center;
   gap: var(--ks-space-2);
-  transition:
-    opacity 200ms cubic-bezier(0.23, 1, 0.32, 1),
-    transform 200ms cubic-bezier(0.23, 1, 0.32, 1);
-}
-
-.agent-art__decided {
-  opacity: 0;
-  transform: translateY(6px);
-}
-
-.cardapp-art__line {
-  stroke-dasharray: 1;
 }
 
 .derby-art {
@@ -1227,31 +1290,38 @@ main {
   transition: opacity 320ms cubic-bezier(0.23, 1, 0.32, 1);
 }
 
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .card:hover .sample__swatch {
-    animation: sample-wave 520ms cubic-bezier(0.23, 1, 0.32, 1) calc(35ms * var(--i));
-  }
-
-  .card:hover .cardapp-art__line {
-    animation: cardapp-draw 900ms cubic-bezier(0.23, 1, 0.32, 1);
-  }
-
-  .card:hover .cardapp-art__area {
-    animation: cardapp-fill 900ms cubic-bezier(0.23, 1, 0.32, 1);
-  }
-
-}
-
-/* The approval and the catch are changes of state, so they hold under reduced motion, without the fade. */
 @media (hover: hover) {
+  .card:hover .studies-art__now {
+    opacity: 0;
+  }
+
+  .card:hover .studies-art__next {
+    opacity: 1;
+  }
+
+  .card:hover .studies-art__progress i {
+    transform: translateX(-24px);
+  }
+
+  .card:hover .ks-flip__face--dark {
+    opacity: 1;
+  }
+
+  :root[data-theme="dark"] .card:hover .ks-flip__face--light {
+    opacity: 1;
+  }
+
   .card:hover .agent-art__choice {
     opacity: 0;
-    transform: translateY(-6px);
   }
 
   .card:hover .agent-art__decided {
     opacity: 1;
-    transform: none;
+  }
+
+  .card:hover .cardapp-art__mark,
+  .card:hover .cardapp-art__dot {
+    opacity: 1;
   }
 
   .card:hover .derby-art__catch {
@@ -1259,9 +1329,15 @@ main {
   }
 }
 
+@media (hover: hover) and (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .card:hover .ks-flip__face--light {
+    opacity: 1;
+  }
+}
+
+/* Under reduced motion the bar jumps; the fades stay, as dissolves are the reduced form of motion. */
 @media (prefers-reduced-motion: reduce) {
-  .agent-art__choice,
-  .agent-art__decided,
+  .studies-art__progress i,
   .derby-art__catch {
     transition: none;
   }

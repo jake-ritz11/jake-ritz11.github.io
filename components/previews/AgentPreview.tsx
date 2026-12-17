@@ -3,7 +3,7 @@ import { APPROVAL_HUNKS } from "@/components/demos/agentData";
 
 /**
  * The agent app's approval step, drawn with the same Keystone diff and buttons the app uses.
- * Hovering the card approves the edit.
+ * Hovering the card approves the edit: the buttons give way to the Approved badge.
  */
 export function AgentPreview() {
   return (

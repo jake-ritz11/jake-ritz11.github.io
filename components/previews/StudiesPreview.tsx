@@ -1,6 +1,6 @@
 /**
- * The interface studies' own cover for the card study: Summit's Alpine launch card between two
- * resize handles. Hovering the project card widens it, as hovering the study does on that site.
+ * Summit's Alpine launch card from the interface studies, between the card study's resize handles.
+ * Hovering completes one more task: the count turns from 8 to 9 and the bar fills to match.
  */
 export function StudiesPreview() {
   return (
@@ -19,7 +19,10 @@ export function StudiesPreview() {
               <span className="studies-art__avatar studies-art__avatar--1">JR</span>
               <span className="studies-art__avatar studies-art__avatar--2">AC</span>
             </span>
-            <span className="studies-art__count">8 of 12 tasks</span>
+            <span className="studies-art__count">
+              <span className="studies-art__now">8 of 12 tasks</span>
+              <span className="studies-art__next">9 of 12 tasks</span>
+            </span>
             <span className="studies-art__progress">
               <i />
             </span>
