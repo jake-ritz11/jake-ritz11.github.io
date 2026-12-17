@@ -923,8 +923,24 @@ main {
 
 /* Keystone: the same sample in Keystone's light and dark tokens, one laid over the other. */
 
+/* A floating panel like the other previews; both themes swap inside it. */
 .ks-flip {
   display: grid;
+  width: 420px;
+  height: 224px;
+  overflow: hidden;
+  border-radius: 14px;
+  box-shadow: 0 12px 24px -12px #2223, 0 2px 6px #2221, 0 0 0 1px #1212120b;
+}
+
+:root[data-theme="dark"] .ks-flip {
+  box-shadow: 0 12px 24px -12px #000a, 0 2px 6px #0006, 0 0 0 1px #ffffff12;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .ks-flip {
+    box-shadow: 0 12px 24px -12px #000a, 0 2px 6px #0006, 0 0 0 1px #ffffff12;
+  }
 }
 
 .ks-flip__face {
@@ -938,6 +954,8 @@ main {
 .ks-flip__face > .sample {
   width: 100%;
   height: 100%;
+  padding: var(--ks-space-5);
+  gap: var(--ks-space-4);
 }
 
 .ks-flip__face--light {
@@ -1271,10 +1289,30 @@ main {
   gap: var(--ks-space-2);
 }
 
+/* The screenshots float in a panel like the other previews, sized off the card so they stay
+   16:9 at every width; the radius and shadow match the 480px canvas the others are drawn on. */
+.card__media--derby-creek {
+  display: grid;
+  place-items: center;
+}
+
 .derby-art {
   position: relative;
-  width: 100%;
-  height: 100%;
+  width: 82cqw;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: calc(100cqw * 14 / 480);
+  box-shadow: 0 12px 24px -12px #2223, 0 2px 6px #2221, 0 0 0 1px #1212120b;
+}
+
+:root[data-theme="dark"] .derby-art {
+  box-shadow: 0 12px 24px -12px #000a, 0 2px 6px #0006, 0 0 0 1px #ffffff12;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .derby-art {
+    box-shadow: 0 12px 24px -12px #000a, 0 2px 6px #0006, 0 0 0 1px #ffffff12;
+  }
 }
 
 .derby-art img {

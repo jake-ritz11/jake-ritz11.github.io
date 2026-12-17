@@ -11,15 +11,23 @@ export function CardMedia({ slug }: { slug: string }) {
     case "keystone":
       return (
         <div
-          className="preview ks-flip"
+          className="preview"
           role="img"
           aria-label="Keystone's color tokens and type in its light theme; hovering shows the dark theme."
         >
-          <div className="ks-flip__face ks-flip__face--light" aria-hidden="true">
-            <KeystoneSample />
-          </div>
-          <div className="ks-flip__face ks-flip__face--dark" aria-hidden="true">
-            <KeystoneSample />
+          <div className="ks-flip">
+            <div
+              className="ks-flip__face ks-flip__face--light"
+              aria-hidden="true"
+            >
+              <KeystoneSample />
+            </div>
+            <div
+              className="ks-flip__face ks-flip__face--dark"
+              aria-hidden="true"
+            >
+              <KeystoneSample />
+            </div>
           </div>
         </div>
       );
@@ -36,7 +44,15 @@ export function CardMedia({ slug }: { slug: string }) {
             decoding="async"
           />
           {/* Shown on hover only, so it is decoration beside the first picture's description. */}
-          <img className="derby-art__catch" src="/media/dc-catch.webp" alt="" width={2000} height={1125} loading="lazy" decoding="async" />
+          <img
+            className="derby-art__catch"
+            src="/media/dc-catch.webp"
+            alt=""
+            width={2000}
+            height={1125}
+            loading="lazy"
+            decoding="async"
+          />
         </div>
       );
     case "card-collection-app":
@@ -46,14 +62,32 @@ export function CardMedia({ slug }: { slug: string }) {
   }
 }
 
-const SWATCHES = ["bg", "surface", "surface-raised", "border", "text-muted", "text", "accent", "success", "danger"];
+const SWATCHES = [
+  "bg",
+  "surface",
+  "surface-raised",
+  "border",
+  "text-muted",
+  "text",
+  "accent",
+  "success",
+  "danger",
+];
 
 export function KeystoneSample() {
   return (
-    <div className="sample" aria-label="Keystone's color tokens and type, drawn live in the current theme" role="img">
+    <div
+      className="sample"
+      aria-label="Keystone's color tokens and type, drawn live in the current theme"
+      role="img"
+    >
       <div className="sample__swatches" aria-hidden="true">
         {SWATCHES.map((s) => (
-          <span key={s} className="sample__swatch" style={{ background: `var(--ks-color-${s})` }} />
+          <span
+            key={s}
+            className="sample__swatch"
+            style={{ background: `var(--ks-color-${s})` }}
+          />
         ))}
       </div>
       <div className="sample__type" aria-hidden="true">
@@ -82,7 +116,11 @@ const FIXES = [
 
 export function RankedFixes() {
   return (
-    <div className="fixes" role="img" aria-label="The top four of twenty ranked fixes from the research, each marked Do first.">
+    <div
+      className="fixes"
+      role="img"
+      aria-label="The top four of twenty ranked fixes from the research, each marked Do first."
+    >
       <div className="fixes__head" aria-hidden="true">
         <span>#</span>
         <span>Fix</span>
