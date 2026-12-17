@@ -46,6 +46,21 @@ export function QuestionCard() {
         redesign="the box draws each layout as a wireframe, next to today's."
       />
 
+      <h2>Show me the colour</h2>
+      <p>
+        For a colour, today&apos;s box gives me a hex code, like <code>--accent: #2f5bea;</code>. I can&apos;t picture
+        that on my site. I want to see it on the buttons and links.
+      </p>
+      <QuestionCompare
+        view="card"
+        set="design"
+        q={1}
+        hint="Hover each option to change the preview."
+        question="Which one shows you what each colour looks like?"
+        title="the accent colour question"
+        redesign="the box puts each colour on the page, next to today's."
+      />
+
       <h2>Show me the animation</h2>
       <p>
         Today an animation is one line of text. I can&apos;t watch a sentence, so I either picture it in my head or ask
