@@ -2492,40 +2492,49 @@ main {
   border-top: 1px solid var(--ks-color-border);
 }
 
-/* Question card study: today's card beside a slot for the redesign */
-.qcompare {
-  grid-template-columns: 1fr 1fr;
-  align-items: start;
+/* Question card study: A/B comparisons on a dotted stage, as the interface studies run them */
+.qab__stage {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--ks-space-6);
+  padding: var(--ks-space-6);
+  border-radius: var(--radius-stage);
+  background:
+    radial-gradient(var(--dot) 0.8px, transparent 0.86px) center / 16px 16px,
+    var(--stage);
 }
 
-.qcompare--desktop {
-  grid-template-columns: 1fr;
+.qab__side {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
 }
 
-.qcompare__side .demo__label {
-  margin: 0 0 var(--ks-space-2);
+.qab__side .eyebrow {
+  margin: 0 0 var(--ks-space-3);
 }
 
-.qcompare__frame {
+.qab__frame {
   display: block;
   width: 100%;
-  height: auto;
   border: 0;
   border-radius: var(--ks-radius-md);
   background: transparent;
 }
 
-.qcompare__frame--phone {
-  max-width: 340px;
-  margin-inline: auto;
+.qab__frame--phone,
+.qab__slot--phone {
+  max-width: 300px;
 }
 
-.qcompare__slot {
+.qab__slot {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: var(--ks-space-1);
+  width: 100%;
   padding: var(--ks-space-4);
   border: 1px dashed var(--ks-color-border-strong);
   border-radius: var(--ks-radius-md);
@@ -2533,13 +2542,24 @@ main {
   font-size: var(--ks-font-size-sm);
 }
 
-.qcompare--phone .qcompare__slot {
-  max-width: 340px;
-  margin-inline: auto;
+/* B takes A's height, so the two read as a pair while the frame sizes itself to the card. */
+.qab__slot--card {
+  flex: 1;
+  min-height: 180px;
+}
+
+.qab__question {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ks-space-3);
 }
 
 @media (max-width: 560px) {
-  .qcompare {
+  .qab__stage {
     grid-template-columns: 1fr;
+    padding: var(--ks-space-3);
+    gap: var(--ks-space-4);
   }
 }

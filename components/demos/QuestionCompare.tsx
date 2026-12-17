@@ -1,18 +1,16 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { SegmentedControl } from "@keystone-ui/ui";
+import { useEffect, useRef, useState } from "react";
 import { QUESTION_SITE } from "@/content/site";
 
-type Device = "desktop" | "phone";
+type View = "card" | "phone";
 
 /** The demos' page; a local copy can stand in while developing. */
 const DEMOS = process.env.NEXT_PUBLIC_QUESTION_DEMOS ?? `${QUESTION_SITE}study/demos/`;
 
-/** Drawn sizes of the two devices in the demos, which the frame keeps in proportion. */
-const SIZE: Record<Device, { w: number; h: number }> = {
-  desktop: { w: 820, h: 620 },
-  phone: { w: 414, h: 868 },
-};
+/** Drawn proportions, used until the frame reports the height of what it draws. */
+const RATIO: Record<View, string> = { card: "720 / 470", phone: "414 / 868" };
 
 function pageTheme(): "light" | "dark" {
   const t = document.documentElement.getAttribute("data-theme");
@@ -20,70 +18,102 @@ function pageTheme(): "light" | "dark" {
   return matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
 }
 
-/** Today's card, framed from the demos so the study and the demos are one build; it follows the page's theme. */
-function TodayFrame({ device, set, q, title }: { device: Device; set: "design" | "build"; q: number; title: string }) {
+/** Today's card, framed from the demos so the study and the demos are one build. It follows the page's theme. */
+function TodayFrame({ view, set, q, title }: { view: View; set: "design" | "build"; q: number; title: string }) {
   const ref = useRef<HTMLIFrameElement>(null);
+  const [height, setHeight] = useState<number | null>(null);
 
   useEffect(() => {
-    const send = () => ref.current?.contentWindow?.postMessage({ qcTheme: pageTheme() }, new URL(DEMOS).origin);
     const frame = ref.current;
+    const send = () => frame?.contentWindow?.postMessage({ qcTheme: pageTheme() }, new URL(DEMOS).origin);
+    const onMessage = (e: MessageEvent) => {
+      if (e.source !== frame?.contentWindow) return;
+      const h = (e.data as { qcHeight?: unknown } | null)?.qcHeight;
+      if (typeof h === "number" && h > 0) setHeight(h);
+    };
     frame?.addEventListener("load", send);
+    addEventListener("message", onMessage);
     const watch = new MutationObserver(send);
     watch.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
     const scheme = matchMedia("(prefers-color-scheme: dark)");
     scheme.addEventListener("change", send);
+    // The frame may have loaded before this ran; asking now brings its theme in line and its height back.
     send();
     return () => {
       frame?.removeEventListener("load", send);
+      removeEventListener("message", onMessage);
       watch.disconnect();
       scheme.removeEventListener("change", send);
     };
   }, []);
 
-  const { w, h } = SIZE[device];
   return (
     <iframe
       ref={ref}
-      className={`qcompare__frame qcompare__frame--${device}`}
-      src={`${DEMOS}?embed=${device}&set=${set}&q=${q}`}
+      className={`qab__frame qab__frame--${view}`}
+      src={`${DEMOS}?embed=${view}&set=${set}&q=${q}`}
       title={title}
       loading="lazy"
-      style={{ aspectRatio: `${w} / ${h}` }}
+      style={height ? { height } : { aspectRatio: RATIO[view] }}
     />
   );
 }
 
 /**
- * Today's card beside a slot for the redesign of the same question. Phones sit side by side; desktop windows
- * stack, since side by side each would be drawn at under half size.
+ * One comparison, as the interface studies run them: version A and version B side by side on a stage, a
+ * question, and a pick that says which version is which. A is today's card; B holds the redesign's place
+ * until it is built.
  */
 export function QuestionCompare({
-  device,
+  view,
   set,
   q,
+  hint,
+  question,
   title,
   redesign,
 }: {
-  device: Device;
+  view: View;
   set: "design" | "build";
   q: number;
+  hint: string;
+  question: string;
   title: string;
   redesign: string;
 }) {
-  const { w, h } = SIZE[device];
+  const [vote, setVote] = useState("");
   return (
-    <div className={`demo qcompare qcompare--${device}`}>
-      <div className="qcompare__side">
-        <p className="demo__label">Today</p>
-        <TodayFrame device={device} set={set} q={q} title={`Today: ${title}`} />
+    <div className="demo qab">
+      <p className="demo__note muted">{hint}</p>
+      <div className={`qab__stage qab__stage--${view}`}>
+        <section className="qab__side" aria-label="Version A">
+          <p className="eyebrow">Version A</p>
+          <TodayFrame view={view} set={set} q={q} title={`Version A: ${title}`} />
+        </section>
+        <section className="qab__side" aria-label="Version B">
+          <p className="eyebrow">Version B</p>
+          <div className={`qab__slot qab__slot--${view}`} style={view === "phone" ? { aspectRatio: RATIO.phone } : undefined}>
+            <span>Placeholder</span>
+            <span className="muted">{redesign}</span>
+          </div>
+        </section>
       </div>
-      <div className="qcompare__side">
-        <p className="demo__label">Redesign</p>
-        <div className="qcompare__slot" style={{ aspectRatio: `${w} / ${h}` }}>
-          <span>Placeholder</span>
-          <span className="muted">{redesign}</span>
-        </div>
+      <div className="qab__question">
+        <b>{question}</b>
+        <SegmentedControl
+          aria-label="Select version"
+          size="sm"
+          value={vote}
+          onValueChange={setVote}
+          options={[
+            { value: "A", label: "A" },
+            { value: "B", label: "B" },
+          ]}
+        />
       </div>
+      <p className="demo__note muted" aria-live="polite" hidden={!vote}>
+        A is today&apos;s card, rebuilt from the app. B is the redesign, still to be built.
+      </p>
     </div>
   );
 }
