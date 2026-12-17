@@ -61,7 +61,7 @@ export function QuestionCard() {
         redesign="the box plays each option's animation."
       />
 
-      <h2>A chart, as a word</h2>
+      <h2>Show me the chart</h2>
       <p>
         When the choice is a chart type, today&apos;s box says <code>type: &quot;bar&quot;</code>. I want to see the
         chart.
@@ -91,7 +91,7 @@ export function QuestionCard() {
         redesign="the box shows each fix as a diff."
       />
 
-      <h2>Before it posts</h2>
+      <h2>Some visual context</h2>
       <p>
         When Claude asks whether to post a reply for me, today&apos;s box holds the reply as plain text. I want to see it
         the way it&apos;ll look once it&apos;s posted.
