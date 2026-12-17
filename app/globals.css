@@ -401,6 +401,8 @@ main {
 
 .ritz-motion__mark,
 .ritz-motion__dot,
+.ritz-motion__in,
+.ritz-motion__ring,
 .ritz-motion__slab {
   transform-box: fill-box;
   transform-origin: center;

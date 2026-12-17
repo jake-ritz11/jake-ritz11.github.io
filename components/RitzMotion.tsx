@@ -20,6 +20,7 @@ const REST_MS = 2600;
 const EASE = "cubic-bezier(0.65, 0, 0.35, 1)";
 
 type Parts = {
+  svg: SVGSVGElement;
   mark: SVGGElement;
   dots: SVGCircleElement[];
   slab: SVGPathElement;
@@ -110,8 +111,8 @@ const STEPS: Point[] = [
 const conveyor: Move = {
   name: "conveyor",
   play: ({ dots, incoming }) => {
-    const timing = { duration: 900, iterations: 3, easing: EASE };
-    const hold = 0.3;
+    const timing = { duration: 1800, iterations: 2, easing: EASE };
+    const hold = 0.45;
     return [
       ...STEPS.map(([x, y], d) =>
         dots[d]!.animate(
@@ -295,26 +296,48 @@ const dart: Move = {
   },
 };
 
-// The R points up and to the left; a turn of -45deg points it at the name beside it.
+// The R points up and to the left; a turn of -45deg points it left. The point move flies the mark,
+// shrunk, to just right of the name, points at it, taps twice and flies back.
+const POINT_SCALE = 0.6;
+const POINT_GAP_PX = 14;
+
 const point: Move = {
   name: "point",
-  play: ({ mark }) => {
-    mark.style.transformOrigin = MIDDLE;
-    const aim = "rotate(-45deg)";
-    const tap = `${aim} ${move(-4, -4)}`;
+  play: ({ svg, mark }) => {
+    const name = svg.closest(".intro")?.querySelector("h1");
+    if (!name) return [];
+    const text = document.createRange();
+    text.selectNodeContents(name);
+    const target = text.getBoundingClientRect();
+    const box = svg.getBoundingClientRect();
+    const px = box.width / 56.4;
+    // Screen position of the top-left dot's centre, which the move turns and scales about.
+    const tipX = box.left + (DOTS[0]![0] + 6) * px;
+    const tipY = box.top + (DOTS[0]![1] + 6) * px;
+    const goalX = target.right + POINT_GAP_PX + 6.745 * POINT_SCALE * px;
+    const goalY = target.top + target.height / 2;
+    const dx = (goalX - tipX) / px;
+    const dy = (goalY - tipY) / px;
+
+    mark.style.transformOrigin = TIP;
+    const pose = (x: number, y: number, deg: number, scale: number) =>
+      `${move(x, y)} rotate(${deg}deg) scale(${scale})`;
+    const rest = pose(0, 0, 0, 1);
+    const there = pose(dx, dy, -45, POINT_SCALE);
+    const tap = pose(dx - 3, dy, -45, POINT_SCALE);
     return [
       mark.animate(
         [
-          { transform: "rotate(0deg)" },
-          { transform: aim, offset: 0.22 },
-          { transform: tap, offset: 0.32 },
-          { transform: aim, offset: 0.42 },
-          { transform: tap, offset: 0.52 },
-          { transform: aim, offset: 0.62 },
-          { transform: aim, offset: 0.74 },
-          { transform: "rotate(0deg)" },
+          { transform: rest },
+          { transform: there, offset: 0.3 },
+          { transform: tap, offset: 0.37 },
+          { transform: there, offset: 0.44 },
+          { transform: tap, offset: 0.51 },
+          { transform: there, offset: 0.58 },
+          { transform: there, offset: 0.68 },
+          { transform: rest },
         ],
-        { duration: 2600, easing: "cubic-bezier(0.5, 0, 0.3, 1)" },
+        { duration: 3200, easing: "cubic-bezier(0.5, 0, 0.3, 1)" },
       ),
     ];
   },
@@ -357,6 +380,7 @@ export function RitzMotion() {
     if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches)
       return;
     const parts: Parts = {
+      svg: el,
       mark: el.querySelector<SVGGElement>(".ritz-motion__mark")!,
       dots: [...el.querySelectorAll<SVGCircleElement>(".ritz-motion__dot")],
       slab: el.querySelector<SVGPathElement>(".ritz-motion__slab")!,
@@ -407,7 +431,7 @@ export function RitzMotion() {
         role="img"
         aria-label="The Ritz Studios R mark"
       >
-        <circle className="ritz-motion__ring" cx="4.745" cy="4.745" r="4" />
+        <circle className="ritz-motion__ring" cx="0" cy="0" r="4" />
         <g className="ritz-motion__mark">
           {DOTS.map(([cx, cy], i) => (
             <circle
