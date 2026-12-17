@@ -136,8 +136,8 @@ export function QuestionCard() {
       <h2>Is it worth it?</h2>
       <p>
         Not everything should have a preview like this. There would definitely need to be some complex systems in place
-        to generate previews like these. And then there&apos;s the question of token usage, and whether all of this is
-        worth the extra usage to generate the mocks and previews.
+        to generate them. And then there&apos;s the question of token usage, and whether all of this is worth the extra
+        usage to generate the mocks and previews.
       </p>
       <p>
         But for someone who&apos;s visually oriented and needs to see changes before committing to a direction,
