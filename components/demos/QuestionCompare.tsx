@@ -1,13 +1,12 @@
 "use client";
 
-import { SegmentedControl } from "@keystone-ui/ui";
 import { useEffect, useRef, useState } from "react";
 import { QUESTION_SITE } from "@/content/site";
 
 type View = "card" | "phone";
 
 /** Question sets on the demos page that the study frames. */
-type QuestionSet = "design" | "build" | "ship" | "charts" | "type" | "layout" | "copy";
+type QuestionSet = "design" | "build" | "ship" | "charts" | "type" | "layout" | "copy" | "color";
 
 /** The demos' page; a local copy can stand in while developing. */
 const DEMOS = process.env.NEXT_PUBLIC_QUESTION_DEMOS ?? `${QUESTION_SITE}study/demos/`;
@@ -78,16 +77,14 @@ function CardFrame({
 }
 
 /**
- * One comparison, as the interface studies run them: version A and version B side by side on a stage, a
- * question, and a pick that says which version is which. A is today's card; B is the redesign, whose preview shows
- * what each option changes.
+ * One comparison: today's card and the redesign side by side on a stage, labelled, with a caption that says what
+ * the redesign changes.
  */
 export function QuestionCompare({
   view,
   set,
   q,
   hint,
-  question,
   title,
   redesign,
 }: {
@@ -95,40 +92,23 @@ export function QuestionCompare({
   set: QuestionSet;
   q: number;
   hint: string;
-  question: string;
   title: string;
   redesign: string;
 }) {
-  const [vote, setVote] = useState("");
   return (
     <div className="demo qab">
       <p className="demo__note muted">{hint}</p>
       <div className={`qab__stage qab__stage--${view}`}>
-        <section className="qab__side" aria-label="Version A">
-          <p className="eyebrow">Version A</p>
-          <CardFrame view={view} set={set} q={q} title={`Version A: ${title}`} />
+        <section className="qab__side" aria-label="Today">
+          <p className="eyebrow">Today</p>
+          <CardFrame view={view} set={set} q={q} title={`Today: ${title}`} />
         </section>
-        <section className="qab__side" aria-label="Version B">
-          <p className="eyebrow">Version B</p>
-          <CardFrame view={view} set={set} q={q} title={`Version B: ${title}`} redesign />
+        <section className="qab__side" aria-label="Redesign">
+          <p className="eyebrow">Redesign</p>
+          <CardFrame view={view} set={set} q={q} title={`Redesign: ${title}`} redesign />
         </section>
       </div>
-      <div className="qab__question">
-        <b>{question}</b>
-        <SegmentedControl
-          aria-label="Select version"
-          size="sm"
-          value={vote}
-          onValueChange={setVote}
-          options={[
-            { value: "A", label: "A" },
-            { value: "B", label: "B" },
-          ]}
-        />
-      </div>
-      <p className="demo__note muted" aria-live="polite" hidden={!vote}>
-        A is today&apos;s card, rebuilt from the app. B is the redesign: {redesign}
-      </p>
+      <p className="qab__caption">In the redesign, {redesign}</p>
     </div>
   );
 }

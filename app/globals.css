@@ -1702,50 +1702,39 @@ main {
 .qcard-art__stage {
   grid-area: 1 / 1;
   border-radius: 6px;
-  background: #1d1d1d;
-  display: grid;
-  place-items: center;
+  padding: 14px 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 8px;
+  color: #1f1e1d;
   transition: opacity 240ms cubic-bezier(0.23, 1, 0.32, 1);
 }
 
-.qcard-art__stage--stagger {
+.qcard-art__stage--subtle {
+  background: linear-gradient(135deg, #faf9f5, #e3e9fd);
+}
+
+.qcard-art__stage--bold {
+  background: linear-gradient(135deg, #f6b48f, #c9a7ea);
   opacity: 0;
 }
 
-.qcard-art__logo {
-  font: 800 30px/1 -apple-system, system-ui, "Segoe UI", sans-serif;
+.qcard-art__title {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.qcard-art__btn {
+  font-size: 9.5px;
+  font-weight: 600;
   color: #fff;
-  display: flex;
-}
-
-.qcard-art__logo b {
-  color: #d97757;
-}
-
-.qcard-art__stage--fade .qcard-art__logo {
-  animation: qcard-fade 2.4s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
-}
-
-.qcard-art__stage--stagger .qcard-art__logo > * {
-  display: inline-block;
-  animation: qcard-rise 2.4s cubic-bezier(0.2, 0.8, 0.2, 1) infinite both;
-}
-
-.qcard-art__stage--stagger .qcard-art__logo > :nth-child(2) { animation-delay: 80ms; }
-.qcard-art__stage--stagger .qcard-art__logo > :nth-child(3) { animation-delay: 160ms; }
-.qcard-art__stage--stagger .qcard-art__logo > :nth-child(4) { animation-delay: 240ms; }
-.qcard-art__stage--stagger .qcard-art__logo > :nth-child(5) { animation-delay: 320ms; }
-
-@keyframes qcard-fade {
-  0% { opacity: 0; transform: translateY(14px); }
-  35%, 85% { opacity: 1; transform: none; }
-  100% { opacity: 0; }
-}
-
-@keyframes qcard-rise {
-  0% { opacity: 0; transform: translateY(16px); }
-  30%, 85% { opacity: 1; transform: none; }
-  100% { opacity: 0; }
+  background: #2f5bea;
+  border-radius: 5px;
+  padding: 4px 8px;
 }
 
 .qcard-art__else {
@@ -1766,16 +1755,8 @@ main {
   .card:hover .qcard-art__opt--0 .qcard-art__badge { background: var(--q-badge); }
   .card:hover .qcard-art__opt--1 { background: var(--q-row); }
   .card:hover .qcard-art__opt--1 .qcard-art__badge { background: var(--q-badge-on); }
-  .card:hover .qcard-art__stage--fade { opacity: 0; }
-  .card:hover .qcard-art__stage--stagger { opacity: 1; }
-}
-
-/* Under reduced motion the logo stays still; the focus change on hover is a plain dissolve. */
-@media (prefers-reduced-motion: reduce) {
-  .qcard-art__logo,
-  .qcard-art__logo > * {
-    animation: none !important;
-  }
+  .card:hover .qcard-art__stage--subtle { opacity: 0; }
+  .card:hover .qcard-art__stage--bold { opacity: 1; }
 }
 
 /* Phone screenshots, side by side */
@@ -2527,12 +2508,10 @@ main {
   max-width: 300px;
 }
 
-.qab__question {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--ks-space-3);
+.qab__caption {
+  margin: 0;
+  font-size: var(--ks-font-size-sm);
+  color: var(--ks-color-text-muted);
 }
 
 @media (max-width: 560px) {

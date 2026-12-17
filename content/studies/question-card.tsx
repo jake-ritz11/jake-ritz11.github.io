@@ -40,24 +40,22 @@ export function QuestionCard() {
         set="design"
         q={2}
         hint="Hover each option to change the preview."
-        question="Which one shows you the layout you're picking?"
         title="the project grid question"
         redesign="the box draws each layout as a wireframe, next to today's."
       />
 
       <h2>Show me the color</h2>
       <p>
-        For a color, today&apos;s box gives me a hex code, like <code>--accent: #2f5bea;</code>. I can&apos;t picture
-        that on my site. I want to see it on the buttons and links.
+        For a gradient, today&apos;s box gives me the CSS, like <code>linear-gradient(135deg, #faf9f5, #e3e9fd)</code>.
+        I can&apos;t picture that. I want to see it behind the hero.
       </p>
       <QuestionCompare
         view="card"
-        set="design"
-        q={1}
+        set="color"
+        q={3}
         hint="Hover each option to change the preview."
-        question="Which one shows you what each color looks like?"
-        title="the accent color question"
-        redesign="the box puts each color on the page, next to today's."
+        title="the hero gradient question"
+        redesign="the box puts each gradient behind the hero, next to today's."
       />
 
       <h2>Show me the animation</h2>
@@ -70,7 +68,6 @@ export function QuestionCard() {
         set="design"
         q={0}
         hint="Hover each option to change the preview."
-        question="Which one shows you what each reveal looks like?"
         title="the logo reveal question"
         redesign="the box plays each option's animation."
       />
@@ -85,7 +82,6 @@ export function QuestionCard() {
         set="charts"
         q={1}
         hint="Hover each option to change the preview."
-        question="Which one shows you the chart you're picking?"
         title="the signups chart question"
         redesign="the box draws the same twelve months as each chart."
       />
@@ -100,7 +96,6 @@ export function QuestionCard() {
         set="build"
         q={2}
         hint="Hover each option to change the preview."
-        question="Which one shows what each fix changes?"
         title="the save timeout question"
         redesign="the box shows each fix as a diff."
       />
@@ -115,7 +110,6 @@ export function QuestionCard() {
         set="ship"
         q={3}
         hint="Hover each option to change the preview."
-        question="Which one shows you what will be posted?"
         title="the review reply question"
         redesign="the box shows the reply as it will look on the pull request."
       />
@@ -130,7 +124,6 @@ export function QuestionCard() {
         set="design"
         q={0}
         hint="Tap an option, then Next."
-        question="Which one shows you what you're picking?"
         title="the logo reveal question on the phone"
         redesign="the phone card gets the same preview, above the options."
       />
