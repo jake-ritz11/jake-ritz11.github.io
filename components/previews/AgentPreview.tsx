@@ -1,7 +1,10 @@
-import { Button, DiffView } from "@keystone-ui/ui";
+import { Badge, Button, DiffView } from "@keystone-ui/ui";
 import { APPROVAL_HUNKS } from "@/components/demos/agentData";
 
-/** The agent app's approval step, drawn with the same Keystone diff and buttons the app uses. */
+/**
+ * The agent app's approval step, drawn with the same Keystone diff and buttons the app uses.
+ * Hovering the card approves the edit.
+ */
 export function AgentPreview() {
   return (
     <div
@@ -14,14 +17,21 @@ export function AgentPreview() {
           path="index.html"
           hunks={APPROVAL_HUNKS}
           actions={
-            <>
-              <Button size="sm" variant="secondary" tabIndex={-1}>
-                Reject
-              </Button>
-              <Button size="sm" tabIndex={-1}>
-                Approve
-              </Button>
-            </>
+            <span className="agent-art__actions">
+              <span className="agent-art__choice">
+                <Button size="sm" variant="secondary" tabIndex={-1}>
+                  Reject
+                </Button>
+                <Button size="sm" tabIndex={-1}>
+                  Approve
+                </Button>
+              </span>
+              <span className="agent-art__decided">
+                <Badge tone="success" dot>
+                  Approved
+                </Badge>
+              </span>
+            </span>
           }
         />
       </div>

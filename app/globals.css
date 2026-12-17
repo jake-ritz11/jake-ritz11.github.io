@@ -1130,11 +1130,11 @@ main {
 }
 
 .cardapp-art__thumb {
+  display: block;
   width: 22px;
   height: 30px;
-  border-radius: 3px;
-  background: linear-gradient(160deg, var(--c-border), var(--c-muted));
-  opacity: 0.6;
+  border-radius: 2px;
+  object-fit: cover;
 }
 
 .cardapp-art__name,
@@ -1156,6 +1156,115 @@ main {
 
 .cardapp-art small.cardapp-art__up {
   color: var(--c-up);
+}
+
+/* Hover motion on every card, each drawn from its own project: Keystone's swatches ripple,
+   the agent approves its edit, the card app redraws its chart, Derby Creek lands the fish. */
+
+@keyframes sample-wave {
+  50% {
+    transform: scaleY(0.55);
+  }
+}
+
+@keyframes cardapp-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes cardapp-fill {
+  from {
+    opacity: 0;
+  }
+}
+
+.sample__swatch {
+  transform-origin: bottom;
+}
+
+.agent-art__actions {
+  display: inline-grid;
+  justify-items: end;
+}
+
+.agent-art__choice,
+.agent-art__decided {
+  grid-area: 1 / 1;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ks-space-2);
+  transition:
+    opacity 200ms cubic-bezier(0.23, 1, 0.32, 1),
+    transform 200ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.agent-art__decided {
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+.cardapp-art__line {
+  stroke-dasharray: 1;
+}
+
+.derby-art {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.derby-art img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.derby-art__catch {
+  opacity: 0;
+  transition: opacity 320ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .card:hover .sample__swatch {
+    animation: sample-wave 520ms cubic-bezier(0.23, 1, 0.32, 1) calc(35ms * var(--i));
+  }
+
+  .card:hover .cardapp-art__line {
+    animation: cardapp-draw 900ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .card:hover .cardapp-art__area {
+    animation: cardapp-fill 900ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+}
+
+/* The approval and the catch are changes of state, so they hold under reduced motion, without the fade. */
+@media (hover: hover) {
+  .card:hover .agent-art__choice {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+
+  .card:hover .agent-art__decided {
+    opacity: 1;
+    transform: none;
+  }
+
+  .card:hover .derby-art__catch {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .agent-art__choice,
+  .agent-art__decided,
+  .derby-art__catch {
+    transition: none;
+  }
 }
 
 /* Phone screenshots, side by side */

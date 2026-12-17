@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { Badge } from "@keystone-ui/ui";
 import { AgentPreview } from "./previews/AgentPreview";
 import { CardAppPreview } from "./previews/CardAppPreview";
@@ -18,13 +19,17 @@ export function CardMedia({ slug }: { slug: string }) {
       return <AgentPreview />;
     case "derby-creek":
       return (
-        <img
-          src="/media/dc-fight.webp"
-          alt="Derby Creek: the angler fights a hooked fish from the bank of a creek in a pine forest, with the catch bar along the bottom of the screen."
-          width={2000}
-          height={1125}
-          decoding="async"
-        />
+        <div className="derby-art">
+          <img
+            src="/media/dc-fight.webp"
+            alt="Derby Creek: the angler fights a hooked fish from the bank of a creek in a pine forest, with the catch bar along the bottom of the screen."
+            width={2000}
+            height={1125}
+            decoding="async"
+          />
+          {/* Shown on hover only, so it is decoration beside the first picture's description. */}
+          <img className="derby-art__catch" src="/media/dc-catch.webp" alt="" width={2000} height={1125} loading="lazy" decoding="async" />
+        </div>
       );
     case "card-collection-app":
       return <CardAppPreview />;
@@ -39,8 +44,12 @@ export function KeystoneSample() {
   return (
     <div className="sample" aria-label="Keystone's color tokens and type, drawn live in the current theme" role="img">
       <div className="sample__swatches" aria-hidden="true">
-        {SWATCHES.map((s) => (
-          <span key={s} className="sample__swatch" style={{ background: `var(--ks-color-${s})` }} />
+        {SWATCHES.map((s, i) => (
+          <span
+            key={s}
+            className="sample__swatch"
+            style={{ background: `var(--ks-color-${s})`, "--i": i } as CSSProperties}
+          />
         ))}
       </div>
       <div className="sample__type" aria-hidden="true">
