@@ -315,6 +315,18 @@ kbd {
   margin: 0 0 var(--ks-space-3);
 }
 
+.site-footer__credit {
+  margin: var(--ks-space-4) 0 0;
+  color: var(--ks-color-text-muted);
+  font-size: var(--ks-font-size-xs);
+}
+
+.site-footer__credit a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 .site-footer__row {
   display: flex;
   flex-wrap: wrap;
@@ -489,8 +501,21 @@ main {
   }
 }
 
+/* The name is set in Nexa Bold, the face of the Ritz Studios logo. Fontfabric's free licence
+   allows @font-face use with a credit link, which is in the footer; the file is served unmodified. */
+@font-face {
+  font-family: "Nexa";
+  src: url("/fonts/NexaBold.otf") format("opentype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 .intro h1 {
   margin: 0;
+  font-family: "Nexa", var(--ks-font-family-sans);
+  font-weight: 700;
+  letter-spacing: -0.02em;
 }
 
 .intro__lede {

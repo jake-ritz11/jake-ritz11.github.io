@@ -469,11 +469,8 @@ export function RitzMotion() {
           }
         >
           <p>
-            This is my studio&apos;s logo. Every few seconds it plays one of
-            eight short moves I made from its own five dots and bar: it draws
-            itself, flies off like an arrow, gets clicked like a cursor, and
-            points at my name. Each move is a web animation that starts and ends
-            on the logo, so they can take turns.
+            My studio&apos;s logo. Every few seconds it cycles through a few
+            little animations made from its own dots and bar.
           </p>
         </Popover>
         <button

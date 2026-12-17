@@ -30,6 +30,10 @@ export function SiteFooter() {
             </li>
           </ul>
         </div>
+        <p className="site-footer__credit">
+          Name set in Nexa Bold by{" "}
+          <a href="https://www.fontfabric.com/">Fontfabric</a>.
+        </p>
       </div>
     </footer>
   );
