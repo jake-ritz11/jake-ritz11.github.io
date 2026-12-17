@@ -27,8 +27,7 @@ export function QuestionCard() {
         <a href={QUESTION_SITE}>demos</a> have 52 sample questions in 13 sets, in both themes and four layouts.
       </p>
       <p>
-        Below, I put today&apos;s card next to my version of it. They both work, so play with them and see which one
-        you prefer.
+        Below, I put today&apos;s card next to my version of it. Play around with them and see which one you prefer.
       </p>
 
       <h2>I want to see the mock</h2>
