@@ -42,7 +42,6 @@ export function QuestionCard() {
         q={2}
         hint="Hover each option to change the preview."
         title="the project grid question"
-        today={[{ label: "Three columns", src: "/media/question-card/today/grid-a.webp" }, { label: "List", src: "/media/question-card/today/grid-b.webp" }, { label: "Featured + grid", src: "/media/question-card/today/grid-c.webp" }, { label: "Keep current", src: "/media/question-card/today/grid-d.webp" }]}
         redesign="the box draws each layout as a wireframe, next to today's."
       />
 
@@ -57,7 +56,6 @@ export function QuestionCard() {
         q={3}
         hint="Hover each option to change the preview."
         title="the hero gradient question"
-        today={[{ label: "Subtle", src: "/media/question-card/today/gradient-a.webp" }, { label: "Bold", src: "/media/question-card/today/gradient-b.webp" }, { label: "Keep flat", src: "/media/question-card/today/gradient-c.webp" }]}
         redesign="the box puts each gradient behind the hero, next to today's."
       />
 
@@ -73,7 +71,6 @@ export function QuestionCard() {
         q={0}
         hint="Hover each option to change the preview."
         title="the logo reveal question"
-        today={[{ label: "Fade up", src: "/media/question-card/today/anim-a.webp" }, { label: "Letter stagger", src: "/media/question-card/today/anim-b.webp" }, { label: "Mask wipe", src: "/media/question-card/today/anim-c.webp" }, { label: "No animation", src: "/media/question-card/today/anim-d.webp" }]}
         redesign="the box plays each option's animation."
       />
 
@@ -88,7 +85,6 @@ export function QuestionCard() {
         q={1}
         hint="Hover each option to change the preview."
         title="the signups chart question"
-        today={[{ label: "Bars", src: "/media/question-card/today/chart-a.webp" }, { label: "Line", src: "/media/question-card/today/chart-b.webp" }, { label: "Area", src: "/media/question-card/today/chart-c.webp" }, { label: "Keep the table", src: "/media/question-card/today/chart-d.webp" }]}
         redesign="the box draws the same twelve months as each chart."
       />
 
@@ -104,7 +100,6 @@ export function QuestionCard() {
         q={2}
         hint="Hover each option to change the preview."
         title="the save timeout question"
-        today={[{ label: "Timeout + retry", src: "/media/question-card/today/codefix-a.webp" }]}
         redesign="the box shows each fix as a diff."
       />
 

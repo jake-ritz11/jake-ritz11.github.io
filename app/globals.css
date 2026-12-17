@@ -2508,52 +2508,6 @@ main {
   max-width: 300px;
 }
 
-.qab__shots {
-  display: flex;
-  flex-direction: column;
-  gap: var(--ks-space-3);
-  width: 100%;
-}
-
-.qab__shot {
-  display: grid;
-}
-
-.qab__shot img {
-  grid-area: 1 / 1;
-  width: 100%;
-  height: auto;
-  border-radius: var(--ks-radius-md);
-  opacity: 0;
-}
-
-.qab__shot img.is-on {
-  opacity: 1;
-}
-
-.qab__picks {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: var(--ks-space-2);
-}
-
-.qab__pick {
-  padding: 4px 10px;
-  border: 1px solid var(--ks-color-border);
-  border-radius: 999px;
-  background: var(--ks-color-surface, transparent);
-  color: var(--ks-color-text-muted);
-  font: inherit;
-  font-size: var(--ks-font-size-sm);
-  cursor: pointer;
-}
-
-.qab__pick[aria-pressed="true"] {
-  border-color: var(--ks-color-border-strong);
-  color: var(--ks-color-text);
-}
-
 .qab__caption {
   margin: 0;
   font-size: var(--ks-font-size-sm);
