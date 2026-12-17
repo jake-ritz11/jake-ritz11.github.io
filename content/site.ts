@@ -24,6 +24,8 @@ const DOCS = "https://keystone-docs-green.vercel.app";
 export const KEYSTONE_REPO = "https://github.com/jake-ritz11/keystone";
 export const KEYSTONE_DOCS = DOCS;
 export const KEYSTONE_AGENT = "https://keystone-agent-phi.vercel.app";
+export const STUDIES_SITE = "https://jake-ritz11.github.io/ritz-interface-studies/";
+export const STUDIES_REPO = "https://github.com/jake-ritz11/ritz-interface-studies";
 
 export interface ProjectLink {
   label: string;
@@ -47,6 +49,21 @@ export interface Project {
 }
 
 export const PROJECTS: Project[] = [
+  {
+    slug: "interface-studies",
+    title: "Interface studies",
+    kind: "Interactive studies",
+    when: "2026",
+    summary: "Twelve interactive studies of layout, motion, loading states and data, built around one fictional project tracker.",
+    role: "Solo: design, engineering, writing",
+    stack: "HTML, CSS, JavaScript modules, no build step",
+    result: "Twelve studies and a working demo workspace, live on GitHub Pages.",
+    status: "Live",
+    links: [
+      { label: "Open the studies", href: `${STUDIES_SITE}#studies` },
+      { label: "Source", href: STUDIES_REPO },
+    ],
+  },
   {
     slug: "keystone",
     title: "Keystone",

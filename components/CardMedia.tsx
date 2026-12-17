@@ -4,6 +4,16 @@ import { ThemedImage } from "./media";
 /** The picture at the top of each project card. Keystone's is live markup. */
 export function CardMedia({ slug }: { slug: string }) {
   switch (slug) {
+    case "interface-studies":
+      return (
+        <img
+          src="/media/ris-studies.webp"
+          alt="The studies site: the heading Interface studies, filters for layout, motion, interaction and data, and the first two studies, a resizable project card and an easing curve."
+          width={2000}
+          height={1125}
+          decoding="async"
+        />
+      );
     case "keystone":
       return <KeystoneSample />;
     case "agent-interface":
