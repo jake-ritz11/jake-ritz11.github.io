@@ -32,8 +32,9 @@ export function QuestionCard() {
 
       <h2>I want to see the mock</h2>
       <p>
-        Here Claude is asking how a project grid should lay out. Today&apos;s preview box says <code>grid: 3</code>. I
-        don&apos;t want to read that. I want to see the grid.
+        Here Claude is asking how a project grid should lay out. Today&apos;s preview box can draw a layout with dashes
+        and pipes, and for boxes on a page that mostly works. What it can&apos;t do is show me my current layout next to
+        each option, so I&apos;m comparing from memory.
       </p>
       <QuestionCompare
         view="card"
@@ -62,8 +63,9 @@ export function QuestionCard() {
 
       <h2>Show me the animation</h2>
       <p>
-        Today an animation is one line of text. I can&apos;t watch a sentence, so I either picture it in my head or ask
-        Claude to build it so I can see it play.
+        Today an animation becomes frames written out as text: a timestamp and what the name looks like at that moment.
+        I can&apos;t watch a list of frames, so I either picture it in my head or ask Claude to build it so I can see it
+        play.
       </p>
       <QuestionCompare
         view="card"
@@ -77,8 +79,8 @@ export function QuestionCard() {
 
       <h2>Show me the chart</h2>
       <p>
-        When the choice is a chart type, today&apos;s box says <code>type: &quot;bar&quot;</code>. I want to see the
-        chart.
+        When the choice is a chart type, today&apos;s box draws the chart with text characters. The bars hold up. The
+        line is a row of asterisks, and the area turns into a staircase. I want to see the real chart.
       </p>
       <QuestionCompare
         view="card"
@@ -90,10 +92,11 @@ export function QuestionCard() {
         redesign="the box draws the same twelve months as each chart."
       />
 
-      <h2>All of the text looks the same</h2>
+      <h2>The diff falls apart</h2>
       <p>
-        A code question puts the new code in the box as plain text, styled like everything else. There&apos;s no diff, so
-        I can&apos;t tell what was there before.
+        A code question shows the change as <code>-</code> and <code>+</code> lines, but the box treats it as plain
+        text. The <code>-</code> line turns into a bullet point and loses its code font, so the old code and the new
+        code don&apos;t read as one diff.
       </p>
       <QuestionCompare
         view="card"
