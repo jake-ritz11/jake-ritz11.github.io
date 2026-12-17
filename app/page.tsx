@@ -1,5 +1,5 @@
 import { CardMedia } from "@/components/CardMedia";
-import { KineticMark } from "@/components/KineticMark";
+import { RitzMotion } from "@/components/RitzMotion";
 import { ProjectGallery } from "@/components/ProjectGallery";
 import { PROJECTS, SITE, WRITING } from "@/content/site";
 
@@ -10,19 +10,26 @@ export default function Home() {
         <div>
           <h1 id="intro-title">{SITE.name}</h1>
           <p className="intro__lede">
-            Design and frontend engineer, with full-stack experience. Part-time game developer at Ritz Studios, making
-            Derby Creek.
+            Design and frontend engineer, with full-stack experience. Part-time
+            game developer at Ritz Studios, making Derby Creek.
           </p>
-          <p className="intro__status">Open to design engineer and frontend roles.</p>
+          <p className="intro__status">
+            Open to design engineer and frontend roles.
+          </p>
         </div>
-        <KineticMark />
+        <RitzMotion />
       </section>
 
       <section id="work" className="section" aria-labelledby="work-title">
         <h2 id="work-title">Projects</h2>
         <ProjectGallery
           projects={PROJECTS}
-          media={Object.fromEntries(PROJECTS.map((p) => [p.slug, <CardMedia key={p.slug} slug={p.slug} />]))}
+          media={Object.fromEntries(
+            PROJECTS.map((p) => [
+              p.slug,
+              <CardMedia key={p.slug} slug={p.slug} />,
+            ]),
+          )}
         />
       </section>
 
