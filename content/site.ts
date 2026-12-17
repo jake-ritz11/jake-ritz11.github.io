@@ -46,6 +46,10 @@ export interface Project {
   result: string;
   status: string;
   links: ProjectLink[];
+  /** Shown under the Highlights filter, the one the home page opens on. */
+  highlight: boolean;
+  /** Filters this project also appears under, between Highlights and All projects. */
+  groups?: string[];
 }
 
 export const PROJECTS: Project[] = [
@@ -63,6 +67,7 @@ export const PROJECTS: Project[] = [
       { label: "Open the studies", href: `${STUDIES_SITE}#studies` },
       { label: "Source", href: STUDIES_REPO },
     ],
+    highlight: true,
   },
   {
     slug: "keystone",
@@ -78,6 +83,7 @@ export const PROJECTS: Project[] = [
       { label: "Docs site", href: DOCS },
       { label: "Source", href: KEYSTONE_REPO },
     ],
+    highlight: true,
   },
   {
     slug: "agent-interface",
@@ -93,6 +99,7 @@ export const PROJECTS: Project[] = [
       { label: "Try it", href: KEYSTONE_AGENT },
       { label: "Source", href: `${KEYSTONE_REPO}/tree/main/apps/agent` },
     ],
+    highlight: true,
   },
   {
     slug: "card-collection-app",
@@ -105,6 +112,7 @@ export const PROJECTS: Project[] = [
     result: "A 37,769-card catalogue on the phone, prices checked across four vendors, and 719 tests.",
     status: "In development; private repo",
     links: [],
+    highlight: true,
   },
   {
     slug: "derby-creek",
@@ -120,6 +128,7 @@ export const PROJECTS: Project[] = [
       { label: "Steam", href: "https://store.steampowered.com/app/4007000/Derby_Creek/" },
       { label: "Website", href: "https://www.derbycreekgame.com" },
     ],
+    highlight: true,
   },
 ];
 

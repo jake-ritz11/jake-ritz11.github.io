@@ -1,32 +1,21 @@
 import { Badge } from "@keystone-ui/ui";
-import { ThemedImage } from "./media";
+import { AgentPreview } from "./previews/AgentPreview";
+import { CardAppPreview } from "./previews/CardAppPreview";
+import { StudiesPreview } from "./previews/StudiesPreview";
 
-/** The picture at the top of each project card. Keystone's is live markup. */
+/** The picture at the top of each project card: live pieces of each project, Derby Creek a screenshot. */
 export function CardMedia({ slug }: { slug: string }) {
   switch (slug) {
     case "interface-studies":
-      return (
-        <img
-          src="/media/ris-studies.webp"
-          alt="The studies site: the heading Interface studies, filters for layout, motion, interaction and data, and the first two studies, a resizable project card and an easing curve."
-          width={2000}
-          height={1125}
-          decoding="async"
-        />
-      );
+      return <StudiesPreview />;
     case "keystone":
-      return <KeystoneSample />;
-    case "agent-interface":
       return (
-        <ThemedImage
-          light="/media/agent-light.webp"
-          dark="/media/agent-dark.webp"
-          alt="The agent app: a plan with one step done, a proposed edit shown as a diff with Approve and Reject, and a preview of the website being edited."
-          width={1280}
-          height={800}
-          priority
-        />
+        <div className="preview">
+          <KeystoneSample />
+        </div>
       );
+    case "agent-interface":
+      return <AgentPreview />;
     case "derby-creek":
       return (
         <img
@@ -38,26 +27,7 @@ export function CardMedia({ slug }: { slug: string }) {
         />
       );
     case "card-collection-app":
-      return (
-        <div className="phones phones--card">
-          <img
-            src="/media/card-home.webp"
-            alt="The app's Home screen: the collection's value with a 30-day chart, and the cards that moved most."
-            width={920}
-            height={2000}
-            loading="eager"
-            decoding="async"
-          />
-          <img
-            src="/media/card-collection.webp"
-            alt="The Collection screen: counts of raw, graded and sealed items, then a grid of cards and slabs with their prices."
-            width={920}
-            height={2000}
-            loading="eager"
-            decoding="async"
-          />
-        </div>
-      );
+      return <CardAppPreview />;
     default:
       return null;
   }

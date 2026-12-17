@@ -1,5 +1,5 @@
-import Link from "next/link";
 import { CardMedia } from "@/components/CardMedia";
+import { ProjectGallery } from "@/components/ProjectGallery";
 import { PROJECTS, SITE, WRITING } from "@/content/site";
 
 export default function Home() {
@@ -16,24 +16,10 @@ export default function Home() {
 
       <section id="work" className="section" aria-labelledby="work-title">
         <h2 id="work-title">Projects</h2>
-        <ul className="cards">
-          {PROJECTS.map((p) => (
-            <li key={p.slug} className="card">
-              <div className="card__media">
-                <CardMedia slug={p.slug} />
-              </div>
-              <div className="card__body">
-                <h3 className="card__title">
-                  <Link href={`/work/${p.slug}/`} className="card__link">
-                    {p.title}
-                  </Link>
-                  <span className="card__kind">{p.kind}</span>
-                </h3>
-                <p>{p.summary}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
+        <ProjectGallery
+          projects={PROJECTS}
+          media={Object.fromEntries(PROJECTS.map((p) => [p.slug, <CardMedia key={p.slug} slug={p.slug} />]))}
+        />
       </section>
 
       <section id="writing" className="section" aria-labelledby="writing-title">
