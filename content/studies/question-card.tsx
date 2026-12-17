@@ -7,7 +7,8 @@ export function QuestionCard() {
       <p>I hate not seeing mocks in Claude&apos;s questions.</p>
       <p>
         When Claude Code asks me a multiple-choice question, every option is a line of text. A layout, a color, an
-        animation, a chart: it all gets described in words. Previews can&apos;t show it. And all of the text looks the
+        animation, a chart: it all gets described in words, or it&apos;s a rough skeleton that doesn&apos;t fully
+        represent the thing I&apos;m trying to build. Previews can&apos;t show it. And all of the text looks the
         same. There&apos;s no code styling, no other styling, nothing to help show what Claude is trying to get across.
       </p>
       <p>
