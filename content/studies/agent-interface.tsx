@@ -20,7 +20,7 @@ export function AgentInterface() {
         starts? How much of its work should you see? When should you approve its edits? Each answer is a setting, and I wrote
         down what I expect from each before anyone used it. Everything in it comes from Keystone.
       </p>
-      <p>It&apos;s deployed and the study is recruiting. Nobody has taken part yet.</p>
+      <p>It&apos;s deployed. The study is designed and the logging is built, but it hasn&apos;t been run.</p>
 
       <h2>How much you see</h2>
       <p>The same run, shown three ways: every step, a written account, or only what changed.</p>

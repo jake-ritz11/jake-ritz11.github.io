@@ -118,7 +118,7 @@ export const PROJECTS: Project[] = [
     stack: "React 19, TypeScript, CSS modules, Playwright, NVDA in CI, MCP",
     result:
       "24 components, 425 browser tests in two engines, and a real screen reader running on every push.",
-    status: "Built; npm publishing next",
+    status: "Built",
     links: [
       { label: "Docs site", href: DOCS },
       { label: "Source", href: KEYSTONE_REPO },
@@ -137,7 +137,7 @@ export const PROJECTS: Project[] = [
     stack: "Next.js 16, Keystone, Claude API, a pure-TypeScript agent core",
     result:
       "Live and replay modes run on one state model, and the study's consent and logging are built.",
-    status: "Deployed; study recruiting",
+    status: "Deployed; study designed, not yet run",
     links: [
       { label: "Try it", href: KEYSTONE_AGENT },
       { label: "Source", href: `${KEYSTONE_REPO}/tree/main/apps/agent` },
