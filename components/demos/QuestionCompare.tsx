@@ -76,6 +76,51 @@ function CardFrame({
   );
 }
 
+/** One screenshot of today's card, taken with one option picked. */
+export type TodayShot = { label: string; src: string };
+
+/**
+ * Today's card as screenshots from Claude Code, one per option; hovering or tapping an option's name shows its
+ * screenshot, as hovering the option does in the app.
+ */
+function TodayShots({ shots, title }: { shots: TodayShot[]; title: string }) {
+  const [on, setOn] = useState(0);
+  return (
+    <div className="qab__shots">
+      <div className="qab__shot">
+        {shots.map((s, i) => (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            key={s.src}
+            src={s.src}
+            alt={`Today: ${title}, with ${s.label} picked`}
+            className={i === on ? "is-on" : undefined}
+            aria-hidden={i !== on}
+            loading="lazy"
+          />
+        ))}
+      </div>
+      {shots.length > 1 && (
+        <div className="qab__picks" role="group" aria-label="Show the screenshot with this option picked">
+          {shots.map((s, i) => (
+            <button
+              key={s.src}
+              type="button"
+              className="qab__pick"
+              aria-pressed={i === on}
+              onMouseEnter={() => setOn(i)}
+              onFocus={() => setOn(i)}
+              onClick={() => setOn(i)}
+            >
+              {s.label}
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
 /**
  * One comparison: today's card and the redesign side by side on a stage, labelled, with a caption that says what
  * the redesign changes.
@@ -87,6 +132,7 @@ export function QuestionCompare({
   hint,
   title,
   redesign,
+  today,
 }: {
   view: View;
   set: QuestionSet;
@@ -94,6 +140,8 @@ export function QuestionCompare({
   hint: string;
   title: string;
   redesign: string;
+  /** Screenshots of the real card; without them, today's card is rebuilt in the frame. */
+  today?: TodayShot[];
 }) {
   return (
     <div className="demo qab">
@@ -101,7 +149,11 @@ export function QuestionCompare({
       <div className={`qab__stage qab__stage--${view}`}>
         <section className="qab__side" aria-label="Today">
           <p className="eyebrow">Today</p>
-          <CardFrame view={view} set={set} q={q} title={`Today: ${title}`} />
+          {today ? (
+            <TodayShots shots={today} title={title} />
+          ) : (
+            <CardFrame view={view} set={set} q={q} title={`Today: ${title}`} />
+          )}
         </section>
         <section className="qab__side" aria-label="Redesign">
           <p className="eyebrow">Redesign</p>
