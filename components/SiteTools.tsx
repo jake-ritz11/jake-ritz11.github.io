@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { Button, CommandMenu, Menu, MenuItem, MenuSeparator, useToast, type CommandItem } from "@keystone-ui/ui";
 import { PROJECTS, SITE, WRITING } from "@/content/site";
 import { useAppearance, type Theme } from "./appearance";
-import { ThemeIcon } from "./icons";
+import { SearchIcon, ThemeIcon } from "./icons";
 
 const THEMES: Record<Theme, string> = { system: "System", light: "Light", dark: "Dark" };
 
@@ -77,13 +77,21 @@ export function SiteTools() {
   return (
     <div className="site-tools">
         <div className="site-tools__buttons">
-          <Button variant="ghost" size="sm" onClick={() => setOpen(true)} aria-keyshortcuts="Control+K Meta+K">
-            Search <kbd>{mod} K</kbd>
+          <Button
+            variant="ghost"
+            size="sm"
+            className="site-tools__icon"
+            onClick={() => setOpen(true)}
+            aria-label="Search"
+            aria-keyshortcuts="Control+K Meta+K"
+            title={`Search (${mod} K)`}
+          >
+            <SearchIcon />
           </Button>
           <Menu
             align="end"
             trigger={
-              <Button variant="ghost" size="sm" className="site-tools__theme" aria-label={`Theme: ${THEMES[theme]}`}>
+              <Button variant="ghost" size="sm" className="site-tools__icon" title="Theme" aria-label={`Theme: ${THEMES[theme]}`}>
                 <ThemeIcon />
               </Button>
             }

@@ -32,13 +32,39 @@ export function LinkedInIcon({ className }: IconProps) {
   );
 }
 
-/** A circle half filled: light, dark, or the system's choice. */
-export function ThemeIcon({ className }: IconProps) {
+const STROKE = {
+  width: 19,
+  height: 19,
+  viewBox: "0 0 24 24",
+  fill: "none",
+  stroke: "currentColor",
+  strokeWidth: 1.7,
+  strokeLinecap: "round" as const,
+  strokeLinejoin: "round" as const,
+  "aria-hidden": true,
+};
+
+/** The interface studies' magnifier. */
+export function SearchIcon() {
   return (
-    <svg className={className} width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
-      <circle cx="9" cy="9" r="7.25" stroke="currentColor" strokeWidth="1.5" />
-      <path d="M9 1.75a7.25 7.25 0 0 1 0 14.5Z" fill="currentColor" />
+    <svg {...STROKE}>
+      <path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6" />
     </svg>
+  );
+}
+
+/** The interface studies' theme icon: a moon while the page is light, a sun while it is dark. */
+export function ThemeIcon() {
+  const props = STROKE;
+  return (
+    <>
+      <svg {...props} className="themed--light">
+        <path d="M20.7 14.1A9 9 0 0 1 9.9 3.3a9 9 0 1 0 10.8 10.8Z" />
+      </svg>
+      <svg {...props} className="themed--dark">
+        <path d="M7 12a5 5 0 1 0 10 0 5 5 0 0 0-10 0M12 1v2m0 18v2M0 12h3m18 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2" />
+      </svg>
+    </>
   );
 }
 

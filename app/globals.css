@@ -278,6 +278,15 @@ kbd {
   padding-left: var(--ks-space-3);
 }
 
+/* Square icon buttons, 34px like the studies' header icons. */
+.site-tools__icon {
+  width: 34px;
+  min-width: 34px;
+  height: 34px;
+  padding: 0;
+  justify-content: center;
+}
+
 /* The divider between the nav and the tools, as in the studies' header. */
 .site-tools__buttons::before {
   content: "";
@@ -1063,8 +1072,7 @@ main {
     padding-left: 0;
   }
 
-  .site-tools__buttons::before,
-  .site-tools__buttons kbd {
+  .site-tools__buttons::before {
     display: none;
   }
 
