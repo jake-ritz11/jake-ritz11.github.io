@@ -1,4 +1,5 @@
 import { CardMedia } from "@/components/CardMedia";
+import { KineticMark } from "@/components/KineticMark";
 import { ProjectGallery } from "@/components/ProjectGallery";
 import { PROJECTS, SITE, WRITING } from "@/content/site";
 
@@ -6,12 +7,15 @@ export default function Home() {
   return (
     <div className="page wrap">
       <section className="intro" aria-labelledby="intro-title">
-        <h1 id="intro-title">{SITE.name}</h1>
-        <p className="intro__lede">
-          Design and frontend engineer, with full-stack experience. Part-time game developer at Ritz Studios, making Derby
-          Creek.
-        </p>
-        <p className="intro__status">Open to design engineer and frontend roles.</p>
+        <div>
+          <h1 id="intro-title">{SITE.name}</h1>
+          <p className="intro__lede">
+            Design and frontend engineer, with full-stack experience. Part-time game developer at Ritz Studios, making
+            Derby Creek.
+          </p>
+          <p className="intro__status">Open to design engineer and frontend roles.</p>
+        </div>
+        <KineticMark />
       </section>
 
       <section id="work" className="section" aria-labelledby="work-title">

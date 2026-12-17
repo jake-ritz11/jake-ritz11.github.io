@@ -70,7 +70,7 @@
 
 html {
   color-scheme: light dark;
-  scrollbar-gutter: stable;
+  scrollbar-gutter: stable both-edges;
   -webkit-text-size-adjust: 100%;
 }
 
@@ -355,7 +355,126 @@ main {
 /* Home */
 
 .intro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
   padding: 58px 0 52px;
+}
+
+/* The studies' kinetic mark: thirteen asterisks, each turned a little further, spreading and
+   closing on a 6s loop while the stack turns once every 48s. */
+.kinetic {
+  position: relative;
+  flex-shrink: 0;
+  display: block;
+  width: 30%;
+  margin-right: 3%;
+  color: var(--hot);
+}
+
+.kinetic > a,
+.kinetic > a svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+.kinetic > a {
+  color: inherit;
+}
+
+.kinetic .slice {
+  --x: calc(9.5px * var(--i));
+  --y: calc(-2.2px * var(--i));
+  transform: translate(var(--x), var(--y));
+  animation: kinetic-spread 6s ease-in-out infinite;
+}
+
+.kinetic .slice use {
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+  fill: var(--ks-color-bg);
+  transform: rotate(calc(1.7deg * var(--i) + 4deg));
+  animation: kinetic-turn 48s linear infinite;
+  animation-delay: calc(-0.24s * var(--i) - 2s);
+}
+
+.kinetic .slice:last-child use {
+  fill: currentColor;
+}
+
+@keyframes kinetic-turn {
+  from {
+    transform: rotate(0);
+  }
+
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@keyframes kinetic-spread {
+  50% {
+    transform: translate(calc(var(--x) * 0.73), calc(var(--y) * 0.73));
+  }
+}
+
+.kinetic[data-paused="true"] :is(.slice, use) {
+  animation-play-state: paused;
+}
+
+.kinetic__toggle {
+  position: absolute;
+  right: 0;
+  bottom: -10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--ks-color-surface-raised);
+  color: var(--ks-color-text-muted);
+  cursor: pointer;
+  opacity: 0;
+  transition:
+    opacity 150ms,
+    color 150ms;
+}
+
+.kinetic:is(:hover, :focus-within) .kinetic__toggle,
+.kinetic[data-paused="true"] .kinetic__toggle {
+  opacity: 1;
+}
+
+.kinetic__toggle:hover {
+  color: var(--ks-color-text);
+}
+
+.kinetic__toggle:focus-visible {
+  outline: 2px solid var(--ks-color-focus);
+  outline-offset: 4px;
+}
+
+@media (hover: none) {
+  .kinetic__toggle {
+    opacity: 1;
+  }
+}
+
+/* Reduced motion holds the mark still and drops the button, as on the studies site. */
+@media (prefers-reduced-motion: reduce) {
+  .kinetic :is(.slice, use) {
+    animation: none;
+  }
+
+  .kinetic__toggle {
+    display: none;
+  }
 }
 
 .intro h1 {
@@ -1551,7 +1670,8 @@ main {
   height: auto;
 }
 
-.themed--dark {
+/* :root lifts this above Keystone's .Button_button svg, so the theme button shows one icon. */
+:root .themed--dark {
   display: none;
 }
 
@@ -1824,48 +1944,118 @@ main {
 
 /* Small screens */
 
-@media (max-width: 36rem) {
+/* The breakpoints and spacing follow the interface studies' landing page: 850, 700 and 480px. */
+@media (max-width: 850px) {
+  .wrap {
+    width: 92%;
+  }
+
   .cards {
-    grid-template-columns: 1fr;
+    gap: 30px 18px;
+  }
+
+  .intro {
+    padding: 48px 0;
+  }
+
+  .intro__lede {
+    max-width: 445px;
+  }
+
+  .card__title {
+    font-size: 18px;
+  }
+
+  .card__kind {
+    font-size: 11px;
   }
 }
 
-@media (max-width: 40rem) {
-  /* The nav takes its own row under the mark and the tools. */
-  .site-header__inner {
-    flex-wrap: wrap;
-    height: auto;
-    padding-block: var(--ks-space-4);
-    row-gap: var(--ks-space-3);
+@media (max-width: 700px) {
+  .wrap {
+    width: 90%;
   }
 
-  .site-tools__buttons {
-    margin-left: auto;
-    padding-left: 0;
+  .site-header__inner {
+    height: 70px;
+    gap: 10px;
+  }
+
+  .site-header__mark {
+    font-size: 22px;
+    gap: 4px;
+  }
+
+  .site-header__mark svg {
+    width: 21px;
+  }
+
+  .site-header__nav {
+    gap: 14px;
   }
 
   .site-tools__buttons::before {
     display: none;
   }
 
-  .site-header__nav {
-    order: 1;
-    width: 100%;
-    margin-left: 0;
-    gap: var(--ks-space-6);
+  .intro {
+    position: relative;
+    padding: 43px 0 33px;
   }
 
-  .site-header__mark {
-    font-size: 24px;
+  .intro h1 {
+    font-size: clamp(34px, 8vw, 46px);
   }
 
-  .intro,
+  .intro__lede {
+    max-width: 100%;
+    margin-top: 13px;
+    font-size: 17px;
+  }
+
+  /* The mark sits beside the name, every third asterisk drawn heavier so it reads small. */
+  .kinetic {
+    position: absolute;
+    top: calc(43px + clamp(18px, 4.24vw, 24.4px));
+    right: 0;
+    width: 22%;
+    margin: 0;
+    translate: 0 -50%;
+  }
+
+  .kinetic .slice:not(:nth-child(3n + 1)) {
+    display: none;
+  }
+
+  .kinetic .slice use {
+    stroke-width: 3.6;
+  }
+
+  .kinetic__toggle {
+    inset: 50% calc(100% + 2px) auto auto;
+    translate: 0 -50%;
+    width: 28px;
+    height: 28px;
+    background: transparent;
+  }
+
   .case__header {
     padding-top: 40px;
   }
 
+  .cards {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
   .card__title {
     flex-wrap: wrap;
+    margin: 12px 0 4px;
+    font-size: 19px;
+  }
+
+  .site-footer {
+    margin-top: 48px;
   }
 
   .coverbar {
@@ -1907,7 +2097,45 @@ main {
   .sample__swatches {
     grid-template-columns: repeat(9, 1fr);
   }
+}
 
+@media (max-width: 480px) {
+  /* The nav takes its own row under the mark and the tools. */
+  .site-header__inner {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    height: auto;
+    padding: 14px 0 12px;
+  }
+
+  .site-tools__buttons {
+    margin-left: auto;
+    padding-left: 0;
+  }
+
+  .site-header__nav {
+    order: 1;
+    width: 100%;
+    margin: 4px 0 0;
+    justify-content: space-between;
+  }
+
+  .intro {
+    padding: 32px 0 28px;
+  }
+
+  .intro h1 {
+    font-size: 8.15vw;
+  }
+
+  .kinetic {
+    top: calc(32px + 4.32vw);
+    width: 21%;
+  }
+
+  .filters button {
+    padding: 6px 9px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
