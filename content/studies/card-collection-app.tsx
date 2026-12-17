@@ -1,23 +1,20 @@
 import { Figure } from "@/components/media";
+import { PhoneClip } from "@/components/PhoneClip";
 
 export function CardCollectionApp() {
   return (
     <>
       <Figure wide>
         <div className="phones">
-          <img
-            src="/media/card-home.webp"
-            alt="Home: the collection's total value, down 3.4% over 30 days, a value chart with its high and low, and the cards that moved most, each with its change."
-            width={920}
-            height={2000}
-            decoding="async"
+          <PhoneClip
+            src="/media/card-app-home.mp4"
+            poster="/media/card-app-home.webp"
+            label="Home: scrubbing the collection's value chart across the past week, then scrolling the cards that moved most."
           />
-          <img
-            src="/media/card-collection.webp"
-            alt="Collection: 102 items split into raw, graded and sealed, then a grid of cards, slabs and a booster box, each with quantity, price and change."
-            width={920}
-            height={2000}
-            decoding="async"
+          <PhoneClip
+            src="/media/card-app-collection.mp4"
+            poster="/media/card-app-collection.webp"
+            label="Collection: switching between raw, graded and sealed, then opening a PSA 10 Umbreon VMAX and its graded prices."
           />
         </div>
       </Figure>
@@ -29,12 +26,30 @@ export function CardCollectionApp() {
 
       <h2>The catalogue on the phone</h2>
       <p>The whole catalogue of 37,769 cards ships on the phone, so it works offline.</p>
+      <Figure>
+        <div className="phones">
+          <PhoneClip
+            src="/media/card-app-offline-search.mp4"
+            poster="/media/card-app-offline-search.webp"
+            label="Searching for pikachu with the price server stopped: 247 cards come back from the catalogue on the phone."
+          />
+        </div>
+      </Figure>
 
       <h2>Checking prices</h2>
       <p>
         Before choosing price vendors I compared four of them, and that check turned up 1,479 printings showing another
         printing&apos;s price. I had it fixed the same day.
       </p>
+      <Figure>
+        <div className="phones">
+          <PhoneClip
+            src="/media/card-app-price-receipt.mp4"
+            poster="/media/card-app-price-receipt.webp"
+            label="Tapping a near mint price opens its price receipt: the source, the date, the condition and printing, and eBay's median and last sale."
+          />
+        </div>
+      </Figure>
 
       <h2>How I build it</h2>
       <p>

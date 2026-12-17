@@ -1769,7 +1769,8 @@ main {
   padding: var(--ks-space-6) var(--ks-space-4);
 }
 
-.phones img {
+.phones img,
+.phones video {
   display: block;
   width: min(42%, 16rem);
   height: auto;
