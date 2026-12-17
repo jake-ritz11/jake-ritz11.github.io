@@ -1562,6 +1562,222 @@ main {
   }
 }
 
+/* Question card preview: claude.ai's colour tokens (surface-popover, text, accent, clay); card shades are tints over the surface. */
+.qcard-art {
+  --q-bg: #ffffff;
+  --q-card: #f2f2f2;
+  --q-border: rgba(10, 10, 10, 0.14);
+  --q-row: #e2e2e2;
+  --q-badge: #e3e3e3;
+  --q-badge-on: #cfcfcf;
+  --q-box: #e9e9e9;
+  --q-text: rgba(0, 0, 0, 0.9);
+  --q-muted: rgba(0, 0, 0, 0.6);
+  --q-accent: #1757ac;
+  --q-accent-bg: rgba(33, 123, 222, 0.12);
+  color: var(--q-text);
+  font-family: -apple-system, system-ui, "Segoe UI", sans-serif;
+  letter-spacing: 0;
+}
+
+:root[data-theme="dark"] .qcard-art {
+  --q-bg: #303030;
+  --q-card: #545454;
+  --q-border: #6d6d6d;
+  --q-row: #757575;
+  --q-badge: #656565;
+  --q-badge-on: #858585;
+  --q-box: #656565;
+  --q-text: rgba(255, 255, 255, 0.93);
+  --q-muted: rgba(255, 255, 255, 0.8);
+  --q-accent: #6aabf1;
+  --q-accent-bg: rgba(33, 123, 222, 0.22);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .qcard-art {
+    --q-bg: #303030;
+    --q-card: #545454;
+    --q-border: #6d6d6d;
+    --q-row: #757575;
+    --q-badge: #656565;
+    --q-badge-on: #858585;
+    --q-box: #656565;
+    --q-text: rgba(255, 255, 255, 0.93);
+    --q-muted: rgba(255, 255, 255, 0.8);
+    --q-accent: #6aabf1;
+    --q-accent-bg: rgba(33, 123, 222, 0.22);
+  }
+}
+
+.qcard-art__card {
+  width: 440px;
+  background: var(--q-card);
+  border: 1px solid var(--q-border);
+  border-radius: 14px;
+  padding: 11px 10px 8px;
+  box-shadow: 0 0 0 10px var(--q-bg);
+}
+
+.qcard-art__q {
+  font-size: 12px;
+  font-weight: 700;
+  margin: 0 0 7px 3px;
+}
+
+.qcard-art__split {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  gap: 6px;
+}
+
+.qcard-art__list {
+  display: grid;
+  gap: 1px;
+}
+
+.qcard-art__opt {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  padding: 5px 7px;
+  border-radius: 8px;
+  transition: background 240ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.qcard-art__opt--0 {
+  background: var(--q-row);
+}
+
+.qcard-art__badge {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+  background: var(--q-badge);
+  display: grid;
+  place-items: center;
+  font-size: 10px;
+  font-weight: 600;
+  transition: background 240ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.qcard-art__opt--0 .qcard-art__badge {
+  background: var(--q-badge-on);
+}
+
+.qcard-art__text {
+  display: grid;
+}
+
+.qcard-art__label {
+  font-size: 11px;
+  font-weight: 700;
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+
+.qcard-art__pill {
+  font-size: 8.5px;
+  font-weight: 600;
+  color: var(--q-accent);
+  background: var(--q-accent-bg);
+  border-radius: 99px;
+  padding: 0 6px;
+}
+
+.qcard-art__desc {
+  font-size: 10px;
+  color: var(--q-muted);
+}
+
+.qcard-art__box {
+  background: var(--q-box);
+  border-radius: 8px;
+  padding: 8px;
+  display: grid;
+}
+
+.qcard-art__stage {
+  grid-area: 1 / 1;
+  border-radius: 6px;
+  background: #1d1d1d;
+  display: grid;
+  place-items: center;
+  transition: opacity 240ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.qcard-art__stage--stagger {
+  opacity: 0;
+}
+
+.qcard-art__logo {
+  font: 800 30px/1 -apple-system, system-ui, "Segoe UI", sans-serif;
+  color: #fff;
+  display: flex;
+}
+
+.qcard-art__logo b {
+  color: #d97757;
+}
+
+.qcard-art__stage--fade .qcard-art__logo {
+  animation: qcard-fade 2.4s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
+}
+
+.qcard-art__stage--stagger .qcard-art__logo > * {
+  display: inline-block;
+  animation: qcard-rise 2.4s cubic-bezier(0.2, 0.8, 0.2, 1) infinite both;
+}
+
+.qcard-art__stage--stagger .qcard-art__logo > :nth-child(2) { animation-delay: 80ms; }
+.qcard-art__stage--stagger .qcard-art__logo > :nth-child(3) { animation-delay: 160ms; }
+.qcard-art__stage--stagger .qcard-art__logo > :nth-child(4) { animation-delay: 240ms; }
+.qcard-art__stage--stagger .qcard-art__logo > :nth-child(5) { animation-delay: 320ms; }
+
+@keyframes qcard-fade {
+  0% { opacity: 0; transform: translateY(14px); }
+  35%, 85% { opacity: 1; transform: none; }
+  100% { opacity: 0; }
+}
+
+@keyframes qcard-rise {
+  0% { opacity: 0; transform: translateY(16px); }
+  30%, 85% { opacity: 1; transform: none; }
+  100% { opacity: 0; }
+}
+
+.qcard-art__else {
+  margin-top: 2px;
+  align-items: center;
+}
+
+.qcard-art__foot {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10.5px;
+  font-weight: 600;
+  margin: 4px 4px 0;
+}
+
+@media (hover: hover) {
+  .card:hover .qcard-art__opt--0 { background: transparent; }
+  .card:hover .qcard-art__opt--0 .qcard-art__badge { background: var(--q-badge); }
+  .card:hover .qcard-art__opt--1 { background: var(--q-row); }
+  .card:hover .qcard-art__opt--1 .qcard-art__badge { background: var(--q-badge-on); }
+  .card:hover .qcard-art__stage--fade { opacity: 0; }
+  .card:hover .qcard-art__stage--stagger { opacity: 1; }
+}
+
+/* Under reduced motion the logo stays still; the focus change on hover is a plain dissolve. */
+@media (prefers-reduced-motion: reduce) {
+  .qcard-art__logo,
+  .qcard-art__logo > * {
+    animation: none !important;
+  }
+}
+
 /* Phone screenshots, side by side */
 
 .phones {

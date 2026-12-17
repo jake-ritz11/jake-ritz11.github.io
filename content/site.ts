@@ -36,6 +36,11 @@ export const STUDIES_SITE =
 export const STUDIES_REPO =
   "https://github.com/jake-ritz11/ritz-interface-studies";
 
+export const QUESTION_SITE =
+  "https://jake-ritz11.github.io/claude-code-multiple-choice/";
+export const QUESTION_REPO =
+  "https://github.com/jake-ritz11/claude-code-multiple-choice";
+
 export interface ProjectLink {
   label: string;
   href: string;
@@ -81,6 +86,25 @@ export const PROJECTS: Project[] = [
       { label: "Source", href: STUDIES_REPO },
     ],
     visit: { label: "Visit site", href: `${STUDIES_SITE}#studies` },
+    highlight: true,
+  },
+  {
+    slug: "question-card",
+    title: "Claude Code question card",
+    kind: "Design study",
+    when: "2026",
+    summary:
+      "Redesign of Claude Code's multiple-choice card, so each option shows what it changes.",
+    role: "Solo: research, design, prototypes",
+    stack: "HTML, CSS, JavaScript, no build step",
+    result:
+      "Today's desktop and iPhone cards rebuilt from screenshots, beside a redesign in four layouts and both themes.",
+    status: "In progress",
+    links: [
+      { label: "Open the demos", href: QUESTION_SITE },
+      { label: "Source", href: QUESTION_REPO },
+    ],
+    visit: { label: "Visit site", href: QUESTION_SITE },
     highlight: true,
   },
   {

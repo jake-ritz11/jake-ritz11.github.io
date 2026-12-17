@@ -1,6 +1,7 @@
 import { Badge } from "@keystone-ui/ui";
 import { AgentPreview } from "./previews/AgentPreview";
 import { CardAppPreview } from "./previews/CardAppPreview";
+import { QuestionPreview } from "./previews/QuestionPreview";
 import { StudiesPreview } from "./previews/StudiesPreview";
 
 /** The picture at the top of each project card: live pieces of each project, Derby Creek a screenshot. */
@@ -57,6 +58,8 @@ export function CardMedia({ slug }: { slug: string }) {
       );
     case "card-collection-app":
       return <CardAppPreview />;
+    case "question-card":
+      return <QuestionPreview />;
     default:
       return null;
   }
