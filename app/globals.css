@@ -2523,29 +2523,8 @@ main {
   background: transparent;
 }
 
-.qab__frame--phone,
-.qab__slot--phone {
+.qab__frame--phone {
   max-width: 300px;
-}
-
-.qab__slot {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: var(--ks-space-1);
-  width: 100%;
-  padding: var(--ks-space-4);
-  border: 1px dashed var(--ks-color-border-strong);
-  border-radius: var(--ks-radius-md);
-  text-align: center;
-  font-size: var(--ks-font-size-sm);
-}
-
-/* B takes A's height, so the two read as a pair while the frame sizes itself to the card. */
-.qab__slot--card {
-  flex: 1;
-  min-height: 180px;
 }
 
 .qab__question {

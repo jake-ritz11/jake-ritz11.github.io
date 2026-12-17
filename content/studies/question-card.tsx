@@ -27,8 +27,8 @@ export function QuestionCard() {
         <a href={QUESTION_SITE}>demos</a> have 52 sample questions in 13 sets, in both themes and four layouts.
       </p>
       <p>
-        In each comparison below, version A is today&apos;s card, and it works the way the app does. Version B is a
-        placeholder until the redesign is in.
+        In each comparison below, one version is today&apos;s card, working the way the app does, and the other is the
+        redesign. Pick the one that answers the question, and it&apos;ll tell you which is which.
       </p>
 
       <h2>I want to see the mock</h2>
@@ -43,7 +43,7 @@ export function QuestionCard() {
         hint="Hover each option to change the preview."
         question="Which one shows you the layout you're picking?"
         title="the project grid question"
-        redesign="The box draws each layout as a wireframe, next to today's."
+        redesign="the box draws each layout as a wireframe, next to today's."
       />
 
       <h2>An animation, in words</h2>
@@ -55,7 +55,7 @@ export function QuestionCard() {
         hint="Hover each option to change the preview."
         question="Which one shows you what each reveal looks like?"
         title="the logo reveal question"
-        redesign="The box plays each option's animation."
+        redesign="the box plays each option's animation."
       />
 
       <h2>A graph, as a formula</h2>
@@ -70,7 +70,7 @@ export function QuestionCard() {
         hint="Hover each option to change the preview."
         question="Which one shows how each curve changes the game?"
         title="the XP curve question"
-        redesign="The box draws today's curve dashed and this option's curve solid."
+        redesign="the box draws today's curve dashed and this option's curve solid."
       />
 
       <h2>All of the text looks the same</h2>
@@ -85,7 +85,7 @@ export function QuestionCard() {
         hint="Hover each option to change the preview."
         question="Which one shows what each fix changes?"
         title="the save timeout question"
-        redesign="The box shows each fix as a diff."
+        redesign="the box shows each fix as a diff."
       />
 
       <h2>A word change</h2>
@@ -97,7 +97,7 @@ export function QuestionCard() {
         hint="Hover each option to change the preview."
         question="Which one shows what each message changes?"
         title="the error message question"
-        redesign="The box shows the message in place, with the changed words marked."
+        redesign="the box shows the message in place, with the changed words marked."
       />
 
       <h2>On the phone</h2>
@@ -110,9 +110,9 @@ export function QuestionCard() {
         set="design"
         q={0}
         hint="Tap an option, then Next."
-        question="Which one lets you read the conversation while you answer?"
+        question="Which one shows you what you're picking?"
         title="the logo reveal question on the phone"
-        redesign="The card sits in the conversation, with a preview."
+        redesign="the phone card gets the same preview, above the options."
       />
     </>
   );

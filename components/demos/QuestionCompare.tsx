@@ -21,8 +21,23 @@ function pageTheme(): "light" | "dark" {
   return matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
 }
 
-/** Today's card, framed from the demos so the study and the demos are one build. It follows the page's theme. */
-function TodayFrame({ view, set, q, title }: { view: View; set: QuestionSet; q: number; title: string }) {
+/**
+ * One card framed from the demos, so the study and the demos are one build: today's card, or the redesign with `redesign`.
+ * It follows the page's theme.
+ */
+function CardFrame({
+  view,
+  set,
+  q,
+  title,
+  redesign = false,
+}: {
+  view: View;
+  set: QuestionSet;
+  q: number;
+  title: string;
+  redesign?: boolean;
+}) {
   const ref = useRef<HTMLIFrameElement>(null);
   const [height, setHeight] = useState<number | null>(null);
 
@@ -54,7 +69,7 @@ function TodayFrame({ view, set, q, title }: { view: View; set: QuestionSet; q: 
     <iframe
       ref={ref}
       className={`qab__frame qab__frame--${view}`}
-      src={`${DEMOS}?embed=${view}&set=${set}&q=${q}`}
+      src={`${DEMOS}?embed=${view}&set=${set}&q=${q}${redesign ? "&side=b" : ""}`}
       title={title}
       loading="lazy"
       style={height ? { height } : { aspectRatio: RATIO[view] }}
@@ -64,8 +79,8 @@ function TodayFrame({ view, set, q, title }: { view: View; set: QuestionSet; q: 
 
 /**
  * One comparison, as the interface studies run them: version A and version B side by side on a stage, a
- * question, and a pick that says which version is which. A is today's card; B holds the redesign's place
- * until it is built.
+ * question, and a pick that says which version is which. A is today's card; B is the redesign, whose preview shows
+ * what each option changes.
  */
 export function QuestionCompare({
   view,
@@ -91,14 +106,11 @@ export function QuestionCompare({
       <div className={`qab__stage qab__stage--${view}`}>
         <section className="qab__side" aria-label="Version A">
           <p className="eyebrow">Version A</p>
-          <TodayFrame view={view} set={set} q={q} title={`Version A: ${title}`} />
+          <CardFrame view={view} set={set} q={q} title={`Version A: ${title}`} />
         </section>
         <section className="qab__side" aria-label="Version B">
           <p className="eyebrow">Version B</p>
-          <div className={`qab__slot qab__slot--${view}`} style={view === "phone" ? { aspectRatio: RATIO.phone } : undefined}>
-            <span>Placeholder</span>
-            <span className="muted">{redesign}</span>
-          </div>
+          <CardFrame view={view} set={set} q={q} title={`Version B: ${title}`} redesign />
         </section>
       </div>
       <div className="qab__question">
@@ -115,7 +127,7 @@ export function QuestionCompare({
         />
       </div>
       <p className="demo__note muted" aria-live="polite" hidden={!vote}>
-        A is today&apos;s card, rebuilt from the app. B is the redesign, still to be built.
+        A is today&apos;s card, rebuilt from the app. B is the redesign: {redesign}
       </p>
     </div>
   );
