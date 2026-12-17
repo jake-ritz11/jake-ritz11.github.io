@@ -193,13 +193,13 @@ export interface WritingLink {
   date: string;
 }
 
-/** Write-ups: one essay on Medium, the Keystone case study on its docs site, the question card study on this site. */
+/** Write-ups, newest first: the question card study on this site, the Keystone case study on its docs site, one essay on Medium. */
 export const WRITING: WritingLink[] = [
   {
-    title: "Why I banned AI from my game studio",
-    summary: "Claude at my day job, no AI at my studio.",
-    href: "https://medium.com/@jake.ritz11/why-i-banned-ai-from-my-game-studio-962daddecd8d",
-    date: "Mar 2026",
+    title: "Preview enhancement for AskUserQuestion",
+    summary: "Why a text preview can't show a color, a chart or an animation.",
+    href: "/work/question-card/",
+    date: "Dec 2026",
   },
   {
     title: "Case study: an interface for working with a coding agent",
@@ -208,10 +208,10 @@ export const WRITING: WritingLink[] = [
     date: "Oct 2026",
   },
   {
-    title: "Preview enhancement for AskUserQuestion",
-    summary: "Why a text preview can't show a color, a chart or an animation.",
-    href: "/work/question-card/",
-    date: "Dec 2026",
+    title: "Why I banned AI from my game studio",
+    summary: "Claude at my day job, no AI at my studio.",
+    href: "https://medium.com/@jake.ritz11/why-i-banned-ai-from-my-game-studio-962daddecd8d",
+    date: "Mar 2026",
   },
 ];
 
