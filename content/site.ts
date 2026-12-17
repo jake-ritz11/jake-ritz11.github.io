@@ -8,11 +8,18 @@ export const SITE = {
   linkedin: "https://www.linkedin.com/in/jakeritz/",
   /** Jake's own Now paragraphs, as he wrote them; a paragraph may end in a link. */
   now: [
-    { text: "Getting better at doing. I’ve had plenty of ideas I’ve never acted on, and Derby Creek was my first giant leap. It’s a risk, but I’d rather see it through than spend the rest of my life wondering what if." },
-    { text: "There’s a feeling you can’t get anywhere else from watching someone use something you built. Whether it’s a game, a website, or an application, I love the idea of making things that become part of someone’s everyday life. I want to keep making games, regardless of how Derby Creek does, and spend more time building things for the web. UX, typography, motion, design, performance. There’s an endless amount to learn, and I’ve barely scratched the surface." },
+    {
+      text: "Getting better at doing. I’ve had plenty of ideas I’ve never acted on, and Derby Creek was my first giant leap. It’s a risk, but I’d rather see it through than spend the rest of my life wondering what if.",
+    },
+    {
+      text: "There’s a feeling you can’t get anywhere else from watching someone use something you built. Whether it’s a game, a website, or an application, I love the idea of making things that become part of someone’s everyday life. I want to keep making games, regardless of how Derby Creek does, and spend more time building things for the web. UX, typography, motion, design, performance. There’s an endless amount to learn, and I’ve barely scratched the surface.",
+    },
     {
       text: "Enjoying nostalgic, atmospheric synthwave. A collection of carefully selected tracks inspired by the everlasting thought of drifting through space.",
-      link: { label: "Listen here", href: "https://open.spotify.com/playlist/4S0YjjBnLJ1WVSP5WvWoZT" },
+      link: {
+        label: "Listen here",
+        href: "https://open.spotify.com/playlist/4S0YjjBnLJ1WVSP5WvWoZT",
+      },
     },
   ] as { text: string; link?: { label: string; href: string } }[],
   /** The closing line, from the end of the Medium essay. */
@@ -24,8 +31,10 @@ const DOCS = "https://keystone-docs-green.vercel.app";
 export const KEYSTONE_REPO = "https://github.com/jake-ritz11/keystone";
 export const KEYSTONE_DOCS = DOCS;
 export const KEYSTONE_AGENT = "https://keystone-agent-phi.vercel.app";
-export const STUDIES_SITE = "https://jake-ritz11.github.io/ritz-interface-studies/";
-export const STUDIES_REPO = "https://github.com/jake-ritz11/ritz-interface-studies";
+export const STUDIES_SITE =
+  "https://jake-ritz11.github.io/ritz-interface-studies/";
+export const STUDIES_REPO =
+  "https://github.com/jake-ritz11/ritz-interface-studies";
 
 export interface ProjectLink {
   label: string;
@@ -46,6 +55,8 @@ export interface Project {
   result: string;
   status: string;
   links: ProjectLink[];
+  /** The pill beside the project page's title; none when there is nothing public to open. */
+  visit?: ProjectLink;
   /** Shown under the Highlights filter, the one the home page opens on. */
   highlight: boolean;
   /** Filters this project also appears under, between Highlights and All projects. */
@@ -58,15 +69,18 @@ export const PROJECTS: Project[] = [
     title: "Interface studies",
     kind: "Interactive studies",
     when: "2026",
-    summary: "Interactive studies of layout, motion, interactions and data, built around a fictional project tracker.",
+    summary:
+      "Interactive studies of layout, motion, interactions and data, built around a fictional project tracker.",
     role: "Solo: design, engineering, writing",
     stack: "HTML, CSS, JavaScript modules, no build step",
-    result: "Twelve studies and a working demo workspace, live on GitHub Pages.",
+    result:
+      "Twelve studies and a working demo workspace, live on GitHub Pages.",
     status: "Live",
     links: [
       { label: "Open the studies", href: `${STUDIES_SITE}#studies` },
       { label: "Source", href: STUDIES_REPO },
     ],
+    visit: { label: "Visit site", href: `${STUDIES_SITE}#studies` },
     highlight: true,
   },
   {
@@ -74,15 +88,18 @@ export const PROJECTS: Project[] = [
     title: "Keystone",
     kind: "Design system",
     when: "2026",
-    summary: "React design system on native dialog, popover and anchor positioning.",
+    summary:
+      "React design system on native dialog, popover and anchor positioning.",
     role: "Solo: design, engineering, tests, writing",
     stack: "React 19, TypeScript, CSS modules, Playwright, NVDA in CI, MCP",
-    result: "24 components, 425 browser tests in two engines, and a real screen reader running on every push.",
+    result:
+      "24 components, 425 browser tests in two engines, and a real screen reader running on every push.",
     status: "Built; npm publishing next",
     links: [
       { label: "Docs site", href: DOCS },
       { label: "Source", href: KEYSTONE_REPO },
     ],
+    visit: { label: "Visit site", href: DOCS },
     highlight: true,
   },
   {
@@ -90,15 +107,18 @@ export const PROJECTS: Project[] = [
     title: "Agent interface",
     kind: "Research app",
     when: "2026",
-    summary: "Coding-agent app where planning, visibility and approval are settings.",
+    summary:
+      "Coding-agent app where planning, visibility and approval are settings.",
     role: "Solo: design, engineering, study plan",
     stack: "Next.js 16, Keystone, Claude API, a pure-TypeScript agent core",
-    result: "Live and replay modes run on one state model, and the study's consent and logging are built.",
+    result:
+      "Live and replay modes run on one state model, and the study's consent and logging are built.",
     status: "Deployed; study recruiting",
     links: [
       { label: "Try it", href: KEYSTONE_AGENT },
       { label: "Source", href: `${KEYSTONE_REPO}/tree/main/apps/agent` },
     ],
+    visit: { label: "Visit site", href: KEYSTONE_AGENT },
     highlight: true,
   },
   {
@@ -106,10 +126,12 @@ export const PROJECTS: Project[] = [
     title: "Card collection app",
     kind: "iPhone app",
     when: "2026",
-    summary: "iPhone card collection tracker with the whole catalogue on device.",
+    summary:
+      "iPhone card collection tracker with the whole catalogue on device.",
     role: "Solo: research, product, design; built with Claude Code",
     stack: "Expo, React Native, SQLite, Cloudflare Workers",
-    result: "A 37,769-card catalogue on the phone, prices checked across four vendors, and 719 tests.",
+    result:
+      "A 37,769-card catalogue on the phone, prices checked across four vendors, and 719 tests.",
     status: "In development; private repo",
     links: [],
     highlight: true,
@@ -125,9 +147,16 @@ export const PROJECTS: Project[] = [
     result: "18,000 Steam wishlists ahead of a planned late-2027 release.",
     status: "In development; release planned for late 2027",
     links: [
-      { label: "Steam", href: "https://store.steampowered.com/app/4007000/Derby_Creek/" },
+      {
+        label: "Steam",
+        href: "https://store.steampowered.com/app/4007000/Derby_Creek/",
+      },
       { label: "Website", href: "https://www.derbycreekgame.com" },
     ],
+    visit: {
+      label: "View on Steam",
+      href: "https://store.steampowered.com/app/4007000/Derby_Creek/",
+    },
     highlight: true,
   },
 ];
@@ -174,10 +203,12 @@ export const WRITING: WritingLink[] = [
   },
   {
     title: "How Keystone compares",
-    summary: "Keystone next to five libraries, six design systems and three agent kits.",
+    summary:
+      "Keystone next to five libraries, six design systems and three agent kits.",
     href: `${DOCS}/writing/comparison`,
     date: "Oct 2026",
   },
 ];
 
-export const projectBySlug = (slug: string): Project | undefined => PROJECTS.find((p) => p.slug === slug);
+export const projectBySlug = (slug: string): Project | undefined =>
+  PROJECTS.find((p) => p.slug === slug);
