@@ -41,7 +41,7 @@ export default async function ProjectPage({
         <div className="case__title">
           <h1>{project.title}</h1>
           {project.visit ? (
-            <a className="case__visit" href={project.visit.href}>
+            <a className="case__visit" href={project.visit.href} target="_blank" rel="noopener noreferrer">
               {project.visit.label}
               <ArrowUpRightIcon />
             </a>
