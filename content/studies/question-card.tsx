@@ -63,8 +63,8 @@ export function QuestionCard() {
       <h2>Show me the animation</h2>
       <p>
         Today an animation becomes frames written out as text: a timestamp and what the name looks like at that moment.
-        I can&apos;t watch a list of frames, so I either picture it in my head or ask Claude to build it so I can see it
-        play.
+        I can&apos;t watch a list of frames, so I either picture it in my head (which is nearly impossible to visualize)
+        or ask Claude to build it so I can see it play.
       </p>
       <QuestionCompare
         view="card"
@@ -78,7 +78,8 @@ export function QuestionCard() {
       <h2>Show me the chart</h2>
       <p>
         When the choice is a chart type, today&apos;s box draws the chart with text characters. The bars hold up. The
-        line is a row of asterisks, and the area turns into a staircase. I want to see the real chart.
+        line is a row of asterisks, and the area turns into a staircase. I want to see the real chart. Maybe it could
+        even bring in the components or style the project I&apos;m currently working on uses.
       </p>
       <QuestionCompare
         view="card"
@@ -106,8 +107,8 @@ export function QuestionCard() {
 
       <h2>Some visual context</h2>
       <p>
-        When Claude asks whether to post a reply for me, today&apos;s box holds the reply as plain text. I want to see it
-        the way it&apos;ll look once it&apos;s posted.
+        When Claude asks whether to post a reply for me, today&apos;s box holds the reply as plain text. I want to see
+        it the way it&apos;ll look once it&apos;s posted. I&apos;m stretching it here, but it&apos;s just an idea I had.
       </p>
       <QuestionCompare
         view="card"
