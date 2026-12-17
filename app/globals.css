@@ -241,16 +241,12 @@ kbd {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  color: var(--ks-color-text);
+  color: var(--hot);
   font-size: 28px;
   font-weight: 750;
   letter-spacing: -0.075em;
   line-height: 1;
   text-decoration: none;
-}
-
-.site-header__mark svg {
-  color: var(--hot);
 }
 
 .site-header__nav {

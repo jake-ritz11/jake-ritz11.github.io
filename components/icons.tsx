@@ -68,7 +68,7 @@ export function ThemeIcon() {
   );
 }
 
-/** The @ritz mark: an eight-armed asterisk. */
+/** The ritz mark: an eight-armed asterisk. */
 export function RitzMark({ className }: IconProps) {
   return (
     <svg className={className} width="29" height="29" viewBox="0 0 30 30" aria-hidden="true">
