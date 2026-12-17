@@ -5,10 +5,11 @@ import { useEffect, useState } from "react";
 import { Button, CommandMenu, Menu, MenuItem, MenuSeparator, useToast, type CommandItem } from "@keystone-ui/ui";
 import { PROJECTS, SITE, WRITING } from "@/content/site";
 import { useAppearance, type Theme } from "./appearance";
+import { ThemeIcon } from "./icons";
 
 const THEMES: Record<Theme, string> = { system: "System", light: "Light", dark: "Dark" };
 
-/** Search (Ctrl+K anywhere) and the theme menu, shown in the footer. */
+/** Search (Ctrl+K anywhere) and the theme menu, at the right of the header. */
 export function SiteTools() {
   const router = useRouter();
   const { toast } = useToast();
@@ -79,7 +80,14 @@ export function SiteTools() {
           <Button variant="ghost" size="sm" onClick={() => setOpen(true)} aria-keyshortcuts="Control+K Meta+K">
             Search <kbd>{mod} K</kbd>
           </Button>
-          <Menu align="end" trigger={<Button variant="ghost" size="sm">Theme: {THEMES[theme]}</Button>}>
+          <Menu
+            align="end"
+            trigger={
+              <Button variant="ghost" size="sm" className="site-tools__theme" aria-label={`Theme: ${THEMES[theme]}`}>
+                <ThemeIcon />
+              </Button>
+            }
+          >
             {(Object.keys(THEMES) as Theme[]).map((t) => (
               <MenuItem key={t} onClick={() => setTheme(t)} aria-current={theme === t ? "true" : undefined}>
                 {THEMES[t]}

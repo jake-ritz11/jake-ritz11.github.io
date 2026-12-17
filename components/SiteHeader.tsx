@@ -1,18 +1,23 @@
-"use client";
-
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { SITE } from "@/content/site";
+import { RitzMark } from "./icons";
+import { SiteTools } from "./SiteTools";
 
-/** The way home from inner pages: just the name, in the page's column. The home page has its own heading. */
+/** The @ritz mark on the left, the home page's sections and the tools on the right. */
 export function SiteHeader() {
-  const pathname = usePathname();
-  if (pathname === "/") return null;
   return (
     <header className="site-header">
-      <Link href="/" className="site-header__name">
-        {SITE.name}
-      </Link>
+      <div className="site-header__inner wrap">
+        <Link href="/" className="site-header__mark">
+          <RitzMark />
+          @ritz
+        </Link>
+        <nav className="site-header__nav" aria-label="Sections">
+          <Link href="/#work">Projects</Link>
+          <Link href="/#writing">Writing</Link>
+          <Link href="/#now">Now</Link>
+        </nav>
+        <SiteTools />
+      </div>
     </header>
   );
 }

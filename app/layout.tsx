@@ -1,8 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { ToastProvider } from "@keystone-ui/ui";
-import "@fontsource-variable/inter";
-import "@fontsource-variable/jetbrains-mono";
 import "@keystone-ui/tokens/tokens.css";
 import "@keystone-ui/ui/styles.css";
 import "./globals.css";
@@ -13,14 +11,14 @@ import { SITE } from "@/content/site";
 export const metadata: Metadata = {
   title: { default: `${SITE.name}, design engineer`, template: `%s · ${SITE.name}` },
   description:
-    "Jake Ritz is a design engineer. Projects: the Keystone design system, an interface for working with a coding agent, a card collection app, and the game Derby Creek.",
+    "Jake Ritz is a design engineer. Projects: interactive interface studies, the Keystone design system, an interface for working with a coding agent, a card collection app, and the game Derby Creek.",
   metadataBase: new URL("https://jake-ritz11.github.io"),
 };
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#fbfaf8" },
-    { media: "(prefers-color-scheme: dark)", color: "#141312" },
+    { media: "(prefers-color-scheme: light)", color: "#fdfdfc" },
+    { media: "(prefers-color-scheme: dark)", color: "#151515" },
   ],
 };
 

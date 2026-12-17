@@ -23,10 +23,10 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   if (!project || !Body) notFound();
 
   return (
-    <article className="page case">
+    <article className="page case wrap">
       <header className="case__header">
         <p className="case__kind">
-          <Link href="/#work">Projects</Link>
+          <Link href="/#work">Projects</Link> <span aria-hidden="true">/</span> {project.kind}
         </p>
         <h1>{project.title}</h1>
       </header>

@@ -31,3 +31,22 @@ export function LinkedInIcon({ className }: IconProps) {
     </svg>
   );
 }
+
+/** A circle half filled: light, dark, or the system's choice. */
+export function ThemeIcon({ className }: IconProps) {
+  return (
+    <svg className={className} width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+      <circle cx="9" cy="9" r="7.25" stroke="currentColor" strokeWidth="1.5" />
+      <path d="M9 1.75a7.25 7.25 0 0 1 0 14.5Z" fill="currentColor" />
+    </svg>
+  );
+}
+
+/** The @ritz mark: an eight-armed asterisk. */
+export function RitzMark({ className }: IconProps) {
+  return (
+    <svg className={className} width="29" height="29" viewBox="0 0 30 30" aria-hidden="true">
+      <path stroke="currentColor" strokeWidth="4.5" d="M15 0v30M0 15h30M4.4 4.4l21.2 21.2M4.4 25.6 25.6 4.4" />
+    </svg>
+  );
+}

@@ -1,11 +1,10 @@
 import { SITE } from "@/content/site";
 import { GitHubIcon, LinkedInIcon, MailIcon } from "./icons";
-import { SiteTools } from "./SiteTools";
 
 export function SiteFooter() {
   return (
     <footer className="site-footer" aria-labelledby="connect-title">
-      <div className="site-footer__inner">
+      <div className="site-footer__inner wrap">
         <h2 id="connect-title" className="site-footer__title">
           Connect
         </h2>
@@ -30,7 +29,6 @@ export function SiteFooter() {
               </a>
             </li>
           </ul>
-          <SiteTools />
         </div>
       </div>
     </footer>
