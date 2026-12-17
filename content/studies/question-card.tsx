@@ -27,8 +27,8 @@ export function QuestionCard() {
         <a href={QUESTION_SITE}>demos</a> have 52 sample questions in 13 sets, in both themes and four layouts.
       </p>
       <p>
-        In each comparison below, one version is today&apos;s card, working the way the app does, and the other is the
-        redesign. Pick the one that answers the question, and it&apos;ll tell you which is which.
+        Below, I put today&apos;s card next to my version of it. They both work, so play with them and see which one
+        you prefer.
       </p>
 
       <h2>I want to see the mock</h2>

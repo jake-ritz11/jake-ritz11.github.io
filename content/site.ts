@@ -90,7 +90,7 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: "question-card",
-    title: "Claude Code question card",
+    title: "Preview enhancement for AskUserQuestion",
     kind: "Design study",
     when: "2026",
     summary:
