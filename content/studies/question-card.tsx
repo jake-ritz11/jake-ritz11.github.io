@@ -120,6 +120,17 @@ export function QuestionCard() {
         title="the logo reveal question on the phone"
         redesign="the phone card gets the same preview, above the options."
       />
+
+      <h2>Is it worth it?</h2>
+      <p>
+        Not everything should have a preview like this. There would definitely need to be some complex systems in place
+        to generate previews like these. And then there&apos;s the question of token usage, and whether all of this is
+        worth the extra usage to generate the mocks and previews.
+      </p>
+      <p>
+        But I&apos;m visually oriented, and I need to see changes before I commit to a direction. For me, it&apos;s worth
+        it.
+      </p>
     </>
   );
 }
