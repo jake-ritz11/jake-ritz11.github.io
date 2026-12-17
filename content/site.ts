@@ -99,7 +99,7 @@ export const PROJECTS: Project[] = [
     stack: "HTML, CSS, JavaScript, no build step",
     result:
       "Today's desktop and iPhone cards rebuilt from screenshots, beside a redesign in four layouts and both themes.",
-    status: "In progress",
+    status: "Live",
     links: [
       { label: "Open the demos", href: QUESTION_SITE },
       { label: "Source", href: QUESTION_REPO },
