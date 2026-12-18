@@ -165,7 +165,7 @@ export const PROJECTS: Project[] = [
       { label: "Source", href: `${KEYSTONE_REPO}/tree/main/apps/agent` },
     ],
     visit: { label: "Visit site", href: KEYSTONE_AGENT },
-    highlight: true,
+    highlight: false,
   },
   {
     slug: "card-collection-app",
@@ -180,7 +180,7 @@ export const PROJECTS: Project[] = [
       "A 37,769-card catalogue on the phone, prices checked across four vendors, and 719 tests.",
     status: "In development; private repo",
     links: [],
-    highlight: true,
+    highlight: false,
   },
   {
     slug: "derby-creek",
