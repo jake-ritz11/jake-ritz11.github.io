@@ -2,9 +2,10 @@ import { Badge } from "@keystone-ui/ui";
 import { AgentPreview } from "./previews/AgentPreview";
 import { CardAppPreview } from "./previews/CardAppPreview";
 import { QuestionPreview } from "./previews/QuestionPreview";
+import { ReleaseNotesPreview } from "./previews/ReleaseNotesPreview";
 import { StudiesPreview } from "./previews/StudiesPreview";
 
-/** The picture at the top of each project card: live pieces of each project; Derby Creek and the release notes site are screenshots. */
+/** The picture at the top of each project card: live pieces of each project, Derby Creek a screenshot. */
 export function CardMedia({ slug }: { slug: string }) {
   switch (slug) {
     case "interface-studies":
@@ -57,17 +58,7 @@ export function CardMedia({ slug }: { slug: string }) {
         </div>
       );
     case "release-notes-cms":
-      return (
-        <div className="derby-art">
-          <img
-            src="/media/rn-list.webp"
-            alt="The release notes site: kind filters with counts, a search field and an Applies to menu above the newest release, 2.1.352, with its fixes listed beside a timeline."
-            width={2000}
-            height={1125}
-            decoding="async"
-          />
-        </div>
-      );
+      return <ReleaseNotesPreview />;
     case "card-collection-app":
       return <CardAppPreview />;
     case "question-card":

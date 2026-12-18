@@ -1424,11 +1424,200 @@ main {
   color: var(--c-up);
 }
 
+/* Release notes on a CMS: the site's toolbar and newest release, in its colors (the studies' tokens and Summit's
+   kind colors). Hovering picks Fixed. */
+.rn-art {
+  --rn-added: #29a27e;
+  --rn-improved: #6672dd;
+  --rn-fixed: #8d70de;
+  font-family: var(--ks-font-family-sans);
+  letter-spacing: -0.017em;
+}
+
+.rn-art__panel {
+  width: 400px;
+  padding: 16px 18px 18px;
+  border-radius: 14px;
+  background: var(--ks-color-surface);
+  box-shadow:
+    0 12px 24px -12px var(--ks-color-shadow),
+    0 2px 6px var(--ks-color-shadow),
+    0 0 0 1px color-mix(in srgb, var(--ks-color-text) 5%, transparent);
+  color: var(--ks-color-text);
+}
+
+.rn-art__chips {
+  display: flex;
+  gap: 5px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--ks-color-border);
+}
+
+.rn-art__chip,
+.rn-art__fill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 99px;
+  font-size: 12px;
+  line-height: 18px;
+  white-space: nowrap;
+}
+
+.rn-art__chip {
+  position: relative;
+  background: var(--ks-color-surface-raised);
+}
+
+.rn-art__chip b,
+.rn-art__fill b {
+  font: 500 10px/1 var(--ks-font-family-mono);
+  letter-spacing: 0;
+  color: var(--ks-color-text-muted);
+}
+
+.rn-art__chip--added::before,
+.rn-art__chip--fixed::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--rn-dot);
+}
+
+.rn-art__chip--added {
+  --rn-dot: var(--rn-added);
+}
+
+.rn-art__chip--fixed {
+  --rn-dot: var(--rn-fixed);
+}
+
+.rn-art__fill {
+  position: absolute;
+  inset: 0;
+  background: var(--ks-color-text);
+  color: var(--ks-color-bg);
+}
+
+.rn-art__fill b {
+  color: color-mix(in srgb, var(--ks-color-bg) 70%, var(--ks-color-text));
+}
+
+.rn-art__fill--fixed::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--rn-fixed);
+}
+
+.rn-art__fill--fixed {
+  opacity: 0;
+}
+
+.rn-art__release {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 14px;
+  padding-top: 16px;
+}
+
+.rn-art__rail {
+  position: relative;
+  padding-left: 16px;
+}
+
+.rn-art__rail::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 5px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--hot);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--hot) 16%, transparent);
+}
+
+.rn-art__rail strong {
+  display: block;
+  font: 600 14px/1.3 var(--ks-font-family-mono);
+  letter-spacing: -0.02em;
+}
+
+.rn-art__date {
+  font-size: 11px;
+  color: var(--ks-color-text-muted);
+}
+
+.rn-art__notes {
+  display: grid;
+  min-width: 0;
+}
+
+.rn-art__notes ul {
+  grid-area: 1 / 1;
+  display: grid;
+  gap: 7px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rn-art__notes li {
+  position: relative;
+  overflow: hidden;
+  padding-left: 13px;
+  font-size: 12px;
+  line-height: 18px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.rn-art__notes li::before {
+  content: "";
+  position: absolute;
+  left: 1px;
+  top: 7px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--rn-dot);
+}
+
+.rn-art__note--added {
+  --rn-dot: var(--rn-added);
+}
+
+.rn-art__note--improved {
+  --rn-dot: var(--rn-improved);
+}
+
+.rn-art__note--fixed {
+  --rn-dot: var(--rn-fixed);
+}
+
+.rn-art__notes code {
+  padding: 0 3px;
+  border: 1px solid var(--ks-color-border);
+  border-radius: 4px;
+  background: var(--ks-color-surface-raised);
+  font: 10px/1 var(--ks-font-family-mono);
+  letter-spacing: 0;
+}
+
+.rn-art__next {
+  opacity: 0;
+}
+
 /* Hover motion. Every card changes one thing its project does, using transform and opacity only,
    as CSS transitions so leaving the card mid-way reverses from where it is. Durations stay under
    300ms on a decelerating curve (Keystone's standard easing, Material's standard). */
 
 .studies-art__next,
+.rn-art__next,
 .agent-art__decided,
 .cardapp-art__mark,
 .cardapp-art__dot {
@@ -1441,6 +1630,9 @@ main {
 .ks-flip__face,
 .agent-art__choice,
 .agent-art__decided,
+.rn-art__fill,
+.rn-art__now,
+.rn-art__next,
 .cardapp-art__mark,
 .cardapp-art__dot {
   transition:
@@ -1463,8 +1655,7 @@ main {
 
 /* The screenshots float in a panel like the other previews, sized off the card so they stay
    16:9 at every width; the radius and shadow match the 480px canvas the others are drawn on. */
-.card__media--derby-creek,
-.card__media--release-notes-cms {
+.card__media--derby-creek {
   display: grid;
   place-items: center;
 }
@@ -1545,6 +1736,16 @@ main {
   }
 
   .card:hover .derby-art__catch {
+    opacity: 1;
+  }
+
+  .card:hover .rn-art__fill--all,
+  .card:hover .rn-art__now {
+    opacity: 0;
+  }
+
+  .card:hover .rn-art__fill--fixed,
+  .card:hover .rn-art__next {
     opacity: 1;
   }
 }
