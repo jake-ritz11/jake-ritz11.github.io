@@ -4,7 +4,7 @@ import { CardAppPreview } from "./previews/CardAppPreview";
 import { QuestionPreview } from "./previews/QuestionPreview";
 import { StudiesPreview } from "./previews/StudiesPreview";
 
-/** The picture at the top of each project card: live pieces of each project, Derby Creek a screenshot. */
+/** The picture at the top of each project card: live pieces of each project; Derby Creek and the release notes site are screenshots. */
 export function CardMedia({ slug }: { slug: string }) {
   switch (slug) {
     case "interface-studies":
@@ -52,6 +52,18 @@ export function CardMedia({ slug }: { slug: string }) {
             width={2000}
             height={1125}
             loading="lazy"
+            decoding="async"
+          />
+        </div>
+      );
+    case "release-notes-cms":
+      return (
+        <div className="derby-art">
+          <img
+            src="/media/rn-list.webp"
+            alt="The release notes site: kind filters with counts, a search field and an Applies to menu above the newest release, 2.1.352, with its fixes listed beside a timeline."
+            width={2000}
+            height={1125}
             decoding="async"
           />
         </div>

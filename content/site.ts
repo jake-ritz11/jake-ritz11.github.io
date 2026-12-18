@@ -38,6 +38,9 @@ export const STUDIES_REPO =
 
 export const QUESTION_SITE =
   "https://jake-ritz11.github.io/claude-code-multiple-choice/";
+export const RELEASE_NOTES_SITE = "https://release-notes-cms-plum.vercel.app";
+export const RELEASE_NOTES_REPO =
+  "https://github.com/jake-ritz11/release-notes-cms";
 export const QUESTION_REPO =
   "https://github.com/jake-ritz11/claude-code-multiple-choice";
 
@@ -105,6 +108,25 @@ export const PROJECTS: Project[] = [
       { label: "Source", href: QUESTION_REPO },
     ],
     visit: { label: "Visit site", href: QUESTION_SITE },
+    highlight: true,
+  },
+  {
+    slug: "release-notes-cms",
+    title: "Release notes on a CMS",
+    kind: "Content site",
+    when: "2026",
+    summary:
+      "Claude Code's public changelog, modeled in Sanity and served by Next.js.",
+    role: "Solo: content model, design, engineering",
+    stack: "Next.js 16, Sanity, Vercel",
+    result:
+      "464 releases and 12,475 changes to filter by kind, surface and text, updated within seconds of a publish.",
+    status: "Live",
+    links: [
+      { label: "Open the site", href: RELEASE_NOTES_SITE },
+      { label: "Source", href: RELEASE_NOTES_REPO },
+    ],
+    visit: { label: "Visit site", href: RELEASE_NOTES_SITE },
     highlight: true,
   },
   {

@@ -5,11 +5,13 @@ import { DerbyCreek } from "./derby-creek";
 import { InterfaceStudies } from "./interface-studies";
 import { Keystone } from "./keystone";
 import { QuestionCard } from "./question-card";
+import { ReleaseNotesCms } from "./release-notes-cms";
 
 /** Each project page's body, by project slug. */
 export const STUDIES: Record<string, ComponentType> = {
   "interface-studies": InterfaceStudies,
   "question-card": QuestionCard,
+  "release-notes-cms": ReleaseNotesCms,
   keystone: Keystone,
   "agent-interface": AgentInterface,
   "derby-creek": DerbyCreek,

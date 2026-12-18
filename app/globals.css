@@ -1463,7 +1463,8 @@ main {
 
 /* The screenshots float in a panel like the other previews, sized off the card so they stay
    16:9 at every width; the radius and shadow match the 480px canvas the others are drawn on. */
-.card__media--derby-creek {
+.card__media--derby-creek,
+.card__media--release-notes-cms {
   display: grid;
   place-items: center;
 }
