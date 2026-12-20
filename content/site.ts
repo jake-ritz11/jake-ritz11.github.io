@@ -143,7 +143,7 @@ export const PROJECTS: Project[] = [
     role: "Solo: research, engineering, benchmarking, writing",
     stack: "React 19, TypeScript, Vite, TanStack Virtual, Playwright",
     result:
-      "INP from 1,856 to 40 ms and the p95 frame from 1,829 to 14 ms at a 4× CPU slowdown, with every message still findable.",
+      "INP from 1,528 to 48 ms and long frames from 31 of 168 to 1 of 1,893 at a 4× CPU slowdown, with every message still findable.",
     status: "Live",
     links: [
       { label: "Open the demo", href: TRANSCRIPT_SITE },

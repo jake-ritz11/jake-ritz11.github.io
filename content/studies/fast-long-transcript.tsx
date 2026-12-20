@@ -7,7 +7,7 @@ export function FastLongTranscript() {
       <Figure wide>
         <img
           src="/media/tr-demo.webp"
-          alt="The demo: live measurements across the top, the four fixes as checkboxes with the off-screen method and two sliders on the left, and a reply streaming into the transcript above the message box."
+          alt="The demo: live measurements across the top, the four fixes as checkboxes with the off-screen method and two sliders on the left, and a reply streaming into the transcript, its newest word still sharpening in, above the message box with its Stop button."
           width={2000}
           height={1125}
           decoding="async"
@@ -16,7 +16,8 @@ export function FastLongTranscript() {
       <p>
         A chat with 10,000 messages gets slow while a reply streams in. I built it the naive way first, then fixed it one
         stage at a time, with each fix a toggle in the demo and live numbers across the top. A benchmark runs every stage
-        three times in Chrome at a 4× CPU slowdown, and the page shows the results.
+        three times in Chrome at a 4× CPU slowdown, and the page shows the results. The chat itself moves the way claude.ai does, with values I
+        measured from its CSS: a sent message rises on a spring, and new text sharpens in from a blur.
       </p>
 
       <h2>The four fixes</h2>
@@ -29,8 +30,8 @@ export function FastLongTranscript() {
 
       <h2>What mattered</h2>
       <p>
-        Skipping off-screen rows did most of the work. With all four on, INP went from 1,856 ms to 40 ms and the p95 frame
-        from 1,829 ms to 14 ms. A virtualized list was faster still, but it keeps about ten rows in the page, so Ctrl+F
+        Skipping off-screen rows did most of the work. With all four on, INP went from 1,528 ms to 48 ms, and frames over 50 ms
+        went from 31 of 168 to 1 of 1,893. A virtualized list was faster still, but it keeps about ten rows in the page, so Ctrl+F
         can&apos;t find the rest. <code>content-visibility</code> keeps all 10,000, and find still reaches the first
         message. Memoizing markdown, the fix the streaming docs lead with, bought nothing measurable here, and the page
         says so.
