@@ -1764,6 +1764,105 @@ main {
   }
 }
 
+/* Transcript preview: the study's own measured numbers, naive at rest, all four fixes on hover. */
+.tr-art {
+  font-family: var(--ks-font-family-sans);
+  letter-spacing: -0.017em;
+}
+
+.tr-art__panel {
+  width: 400px;
+  padding: 16px 18px 14px;
+  border-radius: 14px;
+  background: var(--ks-color-surface);
+  box-shadow:
+    0 12px 24px -12px var(--ks-color-shadow),
+    0 2px 6px var(--ks-color-shadow),
+    0 0 0 1px color-mix(in srgb, var(--ks-color-text) 5%, transparent);
+  color: var(--ks-color-text);
+}
+
+.tr-art__head,
+.tr-art__foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 11px;
+  color: var(--ks-color-text-muted);
+}
+
+.tr-art__stage,
+.tr-art__value,
+.tr-art__chart {
+  display: grid;
+}
+
+.tr-art__stage > *,
+.tr-art__value > *,
+.tr-art__chart > * {
+  grid-area: 1 / 1;
+}
+
+.tr-art__stage {
+  justify-items: end;
+}
+
+.tr-art__value {
+  margin: 4px 0 12px;
+  font: 600 34px/1.1 var(--ks-font-family-mono);
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.tr-art__value small {
+  font-size: 15px;
+  color: var(--ks-color-text-muted);
+}
+
+.tr-art__chart {
+  height: 92px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid var(--ks-color-border);
+}
+
+.tr-art__bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 5px;
+  height: 100%;
+}
+
+.tr-art__bars i {
+  flex: 1;
+  border-radius: 3px 3px 0 0;
+  background: var(--hot);
+}
+
+.tr-art__bars.tr-art__next i {
+  background: var(--ks-color-text-muted);
+}
+
+.tr-art__next {
+  opacity: 0;
+}
+
+.tr-art__now,
+.tr-art__next {
+  transition:
+    opacity 200ms cubic-bezier(0.2, 0, 0, 1),
+    transform 250ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+@media (hover: hover) {
+  .card:hover .tr-art__now {
+    opacity: 0;
+  }
+
+  .card:hover .tr-art__next {
+    opacity: 1;
+  }
+}
+
 /* Question card preview: claude.ai's color tokens (surface-popover, text, accent, clay); card shades are tints over the surface. */
 .qcard-art {
   --q-bg: #ffffff;

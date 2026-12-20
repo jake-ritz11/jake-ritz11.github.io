@@ -41,6 +41,10 @@ export const QUESTION_SITE =
 export const RELEASE_NOTES_SITE = "https://release-notes-cms-plum.vercel.app";
 export const RELEASE_NOTES_REPO =
   "https://github.com/jake-ritz11/release-notes-cms";
+export const TRANSCRIPT_SITE =
+  "https://jake-ritz11.github.io/fast-long-transcript/";
+export const TRANSCRIPT_REPO =
+  "https://github.com/jake-ritz11/fast-long-transcript";
 export const QUESTION_REPO =
   "https://github.com/jake-ritz11/claude-code-multiple-choice";
 
@@ -128,6 +132,25 @@ export const PROJECTS: Project[] = [
     ],
     visit: { label: "Visit site", href: RELEASE_NOTES_SITE },
     highlight: true,
+  },
+  {
+    slug: "fast-long-transcript",
+    title: "Fast long transcript",
+    kind: "Performance study",
+    when: "2026",
+    summary:
+      "A chat with 10,000 messages and a streaming reply, fixed one stage at a time and measured.",
+    role: "Solo: research, engineering, benchmarking, writing",
+    stack: "React 19, TypeScript, Vite, TanStack Virtual, Playwright",
+    result:
+      "INP from 1,856 to 40 ms and the p95 frame from 1,829 to 14 ms at a 4× CPU slowdown, with every message still findable.",
+    status: "Live",
+    links: [
+      { label: "Open the demo", href: TRANSCRIPT_SITE },
+      { label: "Source", href: TRANSCRIPT_REPO },
+    ],
+    visit: { label: "Visit site", href: TRANSCRIPT_SITE },
+    highlight: false,
   },
   {
     slug: "keystone",
