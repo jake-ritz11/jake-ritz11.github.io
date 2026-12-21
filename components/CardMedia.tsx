@@ -4,6 +4,7 @@ import { CardAppPreview } from "./previews/CardAppPreview";
 import { QuestionPreview } from "./previews/QuestionPreview";
 import { ReleaseNotesPreview } from "./previews/ReleaseNotesPreview";
 import { StudiesPreview } from "./previews/StudiesPreview";
+import { StreamingPreview } from "./previews/StreamingPreview";
 import { TranscriptPreview } from "./previews/TranscriptPreview";
 
 /** The picture at the top of each project card: live pieces of each project, Derby Creek a screenshot. */
@@ -62,6 +63,8 @@ export function CardMedia({ slug }: { slug: string }) {
       return <ReleaseNotesPreview />;
     case "fast-long-transcript":
       return <TranscriptPreview />;
+    case "streaming-markdown":
+      return <StreamingPreview />;
     case "card-collection-app":
       return <CardAppPreview />;
     case "question-card":

@@ -7,6 +7,7 @@ import { InterfaceStudies } from "./interface-studies";
 import { Keystone } from "./keystone";
 import { QuestionCard } from "./question-card";
 import { ReleaseNotesCms } from "./release-notes-cms";
+import { StreamingMarkdown } from "./streaming-markdown";
 
 /** Each project page's body, by project slug. */
 export const STUDIES: Record<string, ComponentType> = {
@@ -14,6 +15,7 @@ export const STUDIES: Record<string, ComponentType> = {
   "question-card": QuestionCard,
   "release-notes-cms": ReleaseNotesCms,
   "fast-long-transcript": FastLongTranscript,
+  "streaming-markdown": StreamingMarkdown,
   keystone: Keystone,
   "agent-interface": AgentInterface,
   "derby-creek": DerbyCreek,

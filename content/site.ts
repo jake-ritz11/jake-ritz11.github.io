@@ -45,6 +45,10 @@ export const TRANSCRIPT_SITE =
   "https://jake-ritz11.github.io/fast-long-transcript/";
 export const TRANSCRIPT_REPO =
   "https://github.com/jake-ritz11/fast-long-transcript";
+export const STREAMING_SITE =
+  "https://jake-ritz11.github.io/streaming-markdown/";
+export const STREAMING_REPO =
+  "https://github.com/jake-ritz11/streaming-markdown";
 export const QUESTION_REPO =
   "https://github.com/jake-ritz11/claude-code-multiple-choice";
 
@@ -154,6 +158,26 @@ export const PROJECTS: Project[] = [
     ],
     visit: { label: "Visit site", href: TRANSCRIPT_SITE },
     highlight: true,
+    groups: ["AI interfaces"],
+  },
+  {
+    slug: "streaming-markdown",
+    title: "Streaming markdown",
+    kind: "Rendering study",
+    when: "2026",
+    summary:
+      "Markdown that holds still while a chat reply streams.",
+    role: "Solo: engineering, testing, writing",
+    stack: "React 19, TypeScript, Vite, marked, Playwright",
+    result:
+      "Raw syntax showed in 59 of 397 chunks before and none after, and text you select stays selected.",
+    status: "Live",
+    links: [
+      { label: "Open the demo", href: STREAMING_SITE },
+      { label: "Source", href: STREAMING_REPO },
+    ],
+    visit: { label: "Visit site", href: STREAMING_SITE },
+    highlight: false,
     groups: ["AI interfaces"],
   },
   {
