@@ -1769,7 +1769,7 @@ main {
   }
 }
 
-/* Transcript preview: the study's own measured numbers, naive at rest, all four fixes on hover. */
+/* Transcript preview: the study's own measured numbers, Before at rest, After on hover. */
 .tr-art {
   font-family: var(--ks-font-family-sans);
   letter-spacing: -0.017em;
