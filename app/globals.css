@@ -1997,6 +1997,9 @@ main {
   --q-muted: rgba(255, 255, 255, 0.8);
   --q-accent: #6aabf1;
   --q-accent-bg: rgba(33, 123, 222, 0.22);
+  --q-hero-ink: #f5f4ef;
+  --q-subtle: linear-gradient(135deg, #2b2a27, #263050);
+  --q-bold: linear-gradient(135deg, #8a4a2c, #5a3c86);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -2012,6 +2015,9 @@ main {
     --q-muted: rgba(255, 255, 255, 0.8);
     --q-accent: #6aabf1;
     --q-accent-bg: rgba(33, 123, 222, 0.22);
+  --q-hero-ink: #f5f4ef;
+  --q-subtle: linear-gradient(135deg, #2b2a27, #263050);
+  --q-bold: linear-gradient(135deg, #8a4a2c, #5a3c86);
   }
 }
 
@@ -2113,16 +2119,16 @@ main {
   justify-content: center;
   align-items: flex-start;
   gap: 8px;
-  color: #1f1e1d;
+  color: var(--q-hero-ink, #1f1e1d);
   transition: opacity 240ms cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 .qcard-art__stage--subtle {
-  background: linear-gradient(135deg, #faf9f5, #e3e9fd);
+  background: var(--q-subtle, linear-gradient(135deg, #faf9f5, #e3e9fd));
 }
 
 .qcard-art__stage--bold {
-  background: linear-gradient(135deg, #f6b48f, #c9a7ea);
+  background: var(--q-bold, linear-gradient(135deg, #f6b48f, #c9a7ea));
   opacity: 0;
 }
 

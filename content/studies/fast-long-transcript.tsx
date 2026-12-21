@@ -1,16 +1,17 @@
-import { Figure } from "@/components/media";
+import { Figure, ThemedImage } from "@/components/media";
 import { TRANSCRIPT_REPO, TRANSCRIPT_SITE } from "@/content/site";
 
 export function FastLongTranscript() {
   return (
     <>
       <Figure wide>
-        <img
-          src="/media/tr-demo.webp"
-          alt="The demo: live measurements across the top, the four fixes as checkboxes with the off-screen method and two sliders on the left, and a reply streaming into the transcript, its newest word still sharpening in, above the message box with its Stop button."
+        <ThemedImage
+          light="/media/tr-demo-light.webp"
+          dark="/media/tr-demo-dark.webp"
+          alt="The demo: live measurements across the top, the four fixes as checkboxes with the off-screen method and two sliders on the left, and a reply streaming into the transcript."
           width={2000}
           height={1125}
-          decoding="async"
+          priority
         />
       </Figure>
       <p>

@@ -1,16 +1,17 @@
-import { Figure } from "@/components/media";
+import { Figure, ThemedImage } from "@/components/media";
 import { STREAMING_REPO, STREAMING_SITE } from "@/content/site";
 
 export function StreamingMarkdown() {
   return (
     <>
       <Figure wide>
-        <img
-          src="/media/sm-demo.webp"
+        <ThemedImage
+          light="/media/sm-demo-light.webp"
+          dark="/media/sm-demo-dark.webp"
           alt="The demo at chunk 258 of 397, both panes side by side. Before shows the start of a table as a line of pipes and dashes; After shows nothing of the table yet. Above them, Before has shown raw syntax in 43 frames and After in none."
           width={2000}
           height={1125}
-          decoding="async"
+          priority
         />
       </Figure>
       <p>

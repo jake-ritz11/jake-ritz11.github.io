@@ -1,16 +1,17 @@
-import { Figure } from "@/components/media";
+import { Figure, ThemedImage } from "@/components/media";
 import { STUDIES_REPO, STUDIES_SITE } from "@/content/site";
 
 export function InterfaceStudies() {
   return (
     <>
       <Figure wide>
-        <img
-          src="/media/ris-studies.webp"
+        <ThemedImage
+          light="/media/ris-studies-light.webp"
+          dark="/media/ris-studies-dark.webp"
           alt="The studies site: the heading Interface studies, filters for layout, motion, interaction and data, and the first two studies, a resizable project card and an easing curve."
           width={2000}
           height={1125}
-          decoding="async"
+          priority
         />
       </Figure>
       <p>
@@ -25,13 +26,12 @@ export function InterfaceStudies() {
         drawer before it finishes opening, or delay a task to see which dependencies move.
       </p>
       <Figure wide>
-        <img
-          src="/media/ris-card.webp"
+        <ThemedImage
+          light="/media/ris-card-light.webp"
+          dark="/media/ris-card-dark.webp"
           alt="The responsive layouts study: one project card in a resizable frame, with Sidebar, Grid, Phone, List and Dashboard presets above it."
           width={2000}
           height={1125}
-          loading="lazy"
-          decoding="async"
         />
       </Figure>
 
@@ -41,13 +41,12 @@ export function InterfaceStudies() {
         browser.
       </p>
       <Figure wide>
-        <img
-          src="/media/ris-workspace.webp"
-          alt="The Summit workspace: a sidebar of projects, three project cards with progress bars, and a count of work by assignee."
+        <ThemedImage
+          light="/media/ris-workspace-light.webp"
+          dark="/media/ris-workspace-dark.webp"
+          alt="The Summit workspace: a sidebar of projects beside the overview, its project cards showing their task counts."
           width={2000}
           height={1125}
-          loading="lazy"
-          decoding="async"
         />
       </Figure>
 

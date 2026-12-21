@@ -1,16 +1,17 @@
-import { Figure } from "@/components/media";
+import { Figure, ThemedImage } from "@/components/media";
 import { RELEASE_NOTES_REPO, RELEASE_NOTES_SITE, STUDIES_SITE } from "@/content/site";
 
 export function ReleaseNotesCms() {
   return (
     <>
       <Figure wide>
-        <img
-          src="/media/rn-list.webp"
+        <ThemedImage
+          light="/media/rn-list-light.webp"
+          dark="/media/rn-list-dark.webp"
           alt="The release notes site: kind filters with counts, a search field and an Applies to menu above the newest release, 2.1.352, with its fixes listed beside a timeline."
           width={2000}
           height={1125}
-          decoding="async"
+          priority
         />
       </Figure>
       <p>
