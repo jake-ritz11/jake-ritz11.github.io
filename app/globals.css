@@ -579,11 +579,16 @@ main {
 /* Each live preview is drawn on a 480px canvas and scaled to its frame, as the studies' covers are,
    so it reads the same in the grid and as a list thumbnail. */
 .preview {
+  position: absolute;
+  top: 50%;
+  left: 50%;
   width: 480px;
   height: 271px;
   display: grid;
   place-items: center;
-  zoom: tan(atan2(100cqw, 480px));
+  /* A transform scale, not zoom: on iPhone, zoom left the previews too large and off center. */
+  translate: -50% -50%;
+  scale: tan(atan2(100cqw, 480px));
   pointer-events: none;
 }
 
