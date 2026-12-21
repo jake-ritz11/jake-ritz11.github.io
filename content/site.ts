@@ -82,7 +82,7 @@ export const PROJECTS: Project[] = [
     kind: "Interactive studies",
     when: "2026",
     summary:
-      "Interactive studies of layout, motion, interactions and data, built around a fictional project tracker.",
+      "Twelve interface studies around one fictional project tracker.",
     role: "Solo: design, engineering, writing",
     stack: "HTML, CSS, JavaScript modules, no build step",
     result:
@@ -102,7 +102,7 @@ export const PROJECTS: Project[] = [
     kind: "Design study",
     when: "2026",
     summary:
-      "Redesign of Claude Code's multiple-choice card, so each option shows what it changes.",
+      "Claude Code's multiple-choice card, redesigned to preview each option.",
     role: "Solo: research, design, prototypes",
     stack: "HTML, CSS, JavaScript, no build step",
     result:
@@ -202,11 +202,11 @@ export const PROJECTS: Project[] = [
     kind: "iPhone app",
     when: "2026",
     summary:
-      "iPhone card collection tracker with the whole catalogue on device.",
+      "iPhone card collection tracker with the whole catalog on device.",
     role: "Solo: research, product, design; built with Claude Code",
     stack: "Expo, React Native, SQLite, Cloudflare Workers",
     result:
-      "A 37,769-card catalogue on the phone, prices checked across four vendors, and 719 tests.",
+      "A 37,769-card catalog on the phone, prices checked across four vendors, and 719 tests.",
     status: "In development; private repo",
     links: [],
     highlight: false,

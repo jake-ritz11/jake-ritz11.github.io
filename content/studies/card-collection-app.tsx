@@ -24,14 +24,14 @@ export function CardCollectionApp() {
         with you.
       </p>
 
-      <h2>The catalogue on the phone</h2>
-      <p>The whole catalogue of 37,769 cards ships on the phone, so it works offline.</p>
+      <h2>The catalog on the phone</h2>
+      <p>The whole catalog of 37,769 cards ships on the phone, so it works offline.</p>
       <Figure>
         <div className="phones">
           <PhoneClip
             src="/media/card-app-offline-search.mp4"
             poster="/media/card-app-offline-search.webp"
-            label="Searching for pikachu with the price server stopped: 247 cards come back from the catalogue on the phone."
+            label="Searching for pikachu with the price server stopped: 247 cards come back from the catalog on the phone."
           />
         </div>
       </Figure>
