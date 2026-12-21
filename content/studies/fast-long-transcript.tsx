@@ -14,35 +14,48 @@ export function FastLongTranscript() {
         />
       </Figure>
       <p>
-        A chat with 10,000 messages gets slow while a reply streams in. I built it the naive way first, then fixed it one
-        stage at a time, with each fix a toggle in the demo and live numbers across the top. A benchmark runs every stage
-        three times in Chrome at a 4× CPU slowdown, and the page shows the results. The chat itself moves the way claude.ai does, with values I
-        measured from its CSS: a sent message rises on a spring, and new text sharpens in from a blur.
+        The test is a chat with 10,000 messages and a reply streaming in at 60 tokens a second. Built the obvious way, a
+        letter I typed while it streamed took about a second and a half to show up. That&apos;s on a desktop i9 with
+        Chrome&apos;s CPU slowed down 4×. I fixed it in four steps and made
+        each one a switch in the demo, so you can turn them off and watch it fall apart.
+      </p>
+      <p>
+        The chat moves like claude.ai&apos;s. I took the values from its CSS: a sent message rises on a spring, and new
+        text sharpens in from a blur over 90 ms.
       </p>
 
       <h2>The four fixes</h2>
       <p>
-        Only the row that changed renders, instead of every row on every token. Markdown is split into blocks so only
-        the last one is parsed again. Rows off screen are skipped, with <code>content-visibility</code> or with a
-        virtualized list. And the view stays pinned to the end only until you scroll up, instead of pulling you back
-        down mid-sentence.
+        First, only the row that changed renders. Before, every token re-rendered all 10,000. Second, the markdown is
+        split into blocks, and only the last block gets parsed again. Third, rows off screen are skipped. Fourth, the view
+        follows the reply until you scroll up, then leaves you alone.
       </p>
 
-      <h2>What mattered</h2>
+      <h2>Skipping off-screen rows did the work</h2>
       <p>
-        Skipping off-screen rows did most of the work. With all four on, INP went from 1,528 ms to 48 ms, and frames over 50 ms
-        went from 31 of 168 to 1 of 1,893. A virtualized list was faster still, but it keeps about ten rows in the page, so Ctrl+F
-        can&apos;t find the rest. <code>content-visibility</code> keeps all 10,000, and find still reaches the first
-        message. Memoizing markdown, the fix the streaming docs lead with, bought nothing measurable here, and the page
-        says so.
+        With all four on, INP went from 1,528 ms to 48 ms, and frames over 50 ms went from 31 of 168 to 1 of 1,893.
+        Almost all of that came from the third fix.
+      </p>
+      <p>
+        There are two ways to skip rows, and the demo has both. A virtualized list was the fastest, at 24 ms, but it
+        keeps about ten rows in the page, so Ctrl+F can&apos;t find anything else. <code>content-visibility</code> keeps
+        all 10,000, and find still reaches the very first message. I went with that one and gave up a little speed for it.
+      </p>
+      <p>
+        Memoizing the markdown is the fix the streaming docs lead with. Here it did nothing I could measure. I left the
+        switch in anyway, because that&apos;s a result too.
       </p>
 
       <h2>What didn&apos;t work</h2>
       <p>
-        My first <code>content-visibility</code> went on every row and barely helped. A trace showed Chrome checking each
-        of the 10,000 rows against the viewport every frame, which cost more than the rendering it skipped. Chunks of 50
-        rows fixed it. The page lists the rest: a flex column that relaid out the whole list on every token, a virtual
-        list that rendered nothing on load, and a pin that wouldn&apos;t let go.
+        My first try put <code>content-visibility</code> on every row, and it barely helped. In a trace, Chrome was
+        checking all 10,000 rows against the viewport every frame, and that cost more than the rendering it saved.
+        Grouping the rows 50 at a time fixed it.
+      </p>
+      <p>
+        I also had the list in a flex column, so one row growing relaid out every row. The virtual list showed nothing on
+        first load, because React attaches a parent&apos;s ref after the child&apos;s effects run. And my first pin never
+        let go if you scrolled up from the very end.
       </p>
 
       <p className="case__links">

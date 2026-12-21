@@ -135,15 +135,15 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: "fast-long-transcript",
-    title: "Fast long transcript",
+    title: "Agent chat performance",
     kind: "Performance study",
     when: "2026",
     summary:
-      "A chat with 10,000 messages and a streaming reply, fixed one stage at a time and measured.",
-    role: "Solo: research, engineering, benchmarking, writing",
+      "Chat with 10,000 messages and a streaming reply.",
+    role: "Solo: engineering, benchmarking, writing",
     stack: "React 19, TypeScript, Vite, TanStack Virtual, Playwright",
     result:
-      "INP from 1,528 to 48 ms and long frames from 31 of 168 to 1 of 1,893 at a 4× CPU slowdown, with every message still findable.",
+      "Typing lag from 1,528 to 48 ms at a 4× CPU slowdown, and Ctrl+F still finds every message.",
     status: "Live",
     links: [
       { label: "Open the demo", href: TRANSCRIPT_SITE },
