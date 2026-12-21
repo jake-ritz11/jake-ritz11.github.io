@@ -94,6 +94,7 @@ export const PROJECTS: Project[] = [
     ],
     visit: { label: "Visit site", href: `${STUDIES_SITE}#studies` },
     highlight: true,
+    groups: ["Design systems"],
   },
   {
     slug: "question-card",
@@ -113,6 +114,7 @@ export const PROJECTS: Project[] = [
     ],
     visit: { label: "Visit site", href: QUESTION_SITE },
     highlight: true,
+    groups: ["AI interfaces"],
   },
   {
     slug: "release-notes-cms",
@@ -132,6 +134,7 @@ export const PROJECTS: Project[] = [
     ],
     visit: { label: "Visit site", href: RELEASE_NOTES_SITE },
     highlight: true,
+    groups: ["AI interfaces"],
   },
   {
     slug: "fast-long-transcript",
@@ -150,7 +153,8 @@ export const PROJECTS: Project[] = [
       { label: "Source", href: TRANSCRIPT_REPO },
     ],
     visit: { label: "Visit site", href: TRANSCRIPT_SITE },
-    highlight: false,
+    highlight: true,
+    groups: ["AI interfaces"],
   },
   {
     slug: "keystone",
@@ -169,7 +173,8 @@ export const PROJECTS: Project[] = [
       { label: "Source", href: KEYSTONE_REPO },
     ],
     visit: { label: "Visit site", href: DOCS },
-    highlight: true,
+    highlight: false,
+    groups: ["Design systems"],
   },
   {
     slug: "agent-interface",
@@ -189,6 +194,7 @@ export const PROJECTS: Project[] = [
     ],
     visit: { label: "Visit site", href: KEYSTONE_AGENT },
     highlight: false,
+    groups: ["AI interfaces"],
   },
   {
     slug: "card-collection-app",
@@ -204,6 +210,7 @@ export const PROJECTS: Project[] = [
     status: "In development; private repo",
     links: [],
     highlight: false,
+    groups: ["Personal"],
   },
   {
     slug: "derby-creek",
@@ -226,7 +233,8 @@ export const PROJECTS: Project[] = [
       label: "View on Steam",
       href: "https://store.steampowered.com/app/4007000/Derby_Creek/",
     },
-    highlight: true,
+    highlight: false,
+    groups: ["Personal"],
   },
 ];
 
